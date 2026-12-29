@@ -1,0 +1,17 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+const pro = site.extra!.projects as any[];
+---
+<Base title="Projects: recent roofs" description={`Roofs around ${site.contact.city}: why each one was replaced, what we found under the shingles, and what we did.`} crumbs={[['Projects', '/projects/']]}>
+  <Title title="Recent roofs, including what we found underneath" lede="Every old roof hides something. Each project says what it was." />
+  <section class="wrap grid">{pro.map((p, i) => <a href={`/projects/${p.slug}/`}><Pic id={p.photo} sizes="(min-width:900px) 50vw, 100vw" priority={i < 2} /><h2>{p.title}</h2><p>{p.found}</p><p class="muted">{p.material}. {p.squares} squares, {p.days} {p.days === 1 ? 'day' : 'days'}.</p></a>)}</section>
+  {site.demo && <p class="wrap small muted note">These are sample projects with stock photos. Swap in your own jobs.</p>}
+  <Band />
+</Base>
+<style>
+  .grid{display:grid;gap:clamp(40px,5vw,72px) var(--gap)}a{text-decoration:none}a :global(img){aspect-ratio:3/2}
+  h2{font-size:var(--h3);margin-top:16px}p{margin-top:6px}a:hover h2{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:.2em}
+  .note{padding-block:32px var(--sec)}
+  @media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid a:first-child{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;column-gap:var(--gap);align-content:center}.grid a:first-child :global(picture){grid-row:1/5}.grid a:first-child h2{font-size:var(--h2);align-self:end}}
+</style>

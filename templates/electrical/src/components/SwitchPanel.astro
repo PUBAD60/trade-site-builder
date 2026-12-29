@@ -1,0 +1,27 @@
+---
+import { x, tel, phone } from '../lib/site';
+const p = x.switchPanel;
+const cols = [{ side: 'l', title: 'Something’s wrong', items: p.wrong }, { side: 'r', title: 'Something new', items: p.fresh }];
+---
+<div class="sw" data-sw><div class="sw-face">
+  <div class="sw-cols">{cols.map((c) => (
+    <div class={`sw-col ${c.side}`} role="group" aria-label={c.title}><h2>{c.title}</h2>{c.items.map((b: any) => (
+      <button type="button" class="bk" aria-pressed="false" data-tone={b.tone} data-b={JSON.stringify(b)}><span class="bk-l">{b.label}</span><span class="bk-h" aria-hidden="true"><i></i><b>{b.amps}</b></span></button>
+    ))}</div>
+  ))}</div>
+  <div class="sw-out" aria-live="polite" data-out><h3>{p.idle.title}</h3><p>{p.idle.body}</p><div class="btns"><a class="btn btn-line" href={tel}>Or just call {phone}</a></div></div>
+</div></div>
+<script define:vars={{ tel, phone, idle: p.idle }}>
+  const root = document.querySelector('[data-sw]'), out = root.querySelector('[data-out]'), all = [...root.querySelectorAll('.bk')];
+  const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = s; return e; };
+  const link = (c, s, h) => { const a = el('a', c, s); a.href = h; return a; };
+  all.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true', d = on ? JSON.parse(b.dataset.b) : idle, row = el('div', 'btns', '');
+    all.forEach((o) => o.setAttribute('aria-pressed', String(on && o === b)));
+    if (!on) row.append(link('btn btn-line', `Or just call ${phone}`, tel));
+    else if (d.tone === 'stop') row.append(link('btn btn-main', 'Call 911', 'tel:911'), link('btn btn-line', `Call us: ${phone}`, tel), link('link', d.action.label, d.action.href));
+    else { row.append(link('btn btn-main', d.action.label, d.action.href)); row.append(d.tone === 'fault' ? link('btn btn-line', 'Call now', tel) : link('btn btn-line', 'Get a quote', `/quote/?job=${d.job}&start=job`)); }
+    out.replaceChildren(el('h3', '', d.title), el('p', '', d.body), row);
+    if (on) out.scrollIntoView({ block: 'nearest' }); // on a phone the answer can sit below the screen
+  }));
+</script>

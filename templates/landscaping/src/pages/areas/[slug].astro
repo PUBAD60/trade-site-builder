@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro'; import Coverage from '@core/components/Coverage.astro';
+import { crumbs } from '@core/lib/schema'; import site from '../../../site.config'; import { services, projects } from '../../lib';
+export const getStaticPaths = () => site.areas.map((a, i) => ({ params: { slug: a.slug }, props: { a, i } }));
+const { a, i } = Astro.props, here = projects.filter((p) => p.place === a.name), pics = ['grasses', 'terrace', 'winter', 'steps', 'drip', 'perennial'];
+---
+<Base title={`Landscaping in ${a.name}, ${site.contact.region} | ${site.brand.name}`} description={`Patios, planting, walls and upkeep in ${a.name}. ${a.note!.split('. ')[0]}.`} schema={[crumbs(site, [['Areas', '/areas/'], [a.name, `/areas/${a.slug}/`]])]}>
+  <section class="wrap page-top split"><div><nav class="crumb" aria-label="Breadcrumb"><a href="/areas/">Areas</a></nav><h1>Gardens and patios in {a.name}</h1><p class="lede">{a.note}</p><a class="btn" href={`${site.cta.href}?zip=${a.zips[0]}`}>Get a quote in {a.name}</a></div><div class="split-pic"><Pic id={pics[i % pics.length]} priority /></div></section>
+  <section class="sec stone"><div class="wrap two top-align"><div><h2>What we do here</h2><ul class="inc" style="margin-top:18px">{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div><div><h2>ZIP codes covered</h2><ul class="zips" style="margin-top:22px">{a.zips.map((z) => <li style="background:var(--bg)">{z}</li>)}</ul><Coverage site={site} label="Yours not listed? Check it" />
+    {here.length > 0 && <div style="margin-top:44px"><h2>In {a.name}</h2>{here.map((p) => <p style="margin:12px 0 0"><a class="more" href={`/our-work/${p.slug}/`}>{p.name}</a></p>)}{site.demo && <p style="margin-top:8px"><span class="sample">Sample projects</span></p>}</div>}</div></div></section>
+  <Closing title={`Got a yard in ${a.name}?`} />
+</Base>

@@ -1,0 +1,17 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; const n = site.brand.name, c = site.contact;
+---
+<Base title="Privacy" description={`What ${n} does with the details you send.`} crumbs={[['Privacy', '/privacy/']]}>
+  <Title title="Privacy" lede="Short version: we use your details to answer you about your roof, and for nothing else." />
+  <section class="wrap prose end">
+    <h2>What we collect</h2><p>What you type into the quote form: your name, phone number, email if you give it, ZIP code, answers about the roof, and any photos you add. Our hosting company keeps basic server logs, such as IP address and page visited, for security.</p>
+    <h2>What we do with it</h2><ul><li>Call or email you about your request</li><li>Prepare a quote and do the work, if you hire us</li><li>Keep job and warranty records as long as the law and the warranty require</li></ul>
+    <h2>Text messages</h2><p>We only text you if you tick the separate box on the form. You can leave it empty and still send your request. Reply STOP to end messages at any time. We do not share phone numbers or text consent with third parties for their marketing.</p>
+    <h2>Who sees it</h2><p>Our staff, and the services that carry the form and our email. We do not sell your details or pass them to other contractors.</p>
+    <h2>Your choices</h2><p>Ask us what we hold, correct it or have it deleted. Email <a href={`mailto:${c.email}`}>{c.email}</a> or call <a href={`tel:${c.tel}`}>{c.phone}</a>. Some states give you further rights, and we follow the law where you live.</p>
+    <h2>Cookies</h2><p>This website sets no advertising or tracking cookies.</p>
+    {site.demo && <p class="muted">Sample text. Have a lawyer check it before launch.</p>}
+  </section>
+</Base>
+<style>.end{padding-bottom:var(--sec)}</style>

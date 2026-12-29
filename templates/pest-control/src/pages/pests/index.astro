@@ -1,0 +1,14 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import { pests } from '../../../content/pests';
+---
+<Base title={`Pests we treat in ${site.contact.city}`} description={`Ants, roaches, rats, termites, bed bugs, wasps, mosquitoes and spiders: the signs, how urgent it is and what it costs in ${site.contact.city}.`} schema={[crumbs(site, [['Home', '/'], ['Pests', '/pests/']])]}>
+  <div class="wrap"><Crumbs items={[]} here="Pests" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>What are you dealing with?</h1><p class="lead">Each page has the signs, the look-alikes, what to do today and what it costs. Not sure yet? <a href="/find/">Use the house check</a>.</p></div></div></section>
+  <section class="sec is-ruled" style="padding-top:0"><div class="wrap">
+    <table class="tbl pest-tbl"><thead><tr><th scope="col">Pest</th><th scope="col">Busiest</th><th scope="col">How soon to act</th><th scope="col">Price</th></tr></thead><tbody>
+      {pests.map((p) => <tr><th scope="row"><a href={`/pests/${p.slug}/`}>{p.name}</a><span>{p.line}</span></th><td data-l="Busiest">{p.when}</td><td data-l="How soon">{p.urgency}</td><td data-l="Price">{p.price}</td></tr>)}
+    </tbody></table>
+  </div></section>
+  <Cta title="Found something that is not here?" body="Send a photo with your quote request. We name it before we price it." href="/quote/?pest=notsure" />
+</Base>

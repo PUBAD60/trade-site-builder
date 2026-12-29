@@ -1,0 +1,7 @@
+---
+import site from '../../site.config';
+import QuoteForm from '@core/components/QuoteForm.astro';
+const p = site.extra!.picker as { job: string; label: string }[];
+const img = (j: string) => `<img src="/photos/t-${j}-200.webp" width="56" height="56" alt="" />`;
+---
+<div class="picker"><QuoteForm site={site} id="hero-quote" hero show={p.map((x) => x.job)} labels={Object.fromEntries(p.map((x) => [x.job, x.label]))} media={Object.fromEntries(p.map((x) => [x.job, img(x.job)]))} more="Storm damage or something else" /></div>

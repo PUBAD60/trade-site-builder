@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; const n = site.brand.name, c = site.contact;
+---
+<Base title={`Privacy | ${n}`} description={`What ${n} collects through this website and what it is used for.`} trail={[['Privacy', '/privacy/']]}>
+  <section class="wrap pagehead"><h1>Privacy</h1><p class="lead">Draft wording for the owner’s lawyer to check before launch.</p>
+  <div class="prose" style="margin-top:40px"><h2>What we collect</h2><p>If you send a request, we receive your answers, ZIP code, name, phone number, any email address and any photos you attach. If you call, we may keep a note of the call.</p><h2>What we use it for</h2><p>To reply, book the visit, bring the right parts and send the paperwork. We do not sell your details.</p><h2>Who else sees it</h2><p>Only the companies that help us run the business, such as our booking software, email or text provider, and a lender if you apply for financing. We do not share mobile numbers or text consent with third parties for their marketing.</p><h2>Texts</h2><p>We only text you if you ticked the box or asked us to. See the <a href="/sms-terms/">text message terms</a>.</p><h2>This website</h2><p>This site sets no advertising cookies and loads no outside trackers. The owner must update this section if analytics or a chat tool is added.</p><h2>See it, fix it or delete it</h2><p>Email <a href={`mailto:${c.email}`}>{c.email}</a> or call {c.phone}. We may have to keep invoices for tax and warranty records.</p></div></section>
+</Base>

@@ -1,0 +1,5 @@
+---
+import site from '../../site.config';
+const { title = 'Want a price you can check line by line?', text = 'Tell us about the roof. It takes a couple of minutes, and you will not get a sales visit you did not ask for.', job } = Astro.props;
+---
+<section class="band"><div class="wrap band-in"><div class="stack"><h2>{title}</h2><p class="lede">{text}</p></div><div class="btns"><a class="btn" href={job ? `/quote/?job=${job}` : site.cta.href}>{site.cta.label}</a><a class="btn btn-line" href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a></div></div></section>

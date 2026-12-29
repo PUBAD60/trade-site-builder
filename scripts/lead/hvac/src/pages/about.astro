@@ -1,0 +1,57 @@
+---
+import site from '../../site.config';
+import photos from '../photos.manifest.json';
+import Base from '../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Close from '../components/Close.astro';
+const c = site.contact, lead = site.extra!.lead as any, ph = photos as any;
+const hours = c.hours;
+const sideId = (lead?.work ?? []).find((w: any) => /service/.test(w.id))?.id ?? lead?.work?.[0]?.id;
+const side = sideId && ph[sideId] ? (lead.work as any[]).find((w) => w.id === sideId) : null;
+const biz = site.services.find((s) => s.slug === 'commercial'), homes = site.services.filter((s) => s.slug !== 'commercial');
+---
+<Base title={`About ${site.brand.name} | ${c.city} heating and cooling`} description={`${lead?.story ?? ''} ${site.brand.name}, ${c.city}, ${c.region}.`} trail={[['About', '/about/']]}>
+  <section class="wrap pagehead"><h1>About {site.brand.name}.</h1>{lead?.story && <p class="lead">{lead.story}</p>}</section>
+
+  <section class="wrap ab"><div class="ab-in">
+    {lead?.logoFull && <div class="plate"><img src={lead.logoFull} alt={`${site.brand.name} logo: ${lead.slogan ?? ''}`} width="1266" height="1266" loading="eager" /></div>}
+    <div class="ab-txt">
+      <h2>{lead?.credentials || 'Reach us'}.</h2>
+      <dl class="rows">
+        {hours.length > 0 && <div><dt>Hours</dt><dd>{hours.map((h) => <span>{h.days}, {h.time}</span>)}</dd></div>}
+        <div><dt>Phone</dt><dd><a href={`tel:${c.tel}`}>{c.phone}</a></dd></div>
+        {c.street && <div><dt>Address</dt><dd><span>{c.street}</span><span>{c.city}, {c.region} {lead?.postal ?? ''}</span></dd></div>}
+        {lead?.maps && <div><dt>On Google</dt><dd><a href={lead.maps}>{lead.rating ? `${Number(lead.rating).toFixed(1)} from ${lead.reviewCount} reviews` : 'Reviews and map'}</a></dd></div>}
+      </dl>
+      <div class="btns"><a class="btn" href={`tel:${c.tel}`}>Call {c.phone}</a><a class="btn line" href="/quote/">Send a request</a></div>
+    </div>
+  </div></section>
+
+  {(ph.hero as any)?.own && <section class="wrap tr"><figure><div class="pic"><Photo photos={photos} id="hero" sizes="(max-width:1300px) 100vw, 1296px" /></div><figcaption class="muted">{(ph.hero as any).alt}.</figcaption></figure></section>}
+
+  <section class="sec"><div class="wrap two top">
+    <div><h2>What we work on.</h2>
+      <p class="lead">Most calls start with a system that is too hot, too cold or making a new noise. Each page lists the signs, the usual causes and what a visit involves.</p>
+      {side && <div class="pic side"><Photo photos={photos} id={side.id} sizes="(max-width:860px) 100vw, 40vw" /></div>}
+      {side && <p class="muted small cap">{side.alt}.</p>}
+    </div>
+    <div class="lists">
+      <h3>For your home</h3>
+      <ul class="rows">{homes.map((s) => <li><a href={`/services/${s.slug}/`}><strong>{s.name}</strong><span class="muted">{s.short}</span></a></li>)}</ul>
+      {biz && <><h3>For your business</h3><ul class="rows"><li><a href={`/services/${biz.slug}/`}><strong>{biz.name}</strong><span class="muted">{biz.short}</span></a></li></ul></>}
+      <a class="go" href="/work/">See our work</a>
+    </div>
+  </div></section>
+  <Close title={(site.extra as any).lead?.closeTitle || 'Tell us what it is doing.'} text={`Call ${c.phone}${hours[0] ? `, ${hours[0].days}, ${hours[0].time},` : ''} or send a request online.`} />
+</Base>
+<style>
+  .ab-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:var(--sec)}
+  .plate{background:#fff;border-radius:var(--r-lg);padding:clamp(16px,3vw,40px)}.plate img{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
+  .ab-txt{display:grid;gap:26px;justify-items:start}.ab-txt h2{font-size:clamp(1.8rem,1.3rem + 1.7vw,2.6rem)}.ab-txt dl{width:100%}
+  dt{font-weight:600}dd{display:grid;gap:2px;margin-top:2px}dd a{font-weight:600;text-decoration:none}dd a:hover{text-decoration:underline}
+  .tr{padding-bottom:0}.tr .pic{aspect-ratio:21/9}.tr figcaption{margin-top:12px;font-size:1.0625rem}
+  .lists{display:grid;gap:18px;align-content:start}.lists h3{padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}.lists .rows>*{padding-block:0;border:0}
+  .lists li a{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}.lists strong{font-weight:600;font-size:1.1875rem}.lists li a:hover strong{text-decoration:underline}
+  .side{aspect-ratio:4/3;margin-top:26px}.side :global(img){object-position:50% 40%}.cap{margin-top:10px}
+  @media (max-width:860px){.ab-in{grid-template-columns:minmax(0,1fr)}.tr .pic{aspect-ratio:4/3}}
+</style>

@@ -1,0 +1,132 @@
+---
+import site from '../../site.config';
+import { usd } from '../lib/roof';
+interface Props { onPage?: boolean }
+/** onPage: a quote form sits on the same page, so the pick goes straight in. */
+const { onPage } = Astro.props;
+const v = site.extra!.visual, lines = site.extra!.sampleQuote.lines as any[], deck = site.extra!.sampleQuote.decking;
+const priced = v.layers.map((l: any) => { const q = lines.find((x) => x.layer === l.id); return { ...l, price: q ? `${usd(q.qty * q.rate)} on the sample quote` : l.id === 'decking' ? `${usd(deck.rate)} per ${deck.unit}, only if needed` : '' }; });
+---
+<div class="tool" data-viewer data-tool data-visual={JSON.stringify(v)} data-onpage={onPage ? '' : undefined}>
+  <div class="tool-stage">
+    <div class="tool-view" data-scene>
+      <img data-still src="/tool/still-color.webp" alt="Sample house with a charcoal shingle roof and red brick walls" width="1000" height="700" loading="lazy" />
+      <div class="tool-pins" aria-hidden="true">{v.layers.map((l: any, i: number) => <span data-pin={l.id}>{i + 1}</span>)}</div>
+    </div>
+    <div class="tool-turn"><button type="button" data-turn="0" data-recenter hidden></button><button type="button" data-turn="-1" aria-label="Turn house left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-turn="1" aria-label="Turn house right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <noscript><p class="tool-nojs">Turn on JavaScript to change the colors and lift the layers.</p></noscript>
+  <div class="tool-side">
+    <div class="tool-tabs" role="tablist" aria-label="What to change" data-tabs>{["Material", "Color", "Walls", "Layers"].map((n, i) => <button type="button" role="tab" data-tab={n.toLowerCase()} aria-selected={i === 0 ? "true" : "false"}>{n}</button>)}</div>
+    <div class="tool-modes" role="group" aria-label="What to look at"><button type="button" data-mode="color" aria-pressed="true">Color</button><button type="button" data-mode="layers" aria-pressed="false">What’s in the price</button></div>
+    <div class="tool-panel" data-panel="color">
+      <fieldset data-group="material"><legend>Roof material</legend><div class="chips">{v.materials.map((m: any, i: number) => <label class="chip"><input type="radio" name="tool-material" value={m.value} checked={i === 0} /><span>{m.label}</span></label>)}</div></fieldset>
+      {v.materials.map((m: any, i: number) => <fieldset data-group="color" data-colors={m.value} hidden={i > 0}><legend>Roof color <b data-name>{m.colors[0].name}</b></legend><div class="swatches">{m.colors.map((c: any, j: number) => <label title={c.name}><input type="radio" name={`tool-color-${m.value}`} value={c.name} data-hex={c.hex} checked={j === 0} aria-label={c.name} /><span style={`background:${c.hex}`}></span></label>)}</div></fieldset>)}
+      <fieldset data-group="walls"><legend>Walls <b data-wallname>{v.walls[0].name}</b></legend><div class="swatches">{v.walls.map((c: any, j: number) => <label title={c.name}><input type="radio" name="tool-wall" value={c.name} data-hex={c.hex} data-kind={c.kind} checked={j === 0} aria-label={c.name} /><span class={`sw-${c.kind}`} style={`background-color:${c.hex}`}></span></label>)}</div></fieldset>
+      <button type="button" class="btn tool-add" data-add>Add this look to my quote</button>
+      <p class="small muted tool-note" data-toolnote role="status">Screens shift color. We bring real samples to your house.</p>
+    </div>
+    <div class="tool-panel" data-panel="layers" hidden>
+      <p class="small muted">Tap a layer here or on the roof. Shown with architectural shingle.</p>
+      <ol class="layers">{priced.map((l: any, i: number) => <li><button type="button" data-layer={l.id} aria-expanded="false"><i>{i + 1}</i>{l.name}</button><div class="layer-text" hidden><p>{l.text}</p><p class="small muted num">{l.price}</p></div></li>)}</ol>
+      <a class="go" href="/sample-quote/">Read the full sample quote</a>
+    </div>
+  </div>
+</div>
+<style>
+  .tool{display:grid;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);overflow:clip;background:var(--bg)}
+  .tool-stage{position:relative;min-width:0;background:var(--surface)}
+  .tool-view{position:relative;width:100%;height:clamp(300px,84vw,440px);overflow:hidden}
+  .tool-view img{width:100%;height:100%;object-fit:cover}
+  .tool-view[data-state=live] img{visibility:hidden}
+  .tool-pins{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+  .tool[data-mode=layers] [data-state=live] .tool-pins,.tool[data-mode=layers] [data-state=pictures] .tool-pins{opacity:1;transition-delay:.5s}
+  .tool-pins span{position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--ink);font-weight:600;font-size:1rem;box-shadow:0 0 0 1.5px var(--ink)}
+  .tool-pins .on{background:var(--primary);color:var(--on-primary)}
+  .tool-turn{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:8px}
+  .tool-turn button{display:grid;place-items:center;width:46px;height:46px;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-md);background:var(--bg)}
+  .tool-turn button:hover{background:var(--ink);color:var(--bg)}
+  .tool-turn svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+  .tool-side{padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:22px;border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .tool-modes{display:grid;grid-template-columns:1fr 1.5fr;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-md);overflow:hidden}
+  .tool-modes button{min-height:48px;border:0;background:none;font-weight:600;padding:0 8px;transition:background .18s,color .18s}
+  .tool-modes button+button{border-left:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .tool-modes [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .tool-modes :focus-visible{outline-offset:-5px}
+  .tool-panel{display:grid;gap:22px}.tool-panel[hidden],fieldset[hidden],.layer-text[hidden]{display:none}
+  fieldset{border:0;min-width:0} legend{padding:0;margin-bottom:10px;color:var(--muted)} legend b{color:var(--ink);margin-left:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;cursor:pointer}
+  .chip input,.swatches input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .chip span{display:flex;align-items:center;min-height:46px;padding:0 15px;border:1.5px solid var(--line);border-radius:var(--r-md);font-weight:600;transition:border-color .16s}
+  .chip:hover span{border-color:var(--ink)}
+  .chip :checked+span{border-color:var(--ink);background:var(--surface)}
+  .chip :focus-visible+span,.swatches :focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:380px}
+  .swatches label{position:relative;cursor:pointer}
+  .swatches span{display:block;height:46px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent);transition:box-shadow .16s}
+  .swatches :checked+span{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--ink)}
+  .sw-brick{background-image:linear-gradient(color-mix(in srgb,var(--ink) 28%,transparent) 1px,transparent 1px);background-size:100% 9px}
+  .sw-lap{background-image:linear-gradient(color-mix(in srgb,var(--ink) 34%,transparent) 1.5px,transparent 1.5px);background-size:100% 15px}
+  .tool-nojs{padding:20px}.tool-turn [hidden]{display:none}
+  .tool-add{width:100%}
+  .layers li{border-bottom:1px solid var(--line)}.layers li:first-child{border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .layers button{display:flex;align-items:center;gap:13px;width:100%;min-height:50px;padding:0;border:0;background:none;font-weight:600;text-align:left}
+  .layers button:hover{text-decoration:underline;text-underline-offset:.25em}
+  .layers i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-style:normal;font-size:1rem;transition:background .16s}
+  .layers [aria-expanded=true] i{background:var(--primary);color:var(--on-primary)}
+  .layer-text{padding:0 0 16px 41px}.layer-text p+p{margin-top:6px}
+  /* phones: the house stays in view while you tap colors and layers */
+  @media (min-width:761px) and (max-width:979px) and (min-height:700px) and (orientation:portrait){.tool-stage{position:sticky;top:64px;z-index:4;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}.tool-side{border-top:0}.tool-view{height:clamp(240px,70vw,440px)}}
+  /* phones: the house on top, a sheet over its lower edge with tabs (Material, Color, Walls, Layers), so the house stays in sight while tapping */
+  .tool-tabs{display:none}
+  @media (max-width:760px){
+    .tool{border:0;border-radius:0;margin-inline:calc(-1*clamp(18px,4.5vw,56px));background:none;overflow:visible}
+    .tool-view{height:auto;aspect-ratio:10/7}.tool-turn{bottom:36px}
+    .tool-side{position:relative;z-index:5;margin-top:-24px;padding:4px 16px 20px;gap:14px;border:0;border-radius:24px 24px 0 0;background:var(--surface)}
+    .tool-modes{display:none}
+    .tool-tabs{display:flex;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,var(--surface))}
+    .tool-tabs button{flex:1;min-height:50px;border:0;background:none;color:var(--muted);font:500 1rem/1 inherit;cursor:pointer}
+    .tool-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--primary)}
+    [data-tab=material] [data-group]:not([data-group=material]),[data-tab=color] [data-group]:not([data-group=color]),[data-tab=walls] [data-group]:not([data-group=walls]){display:none}
+    .tool-panel fieldset{min-height:104px}.tool-panel legend{margin-bottom:10px}
+  }
+  @media (min-width:980px){.tool{grid-template-columns:minmax(0,1fr) 392px}.tool-view{height:100%;min-height:640px}.tool-side{border-top:0;border-left:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}}
+</style>
+<script>
+  import type { HouseApi, Layer } from '../client/house'; import { pictureHouse } from '../client/roofpics';
+  // Phones and tablets get ready-made pictures: the live house takes 12 s and one 7 s task on a slowed phone.
+  const phone = matchMedia('(max-width: 979px), (pointer: coarse)').matches;
+  document.querySelectorAll<HTMLElement>('[data-tool]').forEach((t) => {
+    const $ = <E extends HTMLElement>(q: string) => t.querySelector<E>(q)!, all = <E extends HTMLElement>(q: string) => [...t.querySelectorAll<E>(q)];
+    const v = JSON.parse(t.dataset.visual!), note = $('[data-toolnote]'), still = $<HTMLImageElement>('[data-still]');
+    let api: HouseApi | null = null, layer: Layer | null = null;
+    const mat = () => $<HTMLInputElement>('[name=tool-material]:checked').value, col = () => $<HTMLInputElement>(`[name=tool-color-${mat()}]:checked`), wall = () => $<HTMLInputElement>('[name=tool-wall]:checked');
+    const paint = () => { api?.roof(mat(), col().dataset.hex!); api?.walls(wall().dataset.kind!, wall().dataset.hex!); };
+    // The shared viewer only turns by steps and stops at its limits: go to one end, then half way back.
+    // back to the start view: all the way left, then the swing (0.6 rad = 1.2 turns of 0.5) to the right
+    const recenter = () => { const b = $('[data-recenter]'); ['-99', '1.2'].forEach((d) => { b.dataset.turn = d; b.click(); }); };
+    const setMode = (m: string) => { t.dataset.mode = m; all('[data-mode]').forEach((b) => b !== t && b.setAttribute('aria-pressed', String(b.dataset.mode === m))); all('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== m; }); still.src = `/tool/still-${m}.webp`; still.alt = m === 'layers' ? 'Sample house with part of the roof peeled back to show each layer' : 'Sample house with a shingle roof'; if (m === 'color') pick(null); else recenter(); api?.mode(m as 'color'); };
+    const pick = (l: Layer | null) => { layer = l; all('[data-layer]').forEach((b) => { const on = b.dataset.layer === l; b.setAttribute('aria-expanded', String(on)); (b.nextElementSibling as HTMLElement).hidden = !on; }); all('[data-pin]').forEach((p) => p.classList.toggle('on', p.dataset.pin === l)); api?.pick(l); };
+    t.addEventListener('change', () => { all('[data-colors]').forEach((f) => { f.hidden = f.dataset.colors !== mat(); }); col().closest('fieldset')!.querySelector('[data-name]')!.textContent = col().value; $('[data-wallname]').textContent = wall().value; paint(); });
+    all('button[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode!)));
+    // Phones: tabs (Material, Color, Walls, Layers) in the sheet under the house; Layers switches the house to the peeled view.
+    const tab = (n: string) => { t.dataset.tab = n; all('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === n))); const m = n === 'layers' ? 'layers' : 'color'; if (t.dataset.mode !== m) $<HTMLButtonElement>(`button[data-mode="${m}"]`).click(); };
+    all('[data-tab]').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab!))); t.dataset.tab = 'material';
+    all('[data-layer]').forEach((b) => b.addEventListener('click', () => pick(layer === b.dataset.layer ? null : (b.dataset.layer as Layer))));
+    $('[data-add]').addEventListener('click', () => {
+      const long = v.materials.find((m: any) => m.value === mat()).long, look = `${col().value} ${long}, ${wall().value.toLowerCase()}`;
+      if ('onpage' in t.dataset) {
+        const set = (id: string, value: string) => document.dispatchEvent(new CustomEvent('quote:set', { detail: { id, value } }));
+        set('job', 'replace'); set('material', mat()); set('look', look); note.textContent = `Added: ${look}.`;
+        document.dispatchEvent(new CustomEvent('roof:start')); document.getElementById('quote')!.scrollIntoView();
+      } else location.href = `/quote/?${new URLSearchParams({ job: 'replace', material: mat(), look })}`;
+    });
+    const pins = Object.fromEntries(all('[data-pin]').map((p) => [p.dataset.pin, p]));
+    const start = { material: mat(), hex: col().dataset.hex!, wallKind: wall().dataset.kind!, wallHex: wall().dataset.hex! };
+    const live = phone ? Promise.resolve(pictureHouse($('[data-scene]'), v, pins, start)) : import('../client/house').then(({ mountHouse }) => mountHouse($('[data-scene]'), { pins, onPick: (l) => pick(l), start }));
+    live.catch(() => null).then((a) => {
+      api = a; if (!a) { note.textContent = 'The 3D view is not available on this device. Your picks still go on the quote.'; return; } paint(); if (t.dataset.mode === 'layers') { a.mode('layers'); if (layer) a.pick(layer); }
+    });
+  });
+</script>

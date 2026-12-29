@@ -1,0 +1,6 @@
+---
+/** Only exists while the dev server runs; the published site has no such page. */
+export const getStaticPaths = () => (import.meta.env.DEV ? [{ params: { view: 'tree' } }] : []);
+---
+<!doctype html><html lang="en"><head><title>Still</title></head><body style="margin:0"><h1 hidden>Still</h1><div id="still" style="position:relative;width:100vw;height:100vh"></div>
+<script>import '../../client/still';</script></body></html>

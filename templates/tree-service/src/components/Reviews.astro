@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import type { Review } from '@core/lib/config'; import ReviewCards from '@core/components/ReviewCards.astro';
+interface Props { items: Review[]; bar?: boolean }
+const { items, bar } = Astro.props;
+---
+{site.demo && <p class="muted" style="margin-bottom:24px">These are sample reviews, written to show the layout. Replace them with real ones and link each to where it was posted.</p>}
+<ReviewCards site={site} items={items} bar={bar} />

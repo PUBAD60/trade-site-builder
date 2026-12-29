@@ -1,0 +1,53 @@
+/* Quote form, shared by every trade. Colours, fonts and corners come from each site's theme.
+   `.qf.qf` outranks the older per-trade rules on purpose. */
+.qf.qf{display:block;color:var(--ink);--tile:color-mix(in srgb,var(--ink) 5%,#fff);--tile-on:color-mix(in srgb,var(--ink) 11%,#fff)}
+.qf.qf .qf-top{display:flex;align-items:center;gap:14px;margin:0 0 clamp(24px,3vw,36px);padding:0;border:0}
+.qf.qf .qf-back{order:0;display:flex;align-items:center;justify-content:center;line-height:0;flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:var(--tile);color:var(--ink);font-size:0;cursor:pointer;box-shadow:none;text-decoration:none}
+.qf.qf .qf-back::before{content:"";width:9px;height:9px;margin-left:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.qf.qf .qf-back:hover{background:var(--tile-on)}.qf.qf .qf-back[style*=hidden]{display:none}
+.qf.qf .qf-bar{order:1;flex:1;appearance:none;width:auto;min-width:0;height:6px;margin:0;border:0;border-radius:999px;overflow:hidden;background:var(--tile-on)}
+.qf.qf .qf-bar::-webkit-progress-bar{background:var(--tile-on)}.qf.qf .qf-bar::-webkit-progress-value{background:var(--primary);border-radius:999px;transition:inline-size .25s ease-out}.qf.qf .qf-bar::-moz-progress-bar{background:var(--primary)}
+.qf.qf .qf-count{order:2;flex:none;margin:0;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.qf.qf legend{font:500 clamp(1.5rem,1.25rem + 1.1vw,2.125rem)/1.15 var(--font-display);letter-spacing:-.025em;text-wrap:balance;margin:0 0 8px}
+.qf.qf .qf-hint{margin:0;color:var(--muted);font-size:1.0625rem}
+.qf.qf .qf-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.qf.qf .qf-option{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 20px;border:0;border-radius:var(--r-md);background:var(--tile);box-shadow:none;color:var(--ink);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s}
+.qf.qf .qf-option:active{transform:scale(.985)}
+.qf.qf .qf-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.qf.qf .qf-option img{width:64px;height:48px;object-fit:cover;border-radius:10px}
+.qf.qf .qf-label{flex:1;font-weight:500;font-size:1.0625rem;line-height:1.3;color:inherit}.qf.qf .qf-label small{display:block;margin-top:2px;font-weight:400;font-size:1rem;color:inherit;opacity:1}
+/* One choice: a chevron, because a tap moves on. Several choices: a tick circle. */
+.qf.qf .qf-option::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.qf.qf .qf-multi .qf-option::after{width:24px;height:24px;margin:0;border-radius:50%;border:1.5px solid currentColor;transform:none}
+.qf.qf .qf-option:has(:checked){background:var(--primary);color:var(--on-primary)}
+.qf.qf .qf-multi .qf-option:has(:checked)::after{border-color:transparent;background:var(--on-primary);mask:none;clip-path:polygon(17% 52%,28% 41%,43% 56%,73% 25%,84% 36%,43% 78%)}
+.qf.qf .qf-option:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.qf.qf .qf-option:not(:has(:checked)):hover{background:color-mix(in srgb,var(--primary) 13%,#fff);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 55%,#fff)}}
+.qf.qf .qf-input{max-width:none;margin-top:22px;min-height:60px;padding:16px 20px;border:1.5px solid color-mix(in srgb,var(--ink) 55%,#fff);border-radius:var(--r-md);background:#fff;color:#101010;box-shadow:none;font:inherit;font-size:1.125rem}
+.qf.qf textarea.qf-input{min-height:136px;resize:vertical}.qf.qf .qf-input::placeholder{color:#666}
+.qf.qf .qf-input:focus{outline:3px solid color-mix(in srgb,var(--primary) 35%,#fff);outline-offset:0;border-color:var(--primary)}
+.qf.qf .qf-file{width:100%;margin-top:22px;padding:22px;border:1.5px dashed color-mix(in srgb,var(--ink) 45%,#fff);border-radius:var(--r-md);background:var(--tile);color:var(--ink);font:inherit;cursor:pointer}
+.qf.qf .qf-file::file-selector-button{margin-right:16px;padding:12px 20px;border:0;border-radius:var(--r-btn);background:var(--ink);color:var(--bg);font:inherit;font-weight:500;cursor:pointer}
+.qf.qf fieldset.qf-contact{display:block;max-width:none;margin:0}.qf.qf div.qf-contact{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:22px}.qf.qf div.qf-contact>label{display:block;margin:0;font-weight:500}.qf.qf .qf-contact .qf-input{margin-top:8px}.qf.qf .qf-contact small{font-weight:400;color:var(--muted)}
+.qf.qf div.qf-contact>label:nth-child(3){grid-column:1/-1}
+.qf.qf .qf-contact .qf-consent{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:1rem;line-height:1.5;color:var(--muted)}.qf.qf .qf-consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--primary)}
+.qf.qf .qf-next,.qf.qf .qf-submit,.qf.qf .qf-call{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:168px;min-height:58px;margin:26px 0 0;padding:0 32px;border:0;border-radius:var(--r-btn);background:var(--primary);color:var(--on-primary);font:500 1.125rem/1 var(--font-body);letter-spacing:0;text-decoration:none;box-shadow:none;cursor:pointer;transition:background-color .15s,transform .15s}
+.qf.qf .qf-next:active,.qf.qf .qf-submit:active{transform:scale(.98)}
+@media(hover:hover){.qf.qf .qf-next:hover,.qf.qf .qf-submit:hover,.qf.qf .qf-call:hover{filter:none;background:var(--primary-hover);color:var(--on-primary);box-shadow:none}}
+.qf.qf .qf-next:focus-visible,.qf.qf .qf-submit:focus-visible,.qf.qf .qf-back:focus-visible,.qf.qf .qf-call:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.qf.qf .qf-error{margin:14px 0 0;color:#a51212;font-weight:500}
+/* Home hero: no counter until the first tap. */
+.qf-hero[data-at="0"] .qf-top{display:none!important}
+.js .qf-hero:not(.qf-all) .qf-rest{display:none}
+.qf.qf .qf-media{flex:none;display:grid;place-items:center;width:32px;height:32px}.qf.qf .qf-media svg{width:100%;height:100%;display:block}.qf.qf .qf-media img{width:56px;height:56px;border-radius:var(--r-sm)}
+.qf.qf button.qf-more{width:100%;font:inherit;text-align:left}
+.qf.qf.qf-hero .qf-options{margin-top:18px}.qf.qf.qf-hero .qf-option{min-height:60px}
+.qf.qf.qf-hero legend{font-size:clamp(1.375rem,1.2rem + .7vw,1.75rem)}
+@media(max-width:600px){
+  .qf.qf.qf-hero [data-tap] .qf-options{grid-template-columns:repeat(2,minmax(0,1fr))}.qf.qf.qf-hero [data-tap] .qf-option{padding:12px 14px;gap:10px}.qf.qf.qf-hero [data-tap] .qf-option::after{display:none}
+  .qf.qf .qf-options{gap:8px}.qf.qf .qf-choice .qf-options{grid-template-columns:minmax(0,1fr)}.qf.qf .qf-option{min-height:60px;padding:12px 18px}
+  .qf.qf .qf-multi .qf-options,.qf.qf div.qf-contact{grid-template-columns:minmax(0,1fr)}
+  .qf.qf .qf-next,.qf.qf .qf-submit,.qf.qf .qf-call{width:100%}
+}
+
+.qf.qf-hero [data-tap] .qf-more{grid-column:1/-1}

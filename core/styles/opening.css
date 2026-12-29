@@ -1,0 +1,39 @@
+/* Top of a trade home page. The quote card sits in a notch cut out of the photo, with an even gap all round.
+   --cut is how far the notch reaches up into the photo. */
+.op{--cut:262px;--gap2:16px;--r2:min(var(--r-lg,28px),28px);--pad2:var(--op-pad,max(clamp(20px,3.4vw,48px),calc((100vw - 1440px)/2 + 48px)));background:var(--bg);color:var(--ink)}
+.op *,.op-facts *{box-sizing:border-box}
+.op-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(476px,1fr);gap:24px 48px;align-items:end;padding:clamp(20px,2.4vw,36px) var(--pad2) clamp(24px,2.2vw,32px)}
+.op h1{margin:0;max-width:20ch;font-family:var(--font-display);font-size:clamp(2.5rem,1.35rem + 3.1vw,4.25rem);line-height:1.03;text-wrap:balance;color:var(--ink)}
+.op .grate{margin:-6px 0 4px;font-size:1rem;gap:4px 7px;min-height:44px;color:var(--ink)}.op .grate>svg{width:18px;height:18px}.op .grate b{font-size:1rem}.op .hstars{width:80px;height:16px}
+.op-side{display:grid;gap:20px;padding-bottom:4px}.op-side p{margin:0;font-size:1.1875rem;line-height:1.5;color:var(--ink);max-width:56ch}
+.op-act{display:flex;flex-wrap:wrap;gap:10px}.op-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:var(--r-btn,999px);background:var(--primary);color:var(--op-on);font:600 1.0625rem/1.1 var(--font-body);text-decoration:none;white-space:nowrap;transition:background-color .15s,box-shadow .15s}@media(hover:hover){.op-btn:not(.op-soft):hover{background:var(--primary-hover);color:var(--op-on)}.op-soft:hover{background:color-mix(in srgb,var(--primary) 13%,#fff);color:var(--ink)}}
+.op-soft{background:var(--surface);color:var(--ink)}.op-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sg{flex:none}
+.op-pic{position:relative;width:calc(100% - 24px);max-width:1680px;margin-inline:auto;border-radius:var(--r2);overflow:hidden;background:var(--line)}.op-pic img{display:block;width:100%;height:clamp(480px,37vw,640px);object-fit:cover;object-position:var(--op-focus)}
+.op-cut{position:relative;width:min(1160px,calc(100% - 200px));margin:calc(var(--cut)*-1) auto 0;padding:var(--gap2) var(--gap2) 0;background:var(--bg);border-radius:calc(var(--r2) + var(--gap2)) calc(var(--r2) + var(--gap2)) 0 0}
+.op-cut::before,.op-cut::after{content:"";position:absolute;top:calc(var(--cut) - var(--r2));width:var(--r2);height:var(--r2)}.op-cut::before{left:calc(var(--r2)*-1);background:radial-gradient(circle at 0 0,transparent calc(var(--r2) - .5px),var(--bg) var(--r2))}.op-cut::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--r2) - .5px),var(--bg) var(--r2))}
+.op-form{position:relative;min-height:calc(var(--cut) - var(--gap2));padding:24px 28px 28px;border-radius:var(--r2);background:var(--surface)}
+.op-form .qf.qf.qf-hero .qf-option{--tile:var(--op-tile)}.op-form .qf.qf.qf-hero [data-tap] .qf-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.op-form .qf.qf.qf-hero [data-tap] .qf-option{min-height:68px;background:var(--op-tile);padding:8px 12px 8px 8px;gap:12px}
+.op-form .qf.qf.qf-hero [data-tap] .qf-more{position:absolute;top:-12px;right:4px;width:auto;min-height:44px;padding:0 4px;background:none}
+/* A picked or pointed-at answer. These sit after the tile colour above, which used to win and leave white words on a white tile. */
+@media(hover:hover){.op-form .qf.qf.qf-hero [data-tap] .qf-option:not(:has(:checked)):hover{background:color-mix(in srgb,var(--primary) 13%,#fff);color:var(--ink)}}
+.op-form .qf.qf.qf-hero [data-tap] .qf-option:has(:checked){background:var(--primary);color:var(--on-primary);box-shadow:none}
+.op-form .qf.qf .qf-media{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:min(var(--r-sm,12px),12px);overflow:hidden;color:var(--primary);background:var(--surface)}.op-form .qf.qf .qf-media img{width:100%;height:100%;object-fit:cover}.op-form .qf.qf .qf-media svg{width:28px;height:28px}
+.op-facts{--pad2:var(--op-pad,max(clamp(20px,3.4vw,48px),calc((100vw - 1440px)/2 + 48px)));background:var(--bg);color:var(--ink);padding:clamp(36px,4vw,60px) var(--pad2) clamp(44px,5vw,76px)}
+.op-facts dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}.op-facts dt{display:flex;align-items:center;gap:10px;font:500 1.375rem/1.2 var(--font-display);letter-spacing:-.015em}.op-facts dt .sg{color:var(--primary)}.op-facts dd{margin:6px 0 0;color:var(--muted);line-height:1.45}.op-facts dd a{color:inherit}
+@media(max-width:1180px){.op-top{grid-template-columns:minmax(0,1fr);gap:18px}.op-pic img{height:min(56vw,460px)}.op-cut{width:auto;margin:var(--gap2) 12px 0;padding:0;border-radius:0}.op-cut::before,.op-cut::after{display:none}.op-form{min-height:0;padding:20px}}
+@media(max-width:1000px){.op-facts dl{grid-template-columns:1fr 1fr}.op-form .qf.qf.qf-hero [data-tap] .qf-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.op{--gap2:12px}.op .grate{margin-bottom:0}.op h1{font-size:clamp(2.25rem,10.4vw,2.75rem)}.op-side p{font-size:1.0625rem}.op-act .op-btn{flex:1 1 100%}
+  .op-pic img{height:270px;object-position:var(--op-focus-ph)}.op-form{padding:18px 12px 12px}.op-form .qf.qf.qf-hero [data-tap] .qf-options{gap:8px}.op-form .qf.qf.qf-hero [data-tap] .qf-option{padding-left:8px;gap:10px;min-height:64px}.op-form .qf.qf.qf-hero [data-tap] .qf-more{position:static}.op-form .qf.qf .qf-label{line-height:1.25}.op-form .qf.qf .qf-media{width:44px;height:44px}
+  .op-facts dl{gap:22px 18px}.op-facts dt{gap:8px;font-size:1.125rem}.op-facts dt .sg{width:22px;height:22px}}
+/* First tap: plain tiles, no circles, no empty line kept for errors */
+.op-form .qf.qf.qf-hero{position:relative;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.op-form .qf.qf .qf-top{margin-bottom:18px}.op-form .qf.qf [data-tap]{min-height:0}.op-form .qf.qf[data-at="0"] .qf-error,.op-form .qf.qf .qf-choice .qf-error[hidden]{display:none!important}
+.op-form .qf.qf.qf-hero legend{float:none;margin:0;padding:0}.op-form .qf.qf.qf-hero [data-step] .qf-options{margin-top:16px}.op-form .qf.qf.qf-hero [data-tap] .qf-option::after{display:none}
+.op-form .qf.qf.qf-hero [data-tap] .qf-more .qf-label{font-weight:500;text-decoration:underline;text-underline-offset:.25em}
+/* A phone number stays on one line. Small phones (360px): smaller icons and text, so long words stay inside their button. */
+.op-facts .op-tel{white-space:nowrap}
+@media(max-width:380px){.op-form .qf.qf.qf-hero [data-tap] .qf-option{gap:8px;padding:8px 6px 8px 8px}.op-form .qf.qf.qf-hero [data-tap] .qf-option .qf-label{font-size:.9375rem}.op-form .qf.qf [data-tap] .qf-media{width:36px;height:36px}.op-form .qf.qf [data-tap] .qf-media svg{width:22px;height:22px}
+  .op-facts dl{gap:22px 14px}.op-facts dt{gap:6px}.op-facts dt .sg{width:20px;height:20px;flex:none}.op-facts .op-tel{font-size:1rem}}
+
+/* On a phone the 3D tool runs to the edge, so its dark section ends with it. */
+@media(max-width:760px){.deep.deep.deep{padding-bottom:0}}

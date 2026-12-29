@@ -1,0 +1,8 @@
+---
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro';
+const P = site.extra!.projects;
+---
+<Page title={`Window and door projects | ${site.brand.name}`} description="Four window and door jobs, with the problem, what we found in the wall, and what we did about it." crumbs={[['Our work', '/our-work/']]}>
+  <section class="phead"><div class="wrap"><div class="head" style="margin:0"><h1>What was wrong, what we did</h1><p class="lead">New windows all look good in photos. The useful part is what turned up when the old ones came out.</p>{site.demo && <p class="note">These are sample projects with stock photos. They show how a real job would be written up.</p>}</div></div></section>
+  <section class="sec tight"><div class="wrap" style="display:grid;gap:clamp(56px,7vw,104px)">{P.map((p: any, i: number) => <article class:list={['split alt', i % 2 ? 'wide-r' : 'wide-l']}>{i % 2 === 0 && <Shot id={p.photo} priority={i === 0} />}<div class="stack"><h2>{p.name}</h2><p class="quiet">{p.place}. {p.count}, {p.days}.</p><p>{p.brief}</p><a class="link" href={`/our-work/${p.slug}/`}>Read what we found<span hidden> in {p.name}</span></a></div>{i % 2 === 1 && <Shot id={p.photo} />}</article>)}</div></section>
+</Page>

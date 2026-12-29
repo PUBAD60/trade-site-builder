@@ -1,0 +1,9 @@
+---
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro';
+const list = site.services.filter((s) => s.group === 'doors');
+---
+<Page title={`Patio and entry doors in ${site.contact.city} | ${site.brand.short}`} description="Patio doors and front doors fitted as a complete unit, on a level, drained threshold. What to check before you replace one." crumbs={[['Doors', '/doors/']]}>
+  <section class="phead"><div class="wrap split"><div class="stack"><h1>A door is only as good as the floor under it</h1><p class="lead">We fit patio and entry doors as whole units and put the threshold right first. Most doors that stick or leak were let down by what is below them.</p><a class="btn" href="/quote/?job=doors">Get a door quote</a></div><Shot id="livingroom" casing priority /></div></section>
+  <section class="sec tight"><div class="wrap two">{list.map((s) => <a class="job" href={`/doors/${s.slug}/`}><Shot id={s.photo as string} /><h2 style="font-size:1.9rem;margin:22px 0 8px">{s.name}</h2><p>{s.short}</p></a>)}</div></section>
+  <section class="sec tight"><div class="wrap split top-al"><h2>Three checks to do before you call</h2><ol class="steps">{[['Paper test', 'Shut a strip of paper in the door. If it slides out easily, the seal is worn. That part is cheap.'], ['Marble test', 'Put a marble on the threshold. If it rolls toward the room, water does too.'], ['Hinge test', 'Lift the handle. If the door moves, tighten or lengthen the top hinge screws first.']].map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
+</Page>

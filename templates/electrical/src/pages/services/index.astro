@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, photos, city, name, service } from '../../lib/site';
+const groups = [
+  { title: 'Something’s wrong', body: 'Faults, worn-out parts and wiring you do not trust.', photo: 'meter', slugs: ['troubleshooting', 'rewiring', 'safety-inspections'] },
+  { title: 'More power', body: 'For the car, the heat pump, or the next outage.', photo: 'evcar', slugs: ['panel-upgrades', 'ev-chargers', 'generators'] },
+  { title: 'Better rooms', body: 'Light where you need it and outlets where you want them.', photo: 'kitchen2', slugs: ['lighting-and-fans', 'outlets-and-switches'] },
+].map((g) => ({ ...g, items: g.slugs.map(service).filter(Boolean) }));
+---
+<Base title={`Electrical services in ${city} | ${name}`} description={`Repairs, panels, EV chargers, lighting, outlets, generators, rewiring and safety inspections for homes in ${city}.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Services" /><div class="stack"><h1>Home electrical work, start to finish</h1><p class="lead">We work on houses, not office blocks. Pick the job, or call and describe it.</p></div></div></section>
+  {groups.map((g, i) => <section class:list={['sec-tight', { grey: i === 1 }]}><div class:list={['wrap two', i % 2 ? 'wide-r' : 'wide-l']}>
+    {i % 2 === 1 && <Photo photos={photos} id={g.photo} sizes="(min-width:900px) 480px, 92vw" class="tall" />}
+    <div><div class="head" style="margin-bottom:1.5rem"><h2>{g.title}</h2><p class="lead">{g.body}</p></div><ul>{g.items.map((s) => <li><a class="dir-row" style="grid-template-columns:1fr auto;padding-inline:0" href={`/services/${s.slug}/`}><strong>{s.name}</strong><span class="dir-price">{s.price}</span><small style="grid-column:1">{s.short}</small></a></li>)}</ul></div>
+    {i % 2 === 0 && <Photo photos={photos} id={g.photo} sizes="(min-width:900px) 480px, 92vw" class="tall" />}
+  </div></section>)}
+  <Cta title="Not on the list?" body="If it is wired into your house, we can probably help. If we cannot, we will say so on the phone." />
+</Base>

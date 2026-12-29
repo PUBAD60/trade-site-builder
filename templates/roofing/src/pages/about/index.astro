@@ -1,0 +1,14 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+import { fill } from '../../lib/roof';
+const a = site.extra!.about, t = site.trust;
+---
+<Base title={`About ${site.brand.name}`} description={`Who ${site.brand.name} is, how the crew works, and how to check a roofer’s insurance before you sign.`} crumbs={[['About', '/about/']]}>
+  <Title title="Roofers. That is the whole job." lede={fill(site, a.story[0])} photo="crew" />
+  <section class="sec sec-tint"><div class="wrap two two-75"><div><h2>Why the name</h2><p class="lede sub">{fill(site, a.story[1])}</p><h2 class="next">How the crew works</h2><ul class="ticks sub"><li>The person who measures your roof writes your quote</li><li>One foreman on site from the first tarp to the last sweep</li><li>Ropes and harnesses on steep roofs</li><li>No door knocking, and no price that expires tonight</li></ul></div><Pic id="gear" class="photo tall" sizes="(min-width:900px) 38vw, 100vw" /></div></section>
+  <section class="sec"><div class="wrap two"><div><h2>Check us before you sign</h2><p class="lede sub">Do this with every roofer, including us.</p></div>
+    <ul class="ticks">{(t.licences ?? []).map((l) => <li><b>{l.label}</b> {l.number}</li>)}{t.insurer && <li><b>Insured by</b> {t.insurer}</li>}<li><b>General liability.</b> It pays if we damage your house. Ask for the certificate, sent by the insurance agent.</li><li><b>Workers’ compensation.</b> It pays if someone gets hurt on your roof. Not every state requires it, so ask.</li><li><b>City registration.</b> Some cities register roofing contractors even when the state does not license them.</li>{t.warranty && <li><b>Warranty in writing.</b> Ours is a {t.warranty}. <a href="/warranty/">Read it</a>.</li>}{(t.memberships ?? []).map((m) => <li>{m}</li>)}</ul></div></section>
+  <Band />
+</Base>
+<style>.sub{margin-top:18px}.next{margin-top:48px}:global(.tall img){height:100%;max-height:640px;object-position:50% 30%}</style>

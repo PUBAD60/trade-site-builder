@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Services from '../../components/Services.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config'; import { services } from '../../lib';
+const build = services.filter((s) => ['design', 'patio', 'wall', 'planting', 'lighting'].includes(s.job)), care = services.filter((s) => !build.includes(s));
+---
+<Base title={`Landscaping services in ${site.contact.city} | ${site.brand.name}`} description="Garden design, patios, retaining walls, planting, lighting, sprinklers, new lawns, upkeep and cleanups.">
+  <div class="wrap page-top"><h1>What we do</h1><p class="lede">Half our work is building gardens. The other half is keeping them going. You can hire us for either.</p></div>
+  <section class="wrap" style="padding-bottom:clamp(56px,7vw,100px)"><h2 style="margin-bottom:28px">Build</h2><Services items={build} /></section>
+  <section class="sec stone"><div class="wrap"><h2 style="margin-bottom:28px">Water, lawn and upkeep</h2><Services items={care} /></div></section>
+  <Closing title="Not sure which one you need?" text="Describe the problem and we will tell you which job it is, or whether it is a job at all." />
+</Base>

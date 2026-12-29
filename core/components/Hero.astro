@@ -1,0 +1,24 @@
+---
+/** Home hero: a real photo with clean edges, headline, call button and stars, and the first quote question
+ *  in a slim strip cut out of the bottom of the photo.
+ *  look   wide   photo runs edge to edge behind the words. Needs a photo with a calm area; `wash` lifts the text side
+ *         frame  same, inside a rounded card with a margin around it
+ *         split  solid colour beside a photo, one clean edge between them
+ *         stage  headline and call button on top, a full-width photo underneath
+ *         studio words and options beside a live 3D model. Pass the site's 3D tool in the `tool` slot
+ *  tone   the hero's own colour (panel, or phone background), and `ink` for text on it
+ *  wash   colour laid over the text side of the photo (wide and frame)
+ *  from   where the photo starts under the wash (wide and frame), to push its subject away from the words
+ *  side   where the words sit
+ *  cut    where the strip sits: full (centred), left or right (runs off that edge)
+ *  row    put the question beside its answers (five answers or fewer)
+ *  focus  object-position of the photo
+ *  Slots: photo, default (h1, text, Proof), form (QuoteForm). */
+import '../styles/hero.css'; import '../styles/studio.css';
+interface Props { look: 'wide' | 'frame' | 'split' | 'stage' | 'studio'; tone: string; ink?: string; wash?: string; from?: string; side?: 'left' | 'right'; cut?: 'full' | 'left' | 'right'; row?: boolean; focus?: string }
+const { look, tone, ink = 'var(--ink)', wash, from = '0px', side = 'left', cut = 'full', row = false, focus = '50% 50%' } = Astro.props;
+---
+<section class:list={['hero', `is-${look}`, `hero-${side}`, row && 'hero-row', wash && 'has-wash']} style={`--tone:${tone};--on-tone:${ink};--focus:${focus};--from:${from}${wash ? `;--wash:${wash}` : ''}`}>
+  <div class="hero-top">{look === 'studio' ? <slot name="tool" /> : <><div class="hero-pic"><slot name="photo" /></div><div class="hw"><div class="hero-say"><slot /></div></div></>}</div>
+  <div class={`hero-cut cut-${cut}`}><slot name="form" /></div>
+</section>

@@ -1,0 +1,10 @@
+---
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import PageHead from '../../components/PageHead.astro'; import Photo from '@core/components/Photo.astro'; import QuotePanel from '../../components/QuotePanel.astro'; import { jobs } from '../../content/jobs'; import { crumbs } from '@core/lib/schema';
+const name = (slug: string) => site.services.find((s) => s.slug === slug)?.name;
+---
+<Base title={`Our plumbing work | ${site.brand.name}`} description="Bathrooms, water heaters, kitchens and sewer lines: what was wrong, what was done, and how to look after it." schema={[crumbs(site, [['Home', '/'], ['Our work', '/work/']])]}>
+  <PageHead title="Our work" lead="Good plumbing disappears behind a wall, so each job says what is back there.">{site.demo && <p class="sample">Sample jobs. The photos are stock photos and show the type of work, not this company's own projects.</p>}</PageHead>
+  <section class="band"><div class="wrap list">{jobs.map((j, i) => <article class:list={{ flip: i % 2 }}><a class="pic" href={`/work/${j.slug}/`} tabindex="-1" aria-hidden="true"><Photo photos={photos} id={j.photo} alt="" sizes="(max-width:800px) 100vw, 720px" priority={i === 0} /></a><div><h2><a href={`/work/${j.slug}/`}>{j.title}</a></h2><p class="lead">{j.summary}</p><p class="soft">{j.place}{name(j.service) && `, ${name(j.service)!.toLowerCase()}`}</p></div></article>)}</div></section>
+  <QuotePanel title="Have a job like one of these?" />
+</Base>
+<style>.list{display:grid;gap:clamp(48px,6vw,88px)}article{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,64px);align-items:center}.flip{grid-template-columns:5fr 7fr}.flip .pic{order:2}.pic{aspect-ratio:3/2;display:block}article div{display:grid;gap:12px}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}@media(max-width:800px){article,.flip{grid-template-columns:minmax(0,1fr)}.flip .pic{order:0}}</style>

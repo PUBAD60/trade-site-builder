@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Planner from '../components/Planner.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import { x, name } from '../lib/site';
+const r = x.planner.results;
+---
+<Base title={`Panel planner: will your panel take it? | ${name}`} description="Set your main breaker size and what your home runs, add an EV charger, heat pump, induction range or hot tub, and see if it likely fits.">
+  <section class="phead" style="padding-bottom:0"><div class="wrap"><Crumbs items={[]} here="Panel planner" /><div class="stack"><h1>Will your panel handle it?</h1><p class="lead">Set it up like the one on your wall, then add what you want. It takes a minute, and you do not need to leave your details.</p></div></div></section>
+  <section class="sec-tight"><div class="wrap"><div class="grey" style="border-radius:var(--r-lg);padding:clamp(1rem,3vw,2.5rem)"><Planner /></div></div></section>
+  <section class="sec-tight"><div class="wrap two wide-r"><h2>What the three results mean</h2><dl class="dl">{['fits', 'check', 'upgrade'].map((k) => <div><dt style="color:var(--ink);font-weight:600">{r[k].title}</dt><dd style="font-weight:400">{r[k].body}</dd></div>)}</dl></div></section>
+  <section class="sec-tight grey"><div class="wrap two wide-r"><h2>How to find your main breaker</h2><ol class="steps">
+    <li><h3>Open the panel door</h3><p class="muted">Usually a grey metal door in the basement, garage or hall. Only the door. Leave the screwed-on cover alone.</p></li>
+    <li><h3>Find the biggest switch</h3><p class="muted">It sits at the top or bottom, apart from the others. The number on its handle is the size in amps.</p></li>
+    <li><h3>No main switch, or fuses?</h3><p class="muted">Pick “Not sure”. In some homes the main breaker is outside by the meter. Send us a photo and we will tell you.</p></li></ol></div></section>
+  <section class="sec-tight"><div class="wrap two wide-r"><div class="stack"><h2>Want it checked properly?</h2><p class="lead">Send your setup with the form. We do the load calculation at the visit, and the quote visit is free.</p></div><QuoteBlock /></div></section>
+</Base>

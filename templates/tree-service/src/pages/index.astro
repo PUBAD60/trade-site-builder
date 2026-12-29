@@ -1,0 +1,57 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../site.config'; import Layout from '../components/Layout.astro'; import Pic from '../components/Pic.astro'; import TreeTool from '../components/TreeTool.astro'; import HeightPrice from '../components/HeightPrice.astro'; import Jobs from '../components/Jobs.astro'; import Faq from '../components/Faq.astro'; import Closing from '../components/Closing.astro'; import Reviews from '../components/Reviews.astro';
+import Coverage from '@core/components/Coverage.astro'; import Opening from '@core/components/Opening.astro'; import photos from '../photos.manifest.json';
+const { contact: c, trust: t, extra } = site, x = extra!, who = extra!.arborists[0], svc = (s: string) => site.services.find((x) => x.slug === s)!;
+const big = [svc('tree-removal'), svc('pruning')], rest = site.services.filter((s) => !big.includes(s));
+const checks = [t.insurer && ['Can your insurer send me the certificate?', 'Yes. It comes from them, straight to your inbox, before we start.'], ['Who looks at my tree?', who ? `${who.name}, ${who.credential}, ID ${who.id}${site.demo ? ' (sample)' : ''}. You can look the ID up.` : 'The person who will be on site, by name.'], ['Do you want money up front?', 'No. You pay when the work is done and you have walked around it.'], ['Will you use climbing spikes?', 'Only on a tree that is coming down. They wound a tree that is staying.'], ['Would you top it?', 'No. If someone offers to top your tree, call someone else.']].filter(Boolean) as string[][];
+---
+<Layout title={`Tree removal and pruning in ${c.city}, ${c.region}`} description={`Tree removal, pruning and stump grinding in ${c.city}. See the cut in 3D, get a typical range and a written quote before anyone climbs.`}>
+  <Opening site={site} title={x.hero.title.replace('{city}', c.city)} text={x.hero.text} second={{ label: 'See a tree in 3D', href: '#tree', icon: 'turn' }}
+    photo={{ id: 'top', ...(photos as any).top }} tall={{ id: 'top-tall', ...(photos as any)['top-tall'] }} focus="50% 88%" focusPhone="50% 50%" ask="What does your tree need?"
+    picks={x.picker.map((q: any) => ({ value: q.job, label: q.label, media: `<img src="/photos/t-${q.job}-200.webp" width="56" height="56" alt="" />` }))} facts={x.facts} />
+
+  <section class="sec deep" id="tree"><div class="wrap"><div class="deep-head"><h2>See the cut before we make it</h2><p>Pick a cut on a 40-foot oak and see what comes off, from the ground and from the side. Then ask us to quote that one.</p></div><TreeTool title="What will the tree look like after?" start="deadwood" cuts /></div></section>
+
+  <section class="sec white"><div class="wrap">
+    <div class="head row"><h2>What we do, and where the price starts</h2><a class="more" href="/services/">All services</a></div>
+    <div class="svc"><div class="svc-big">{big.map((s) => <a href={`/services/${s.slug}/`}><Pic id={s.image!} sizes="(max-width:860px) 100vw, 400px" /><span class="svc-t"><h3>{s.name}</h3><span class="tag">{s.price}</span></span><p class="muted">{s.short}</p></a>)}</div>
+      <ul class="svc-list">{rest.map((s) => <li><a href={`/services/${s.slug}/`}><h3>{s.name}</h3><span class="tag plain">{s.price}</span><p class="muted">{s.short}</p></a></li>)}</ul></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>Roughly what will it cost?</h2><p class="lead">Height sets most of the price. Pick the drawing closest to your tree.</p></div><HeightPrice /></div></section>
+
+  <section class="sec white"><div class="wrap"><div class="head row"><div><h2>Recent jobs</h2><p class="lead">{site.demo ? 'Sample jobs, to show how each one is written up.' : 'What was wrong, what we did, how long it took.'}</p></div><a class="more" href="/our-work/">See all jobs</a></div><Jobs jobs={extra!.work.slice(0, 3)} /></div></section>
+
+  <section class="sec"><div class="wrap split top-al">
+    <div class="stack wide"><h2>What happens after you ask</h2>
+      <ol class="steps"><li><h3>We call within one working day</h3><p>If photos are enough we price from them. If not, we set a time to visit.</p></li><li><h3>You get one written price</h3><p>It lists each tree, the stump, the haul-away and anything we will not be doing.</p></li><li><h3>We settle a date and a plan</h3><p>Where the truck parks, what moves off the lawn, whether the neighbors need a note.</p></li><li><h3>We cut, chip and rake</h3><p>You walk around it with the lead climber, then you pay.</p></li></ol></div>
+    <Pic id="chipper" sizes="(max-width:860px) 100vw, 560px" />
+  </div></section>
+
+  <section class="sec on-dark"><div class="wrap asks"><div class="stack"><h2>Ask any tree company this. Us too.</h2><p class="lead">Someone knocking on doors after a storm will struggle with most of these.</p><a class="btn hi" href="/credentials/" style="justify-self:start">Insurance and credentials</a></div><dl>{checks.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl></div></section>
+
+  <section class="sec"><div class="wrap"><div class="head row"><h2>What customers say</h2><a class="more" href="/reviews/">All reviews</a></div><Reviews items={site.reviews.slice(0, 3)} bar /></div></section>
+
+  <section class="sec white"><AreaMap site={site} title={`Around ${c.city}`} text="The trees change from town to town, and so does the work." areaBase="/areas/" note="trees"><div class="zip"><Coverage site={site} label="Do we work on your street?" yes="Yes, we work in {area}." no="That ZIP is outside our usual area. Call and we will tell you straight." /></div></AreaMap></section>
+
+  <section class="sec"><div class="wrap faqs"><div class="head row"><h2>Before you call</h2><a class="more" href="/faq/">All questions</a></div><Faq items={site.faq.slice(0, 5)} /></div></section>
+  <Closing />
+</Layout>
+<style>
+  /* 3D section on the dark band, right under the opening */
+  .deep{background:var(--dark);color:#fff}.deep-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}.deep h2{max-width:14ch}.deep-head p{font-size:1.125rem;line-height:1.55;max-width:46ch;color:#ece8e4}
+  @media(max-width:1000px){.deep-head{grid-template-columns:minmax(0,1fr)}}
+  .deep :global(.tt){color:var(--ink)}
+  .zip{margin-block:4px 8px}
+  @media(min-width:861px){.faqs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}.faqs .head.row{grid-template-columns:1fr;align-content:start;justify-items:start;gap:16px}}
+  .svc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 64px}.svc-big{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}.svc a{text-decoration:none}.svc a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+  .svc-big a{display:grid;gap:12px;align-content:start}.svc-big :global(img){width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-lg)}.svc-t{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center}.svc-big h3{font-size:1.375rem}
+  .svc-list{list-style:none;padding:0;border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}.svc-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding-block:20px;border-bottom:1px solid var(--line);align-items:center}.svc-list p{grid-column:1/-1}
+  .steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:26px}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:2px 16px}.steps li::before{content:counter(s);font:700 1.75rem/1 var(--font-display);grid-row:span 2;padding-top:2px}.steps p{color:var(--muted);max-width:34rem}
+  .asks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 80px}.asks dl{display:grid}.asks dl div{padding-block:20px;border-top:1px solid color-mix(in srgb,var(--on-dark) 30%,transparent);display:grid;gap:4px}.asks dt{font-weight:600;font-size:1.1875rem;line-height:1.35}.asks dd{margin:0}
+  .towns{list-style:none;padding:0;border-top:1px solid var(--line)}.towns a{display:grid;grid-template-columns:9rem 1fr;gap:4px 16px;min-height:56px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line);text-decoration:none}.towns b{font-weight:600}.towns a:hover b{text-decoration:underline}.split :global(.towns-pic img){aspect-ratio:4/5;object-fit:cover}
+  @media(max-width:900px){.svc,.asks{grid-template-columns:1fr}}
+  @media(max-width:760px){.split :global(.towns-pic img){aspect-ratio:3/2}}
+  @media(max-width:520px){.svc-big{grid-template-columns:1fr}.svc-big :global(img){aspect-ratio:4/3}.towns a{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,44 @@
+---
+/** Core quote form plus: attached tool result, Continue for prefilled answers, our number under the 911 button, next steps after sending. */
+import QuoteForm from '@core/components/QuoteForm.astro';
+import { site, tel, phone, name, covered } from '../lib/site';
+---
+<div class="qbox" id="quote-box" data-tel={tel} data-phone={phone} data-name={site.brand.short ?? name} data-zips={covered.areas.flatMap((a) => a.zips).join(" ")}>
+  <div class="att" data-att hidden tabindex="-1"><p><b data-att-title></b><span data-att-text></span></p><button type="button" data-att-x>Remove</button></div>
+  <p class="urgent" data-urgent hidden><b>This sounds urgent. Please call too.</b> <a href={tel}>{phone}</a> <span>{site.contact.emergency}</span></p>
+  <QuoteForm site={site} />
+  <p data-next-steps hidden style="margin-top:1rem"><a class="link" href="/thank-you/">See what happens next</a></p>
+</div>
+<script>
+  import { restore, clear } from '../lib/attach';
+  const box = document.querySelector<HTMLElement>('#quote-box')!, form = box.querySelector<HTMLFormElement>('[data-quote]')!;
+  // A choice that is already marked (from a link, a tool, Back, or the keyboard) gets a Continue button.
+  const keep = document.createElement('button'); keep.type = 'button'; keep.className = 'qf-keep'; keep.textContent = 'Continue'; keep.hidden = true;
+  const sync = () => {
+    const step = [...form.querySelectorAll<HTMLElement>('[data-step]')].find((s) => !s.hidden);
+    const picked = step?.dataset.type === 'choice' ? step.querySelector<HTMLInputElement>('input:checked') : null;
+    keep.hidden = !picked; if (picked && keep.parentElement !== step) step!.append(keep);
+  };
+  keep.addEventListener('click', () => keep.closest('[data-step]')!.querySelector('input:checked')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })));
+  document.addEventListener('quote:step', sync); document.addEventListener('quote:change', sync);
+  document.addEventListener('quote:done', () => { clear(); box.querySelector<HTMLElement>('[data-att]')!.hidden = true; box.querySelector<HTMLElement>('[data-next-steps]')!.hidden = false; });
+  const val = (n: string) => form.querySelector<HTMLInputElement>(`[name=${n}]:checked`)?.value;
+  const urgent = () => { const job = val('job') === 'trouble'; box.querySelector<HTMLElement>('[data-urgent]')!.hidden = !(val('when') === 'today' || (job && val('scope') === 'house')); };
+  document.addEventListener('quote:done', urgent);
+  // Contact step: say so if the ZIP is outside the area, and put each error beside its own field.
+  const contact = form.querySelector<HTMLElement>('[data-type=contact]')!, zip = form.querySelector<HTMLInputElement>('[name=zip]')!;
+  const far = document.createElement('p'); far.className = 'far'; far.textContent = 'That ZIP is outside our usual area. Send this anyway and we will tell you if we can come.'; contact.querySelector('legend')!.after(far);
+  document.addEventListener('quote:step', () => { far.hidden = box.dataset.zips!.split(' ').includes(zip.value.trim()); }); far.hidden = true;
+  const says: Record<string, string> = { name: 'Please add your name.', phone: 'Please add a 10-digit phone number.', email: 'That email does not look right.' };
+  contact.querySelectorAll<HTMLInputElement>('.qf-input').forEach((i) => {
+    const e = document.createElement('span'); e.className = 'ferr'; e.id = `err-${i.name}`; e.textContent = says[i.name]; e.hidden = true; i.after(e);
+    new MutationObserver(() => { const bad = i.getAttribute('aria-invalid') === 'true'; e.hidden = !bad; if (bad) i.setAttribute('aria-describedby', e.id); else i.removeAttribute('aria-describedby'); }).observe(i, { attributes: true, attributeFilter: ['aria-invalid'] });
+  });
+  // Photos: keep the first four, and name the button for what it does.
+  const pics = form.querySelector<HTMLInputElement>('[name=photos]')!, go = pics.closest('[data-step]')!.querySelector<HTMLElement>('[data-next]')!, skip = go.textContent;
+  pics.addEventListener('change', () => { if (pics.files!.length > 4) { const d = new DataTransfer(); [...pics.files!].slice(0, 4).forEach((f) => d.items.add(f)); pics.files = d.files; } go.textContent = pics.files!.length ? `Continue with ${pics.files!.length} photo${pics.files!.length > 1 ? 's' : ''}` : skip; });
+  const stop = form.querySelector<HTMLElement>('[data-stopbox]')!;
+  new MutationObserver(() => { if (stop.querySelector('.alt') || !stop.querySelector('.qf-call')) return; const a = document.createElement('a'); a.className = 'qf-call alt'; a.href = box.dataset.tel!; const num = document.createElement('span'); num.textContent = box.dataset.phone!; a.append(`Then call ${box.dataset.name} `, num); stop.append(a); }).observe(stop, { childList: true });
+  box.querySelector('[data-att-x]')!.addEventListener('click', () => { clear(); document.dispatchEvent(new CustomEvent('quote:set', { detail: { id: 'details', value: '' } })); box.querySelector<HTMLElement>('[data-att]')!.hidden = true; });
+  addEventListener('DOMContentLoaded', () => { restore(); sync(); }); if (document.readyState === 'complete') { restore(); sync(); }
+</script>

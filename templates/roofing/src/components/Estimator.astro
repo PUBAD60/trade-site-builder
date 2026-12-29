@@ -1,0 +1,55 @@
+---
+import site from '../../site.config';
+import { roofRange, usd } from '../lib/roof';
+const e = site.extra!.estimator, s = e.start, r = roofRange(e, s);
+const groups = [['stories', 'Stories', e.stories], ['garage', 'Garage', e.garage], ['pitch', 'How steep is it?', e.pitch], ['material', 'New roof', e.materials], ['layers', 'Shingle layers up there now', e.layers]] as [string, string, any[]][];
+---
+<noscript><p class="lede">The estimator needs JavaScript. The prices per square are below, or call us.</p></noscript>
+<form class="est" data-est={JSON.stringify(e)}>
+  <div class="est-in">
+    <div class="est-size"><label for="est-sqft">Living area, all floors</label><output for="est-sqft" data-sqft class="num">{s.sqft.toLocaleString('en-US')} sq ft</output><input id="est-sqft" name="sqft" type="range" min={e.sqft.min} max={e.sqft.max} step={e.sqft.step} value={s.sqft} /></div>
+    {groups.map(([id, label, opts]) => <fieldset class={`est-${id}`}><legend>{label}</legend><div class="est-opts">{opts.map((o) => <label><input type="radio" name={id} value={o.value} checked={o.value === s[id]} /><span>{id === 'pitch' && <img src={`/pitch/${o.value}.svg`} alt="" width="64" height="48" />}{o.label}</span></label>)}</div></fieldset>)}
+  </div>
+  <div class="est-out">
+    <p>Likely range</p>
+    <p class="est-range num" data-range aria-live="polite">{usd(r.low)} to {usd(r.high)}</p>
+    <p><b class="num" data-squares>{r.squares} squares</b> of roof. A square is 100 square feet.</p>
+    <a class="btn" data-go href="/quote/?job=replace">Get an exact price</a>
+    <p class="small">{e.disclaimer}</p>
+    <p class="small">Leak or storm damage? A range would be a guess. <a href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a> and we will come and look.</p>
+  </div>
+</form>
+<style>
+  .est{display:grid;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);overflow:hidden}
+  .est-in{display:grid;gap:26px;padding:clamp(20px,3vw,40px)}
+  fieldset{border:0;min-width:0} legend,.est-size label{padding:0;font-weight:600;margin-bottom:10px}
+  .est-size{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
+  output{font:600 1.5rem/1 var(--font-display)}
+  input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--primary);cursor:pointer}
+  .est-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .est-opts label{position:relative;cursor:pointer}
+  .est-opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .est-opts span{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 15px;border:1.5px solid var(--line);border-radius:var(--r-md);transition:border-color .16s}
+  .est-opts label:hover span{border-color:var(--ink)}
+  .est-opts :checked+span{border-color:var(--ink);background:var(--surface);font-weight:600}
+  .est-opts :focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+  .est-pitch img{width:52px;height:39px;margin:8px 0}
+  .est-out{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,40px);background:var(--surface);border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .est-range{font:600 clamp(2.1rem,1.5rem + 2vw,3.1rem)/1.02 var(--font-display);letter-spacing:-.015em}
+  .est-out .btn{align-self:start}
+  @media (min-width:940px){.est{grid-template-columns:7fr 5fr}.est-out{border-top:0;border-left:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));justify-content:center}}
+  @media (max-width:480px){.est-out .btn{align-self:stretch}}
+</style>
+<script>
+  import { roofRange, sizeBand, usd, type Picks } from '../lib/roof';
+  document.querySelectorAll<HTMLFormElement>('[data-est]').forEach((f) => {
+    const e = JSON.parse(f.dataset.est!), $ = (q: string) => f.querySelector<HTMLElement>(q)!;
+    const run = () => {
+      const d = Object.fromEntries(new FormData(f)) as unknown as Picks; d.sqft = Number(d.sqft); const r = roofRange(e, d);
+      $('[data-sqft]').textContent = `${d.sqft.toLocaleString('en-US')} sq ft`; $('[data-range]').textContent = `${usd(r.low)} to ${usd(r.high)}`; $('[data-squares]').textContent = `${r.squares} squares`;
+      $('[data-go]').setAttribute('href', `/quote/?${new URLSearchParams({ job: 'replace', stories: d.stories, pitch: d.pitch, size: sizeBand(d.sqft), material: d.material })}`);
+    };
+    new URLSearchParams(location.search).forEach((v, k) => { if (k === 'sqft') (f.elements.namedItem('sqft') as HTMLInputElement).value = v; else { const i = [...f.querySelectorAll<HTMLInputElement>('input[type=radio]')].find((x) => x.name === k && x.value === v); if (i) i.checked = true; } });
+    f.addEventListener('input', run); f.addEventListener('submit', (ev) => ev.preventDefault()); run();
+  });
+</script>

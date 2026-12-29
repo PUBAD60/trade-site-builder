@@ -1,0 +1,15 @@
+---
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+export const getStaticPaths = () => site.extra!.work.map((j: any, i: number, a: any[]) => ({ params: { slug: j.slug }, props: { j, next: a[(i + 1) % a.length] } }));
+const { j, next } = Astro.props as any; const s: any = site.services.find((x) => x.slug === j.service), href = s ? `/services/${s.slug}/` : '/storm-damage/', name = s?.name ?? 'Storm damage';
+const tree = (id: string) => ({ avif: [900, 1500].map((w) => `/tree/${id}-wide-${w}.avif ${w}w`).join(', '), src: `/tree/${id}-wide-900.webp` });
+---
+<Layout title={`${j.title}, ${j.town}`} description={`${j.problem} ${j.result}`.slice(0, 155)} crumbs={[['Our work', '/our-work/'], [j.title, `/our-work/${j.slug}/`]]}>
+  <article class="wrap split top-al job-page"><div class="stack wide words"><div class="stack jt"><p><span class="tag">Job {j.no}</span></p><h1>{j.title}</h1></div>
+      <div class="stack"><h2>The problem</h2><p class="lead">{j.problem}</p></div><div class="stack"><h2>What we did</h2><ul class="ticks">{j.did.map((d: string) => <li>{d}</li>)}</ul></div><div class="stack"><h2>How it ended</h2><p class="lead">{j.result}</p></div></div>
+    <div class="stack facts"><Pic id={j.photo} sizes="(max-width:860px) 100vw, 580px" priority /><dl class="sheet">{[['Town', j.town], ['Tree', j.tree], ['Crew and gear', j.gear], ['Time on site', j.time]].map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Service</dt><dd><a href={href}>{name}</a></dd></div></dl>{site.demo && <p class="small muted">Sample job. The photo is stock.</p>}</div></article>
+  {j.mode && j.service === 'pruning' && <section class="sec white"><div class="wrap"><div class="head"><h2>What that kind of cut does</h2><p class="lead">Shown on our 3D oak, not on the tree from this job. Orange is what comes off.</p></div><div class="two">{[[`${j.mode}-cuts`, 'Oak model with the limbs to be cut marked in orange'], [j.mode, 'The same oak model after the cut']].map(([id, alt]) => <picture><source type="image/avif" srcset={tree(id).avif} sizes="(max-width:760px) 100vw, 600px" /><img src={tree(id).src} width="1500" height="1000" alt={alt} loading="lazy" /></picture>)}</div></div></section>}
+  <div class="wrap next"><a class="more" href={`/our-work/${next.slug}/`}>Next job: {next.title}</a></div>
+  <Closing title="Got a tree like this one?" href={s ? `/quote/?job=${s.job}` : '/quote/?job=storm'} />
+</Layout>
+<style>.job-page{padding-block:28px 72px}h2{font-size:1.375rem}.sheet{display:grid;margin-top:8px}.sheet div{display:grid;grid-template-columns:9rem 1fr;gap:12px;padding-block:12px;border-bottom:1px solid var(--line)}.sheet dt{color:var(--muted)}.sheet dd{margin:0;font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two img{border-radius:var(--r-lg);width:100%}.next{padding-block:20px}@media(max-width:760px){.two{grid-template-columns:1fr}.job-page{gap:28px}.words{display:contents}.jt{order:-2}.facts{order:-1}}</style>

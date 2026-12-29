@@ -1,0 +1,10 @@
+---
+/** Our work, for a lead with photos of its own jobs. Only their photos; the page is left out when there are none. */
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro';
+const W = (site.extra as any).lead.work as { id: string; alt: string; title: string }[];
+---
+<Page title={`Our work | ${site.brand.name}`} description={`Photos of window and door work by ${site.brand.name} in and around ${site.contact.city}.`} crumbs={[['Our work', '/our-work/']]}>
+  <section class="phead"><div class="wrap"><div class="head" style="margin:0"><h1>Our work</h1><p class="lead">Every photo on this page is our own work.</p></div></div></section>
+  <section class="sec tight"><div class:list={['wrap', W.length > 1 ? 'two' : 'w-solo']}>{W.map((w) => <figure style="margin:0"><Shot id={w.id} sizes="(min-width:900px) 46vw, 92vw" /><figcaption style="margin-top:.75rem"><strong>{w.title || w.alt}</strong></figcaption></figure>)}</div></section>
+</Page>
+<style>.w-solo{max-width:900px}</style>

@@ -1,0 +1,41 @@
+---
+import site from '../../site.config'; import Step from './Step.astro'; import { priceMix, range } from '../lib/price';
+const e = site.estimator!, min = site.extra!.projectMinimum;
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
+const qty = Object.fromEntries(e.jobs.map((j) => [j.id, j.unit!.start])), first = priceMix(e, min, qty, { material: 'vinyl', install: 'insert' });
+---
+<form class="est" data-est autocomplete="off">
+  <div>
+    <ul class="est-rows">{e.jobs.map((j) => <li><span><b>{j.label}</b><small>{usd(j.unit!.perLow)} to {usd(j.unit!.perHigh)} each in vinyl</small></span><Step id={`q-${j.id}`} label={`${j.label}: how many`} name={j.id} value={j.unit!.start} max={j.unit!.max} /></li>)}</ul>
+    {e.factors.map((f) => <fieldset><legend>{f.label}</legend><div class="chips">{f.options.map((o, i) => <label class="chip"><input type="radio" name={f.id} value={o.value} checked={i === 0} /><span>{o.label}</span></label>)}</div></fieldset>)}
+    <p class="pl-note">Not sure which way it goes in? <a href="/insert-or-full-frame/">See the two side by side.</a></p>
+  </div>
+  <div class="est-out">
+    <h2 style="font-size:1.3rem;font-weight:500">Your planning range</h2>
+    <p class="big-price" data-total aria-live="polite">{range(first)}</p>
+    <p data-why>For {first.count} units, installed.</p>
+    <p class="quiet">{e.disclaimer} Bay windows, entry doors, rot repair and odd shapes are priced at the measure.</p>
+    <a class="btn" data-go href="/quote/?job=replace">Add this to my quote</a>
+  </div>
+  <script type="application/json" data-json set:html={JSON.stringify({ e, min })} />
+</form>
+<script>
+  import { priceMix, range, usd } from '../lib/price'; import { quoteLink } from '../client/links';
+  document.querySelectorAll<HTMLFormElement>('[data-est]').forEach((f) => {
+    const { e, min } = JSON.parse(f.querySelector('[data-json]')!.textContent!), $ = (s: string) => f.querySelector<HTMLElement>(s)!;
+    let note = '';
+    $('[data-go]').addEventListener('click', () => { try { sessionStorage.setItem('price-note', note); } catch { /* the link still carries the basics */ } });
+    const run = () => {
+      const d = new FormData(f), qty: Record<string, number> = {}, picks: Record<string, string> = {};
+      e.jobs.forEach((j: any) => { qty[j.id] = Math.max(0, Math.min(j.unit.max, Math.round(Number(d.get(j.id))) || 0)); }); e.factors.forEach((x: any) => { picks[x.id] = String(d.get(x.id)); });
+      const r = priceMix(e, min, qty, picks), windows = r.count - (qty.patio || 0);
+      $('[data-total]').textContent = r.count ? range(r) : 'Add a window to start';
+      $('[data-why]').textContent = !r.count ? 'Use the plus buttons beside each style.' : r.hitMinimum ? `Our minimum for a crew visit is ${usd(min)}. Adding another window may not change the low end.` : `For ${r.count} ${r.count === 1 ? 'unit' : 'units'}, installed.`;
+      const go = $('[data-go]') as HTMLAnchorElement; go.hidden = !r.count;
+      go.href = quoteLink(windows, Object.keys(qty).filter((k) => qty[k] && k !== 'patio'), picks.material, qty.patio);
+      const list = e.jobs.filter((j: any) => qty[j.id]).map((j: any) => `${qty[j.id]} × ${j.label.toLowerCase()}`).join(', '), how = e.factors.map((x: any) => x.options.find((v: any) => v.value === picks[x.id])?.label.toLowerCase()).join(', ');
+      note = `${list}. ${how.charAt(0).toUpperCase() + how.slice(1)}. Planning range ${range(r)}.`;
+    };
+    f.addEventListener('input', run); f.addEventListener('submit', (x) => x.preventDefault()); run();
+  });
+</script>

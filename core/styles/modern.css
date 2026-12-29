@@ -1,0 +1,12 @@
+/* Shared finish. Shapes and colours come from each theme. */
+div:has(>.qf.qf),.qf.qf{border-color:var(--line);border-radius:var(--r-lg)}
+
+/* Desktop header: the links sit in the true center of the page, whatever the width of the name or the buttons. */
+.hdr-end{display:contents}
+@media(min-width:1181px){
+  header .wrap:has(>.hdr-end){display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:16px}
+  header .wrap:has(>.hdr-end)>*{margin-inline:0;justify-self:start}
+  header .wrap:has(>.hdr-end)>nav{justify-self:center}
+  header .wrap:has(>.hdr-end)>.hdr-end{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);justify-self:end}
+  header .wrap>.hdr-end>*{margin-inline:0}
+}

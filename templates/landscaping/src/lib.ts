@@ -1,0 +1,10 @@
+import site from '../site.config';
+import type { ServicePage } from '../content/services';
+import type { Project } from '../content/projects';
+import manifest from './photos.manifest.json';
+export const photos = manifest as any;
+export const services = site.services as ServicePage[];
+export const projects = site.extra!.projects as Project[];
+export const fill = (s: string) => s.replaceAll('{city}', site.contact.city).replaceAll('{brand}', site.brand.name);
+export const service = (slug: string) => services.find((s) => s.slug === slug)!;
+export const quoteFor = (job: string) => `${site.cta.href}?job=${job}`;

@@ -1,0 +1,6 @@
+---
+/** Questions as soft tiles. One opens at a time. */
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="hq">{items.map((f) => <details name="ask"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>

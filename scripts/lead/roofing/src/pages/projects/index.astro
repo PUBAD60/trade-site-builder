@@ -1,0 +1,15 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+const work = (site.extra as any).lead.work as { id: string; alt: string; title: string }[];
+---
+<Base title="Our work" description={`Photos of roofs by ${site.brand.name} in and around ${site.contact.city}.`} crumbs={[['Our work', '/projects/']]}>
+  <Title title="Our work" lede="Every photo on this page is our own work." />
+  <section class:list={['wrap grid', work.length === 1 && 'one']}>{work.map((w, i) => <figure><Pic id={w.id} sizes="(min-width:900px) 50vw, 100vw" priority={i < 2} /><figcaption>{w.title || w.alt}</figcaption></figure>)}</section>
+  <Band title="Got a roof like one of these?" text="Tell us what is going on and we will call you back." />
+</Base>
+<style>
+  .grid{display:grid;gap:clamp(32px,4vw,56px) var(--gap);padding-bottom:var(--sec)}figure{margin:0}figure :global(img){aspect-ratio:3/2}
+  figcaption{margin-top:12px;font-weight:600}
+  @media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid.one{grid-template-columns:minmax(0,820px)}}
+</style>

@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; import Shot from '../components/Shot.astro';
+const x = site.extra!, t = site.trust;
+---
+<Page title={`About ${site.brand.name}`} description={`Who we are, how we quote and what you can ask to see before you hire us for window work in ${site.contact.city}.`} crumbs={[['About', '/about/']]}>
+  <section class="phead"><div class="wrap split"><div class="stack"><h1>We would rather you took the week to think</h1><p class="lead">{x.story}</p></div><Shot id="bigroom" casing priority /></div></section>
+  <section class="sec pale"><div class="wrap"><div class="head"><h2>How we work</h2></div><div class="three"><div><h3>We put prices on the site</h3><p>You can rule us out in two minutes. That saves both of us an evening.</p></div><div><h3>We write things down</h3><p>Rot, extra trim, a later date: it goes on paper with a price before anyone picks up a tool.</p></div><div><h3>We talk you out of things</h3><p>If a new balance fixes it, you will hear that from us. You will remember it when the rest are due.</p></div></div></div></section>
+  <section class="sec"><div class="wrap split wide-r top-al"><h2>What to ask to see, from us or anyone</h2><ul class="tick"><li>Proof of liability and workers’ comp insurance, sent by the insurer</li><li>The state license or registration number, so you can look it up</li><li>The EPA lead-safe firm certificate, if your home is older than 1978</li><li>The full warranty document, not a summary</li><li>A recent job nearby and a customer you can call</li></ul></div>
+    {(t.licences?.length || t.insurer) ? <div class="wrap" style="margin-top:40px"><dl class="facts">{t.licences?.map((l) => <><dt>{l.label}</dt><dd>{l.number}</dd></>)}{t.insurer && <><dt>Insurer</dt><dd>{t.insurer}</dd></>}</dl></div> : null}</section>
+  {x.showroom && <section class="sec tight"><div class="wrap"><h2>Showroom</h2><p>{x.showroom.address}. {x.showroom.note}</p></div></section>}
+  <section class="sec tight"><div class="wrap split"><Shot id="picturewall" /><div class="stack"><h2>Reach us</h2><p><a class="tel" href={`tel:${site.contact.tel}`}>{site.contact.phone}</a><br /><a class="tel" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p><dl class="facts" style="width:100%">{site.contact.hours.map((h) => <><dt>{h.days}</dt><dd>{h.time}</dd></>)}</dl></div></div></section>
+</Page>

@@ -1,0 +1,11 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import { phone } from '../../content/price';
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Coverage from '@core/components/Coverage.astro'; import { areas } from '../../content/areas'; import { crumbs } from '@core/lib/schema';
+---
+<Base title={`Areas we cover around ${site.contact.city} | ${site.brand.name}`} description={`Check your ZIP and see the towns ${site.brand.name} covers: ${site.areas.map((a) => a.name).join(', ')}.`} schema={[crumbs(site, [['Home', '/'], ['Areas', '/areas/']])]}>
+  <section class="ah ice"><div class="wrap"><div><h1>Where we work</h1><p class="lead">Type your ZIP for a yes or no. If you are just outside, call. We will tell you straight.</p><Coverage site={site} label="Your ZIP code" button="Check ZIP" yes="Yes, we work in {area}." no={`That ZIP is outside our usual area. Call ${phone} and we will tell you if we can come.`} /></div></div><Photo photos={photos} id="valley" sizes="100vw" priority /></section>
+  <section class="band"><div class="wrap"><h2>Town by town</h2><ul class="al">{site.areas.map((a) => <li><a href={`/areas/${a.slug}/`}><h3>{a.name}</h3><p class="soft">{areas[a.slug]?.know.t ?? `ZIP codes ${a.zips.join(', ')}`}</p><span class="soft num">{a.zips.length} ZIP codes</span></a></li>)}</ul></div></section>
+  <section class="sec"><AreaMap site={site} title="On the map" towns={false} /></section>
+</Base>
+<style>.ah{padding-top:clamp(36px,5vw,72px)}.ah .wrap>div{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:760px}.ah>:global(picture){margin-top:clamp(36px,5vw,64px)}.ah>:global(picture img){width:100%;height:clamp(240px,34vw,480px);object-fit:cover;object-position:50% 40%}.al{margin-top:28px}.al a{display:grid;grid-template-columns:4fr 7fr auto;gap:8px 28px;align-items:center;padding:24px 0;border-top:1px solid var(--line);text-decoration:none}.al li:last-child a{border-bottom:1px solid var(--line)}.al h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}.al a:hover h3{text-decoration:underline;text-decoration-thickness:2px}@media(max-width:700px){.al a{grid-template-columns:1fr}}</style>

@@ -1,0 +1,15 @@
+---
+import site from '../../site.config';
+import Phone from './Phone.astro';
+interface Props { title?: string; text?: string; cta?: { label: string; href: string } }
+const { title = 'Tell us what it is doing. Or not doing.', text = 'Send a few answers, or call and say it in your own words.', cta = site.cta } = Astro.props;
+---
+<section class="sec close"><div class="wrap"><div class="close-in">
+  <h2>{title}</h2><div><p class="lead">{text}</p><div class="btns"><a class="btn" href={cta.href}>{cta.label}</a><a class="btn line" href={`tel:${site.contact.tel}`}><Phone />{site.contact.phone}</a></div></div>
+</div></div></section>
+<style>
+  .close-in{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gap);align-items:end;border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));padding-top:clamp(32px,4vw,56px)}
+  .btns{margin-top:24px}
+  :global(.sec)+.close{padding-top:0}:global(.fill)+.close,:global(.on-dark)+.close{padding-top:var(--sec)}
+  @media (max-width:860px){.close-in{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>

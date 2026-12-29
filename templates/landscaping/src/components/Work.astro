@@ -1,0 +1,6 @@
+---
+import Pic from './Pic.astro';
+import type { Project } from '../../content/projects';
+const { items, sizes = ['wide', '', 'half', 'half', '', 'wide'], heading: H = 'h3' } = Astro.props as { items: Project[]; sizes?: string[]; heading?: any };
+---
+<div class="work">{items.map((p, i) => <a class:list={['job', sizes[i % sizes.length]]} href={`/our-work/${p.slug}/`}><span class="job-pic"><Pic id={p.photos[0]} sizes={sizes[i % sizes.length] === 'full' ? '(min-width: 1384px) 1272px, 100vw' : sizes[i % sizes.length] === 'wide' ? '(min-width: 760px) 62vw, 100vw' : '(min-width: 760px) 40vw, 100vw'} /></span><H>{p.name}</H><p>{p.summary}</p></a>)}</div>

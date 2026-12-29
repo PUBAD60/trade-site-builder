@@ -1,0 +1,17 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro'; import Coverage from '@core/components/Coverage.astro';
+---
+<Base title="Service areas" description={`Where ${site.brand.name} works around ${site.contact.city}, and what the roofs are like in each area.`} crumbs={[['Service areas', '/areas/']]}>
+  <Title title={`Roofs we know around ${site.contact.city}`} lede="Houses built in the same years tend to have the same roof problems. Pick your area to see what we check first." photo="aerial"><div class="zip"><Coverage site={site} label="Check your ZIP code" /></div></Title>
+  <section class="wrap rows">{site.areas.map((a) => <a href={`/areas/${a.slug}/`}><h2>{a.name}</h2><p>{a.note}</p><span class="muted num">{a.zips.join(', ')}</span></a>)}</section>
+  <Band title="Not on the list?" text="Call anyway. If it is too far for us to come back quickly when you need us, we will say so." />
+  <section class="sec"><AreaMap site={site} title="On the map" towns={false} /></section>
+</Base>
+<style>
+  .zip{margin-top:28px}.rows{margin-bottom:var(--sec)}
+  a{display:grid;gap:4px 32px;padding:22px 0;text-decoration:none}h2{font-size:clamp(1.5rem,1.3rem + .9vw,2rem)}
+  a:hover h2{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:.2em}
+  @media (min-width:800px){a{grid-template-columns:3fr 5fr 4fr;align-items:baseline}}
+</style>

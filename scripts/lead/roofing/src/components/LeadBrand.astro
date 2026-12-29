@@ -1,0 +1,8 @@
+---
+/** The brand for a lead: their logo file, and their name beside it unless the logo already spells it out. No logo: the name alone. */
+import type { SiteConfig } from '@core/lib/config';
+interface Props { site: SiteConfig; onDark?: boolean; class?: string }
+const { site, onDark, class: cls } = Astro.props;
+const src = (onDark && site.brand.logoOnDark) || site.brand.logo, named = Boolean((site.extra as any)?.lead?.logoHasName);
+---
+<a href="/" class:list={['brand', cls, src && !named && 'lb']} aria-label={`${site.brand.name}, home`}>{src && <img src={src} alt="" height="40" />}{(!src || !named) && <span>{site.brand.name}</span>}</a>

@@ -1,0 +1,71 @@
+/* Home hero. Colour, side and notch come from the Hero component's props. */
+.hero.hero{padding:0;margin:0;max-width:none;background:none}
+.hero{--cut:104px;--cr:clamp(20px,2.2vw,32px);--side:max(var(--gut),calc((100vw - 1488px)/2 + var(--gut)));position:relative;overflow-x:clip;color:var(--on-tone)}
+.hero-top{position:relative;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;background:var(--tone);display:grid;align-items:center;min-height:clamp(480px,calc(100svh - 196px),760px);padding-block:clamp(32px,4vw,64px) calc(var(--cut) + clamp(32px,3.4vw,52px))}
+.hero .hw{display:block}
+.hero-say{position:relative;width:100%;max-width:min(620px,46%);display:grid;gap:clamp(20px,1.8vw,28px);justify-items:start}
+.hero-right .hero-say{margin-left:auto}
+.hero .h1{--h1-max:5rem;font-size:clamp(2.75rem,.9rem + 4.1vw,5rem);line-height:1;text-wrap:balance}.hero .hp{color:inherit;max-width:30em;font-size:clamp(1.125rem,1rem + .4vw,1.3125rem);line-height:1.45}
+.hero .hcall{min-height:60px;padding:0 30px;font-size:1.125rem}
+.hero-pic{position:absolute;inset:0}
+.hero-pic picture,.hero-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus);border-radius:0;margin:0}
+/* wide, frame: words on the photo. The wash follows an eased curve so no edge shows. */
+.has-wash .hero-pic picture{position:absolute;inset:0 0 0 var(--from);width:auto}
+.has-wash .hero-pic::after{content:"";position:absolute;inset:0 0 0 calc(var(--from) - 1px);background:linear-gradient(90deg,var(--wash) 0,color-mix(in srgb,var(--wash) 96%,transparent) 8%,color-mix(in srgb,var(--wash) 84%,transparent) 20%,color-mix(in srgb,var(--wash) 58%,transparent) 32%,color-mix(in srgb,var(--wash) 28%,transparent) 43%,color-mix(in srgb,var(--wash) 9%,transparent) 53%,transparent 62%)}
+.has-wash .hero-top{background:var(--wash)}
+.is-frame{--m:clamp(10px,1.2vw,20px)}.is-frame .hero-top{margin-inline:var(--m);border-radius:var(--cr)}
+.is-frame .hero-top .hw{max-width:none;padding-inline:calc(var(--side) - var(--m))}
+/* split: one clean edge. */
+.is-split .hero-pic{left:48%}.is-split.hero-right .hero-pic{left:0;right:48%}
+.is-split .hero-say{max-width:min(580px,43%)}
+/* stage: headline left, text and call button right, photo underneath. */
+.is-stage .hero-top{display:flex;flex-direction:column-reverse;align-items:stretch;padding-block:0;overflow:visible}
+.is-stage .hw{padding-block:clamp(36px,4vw,64px) clamp(32px,3.2vw,48px)}
+.is-stage .hero-say{max-width:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px clamp(32px,5vw,96px);align-items:end}
+.is-stage .hero-say .h1{grid-row:1/3}.is-stage .hero-say .hproof{align-self:end}.is-stage .hero-say .hp{align-self:end}
+.is-stage .hero-pic{position:relative;flex:1;min-height:clamp(340px,calc(100svh - 440px),560px)}.is-stage .hero-pic picture{position:absolute;inset:0}
+/* The notch: page colour, rounded shoulders, and small inner curves where it meets the photo's edge. */
+.hero-row{--cut:92px}
+.hero-cut{position:relative;z-index:1;min-height:calc(var(--cut) + 1px);margin-top:calc(var(--cut)*-1);background:var(--bg);color:var(--ink);padding:clamp(20px,1.9vw,28px) clamp(20px,2.4vw,36px) 0;border-radius:var(--cr) var(--cr) 0 0}
+.cut-full{width:calc(100% - 2*var(--side));margin-inline:auto}
+.cut-left{width:min(76%,calc(var(--side) + 1090px));padding-left:var(--side);border-top-left-radius:0}
+.cut-right{width:min(76%,calc(var(--side) + 1090px));margin-left:auto;padding-right:var(--side);border-top-right-radius:0}
+.hero-cut::before,.hero-cut::after{content:"";position:absolute;top:calc(var(--cut) - var(--cr));width:var(--cr);height:var(--cr);pointer-events:none}
+.hero-cut::before{right:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--cr) - .5px),var(--bg) var(--cr))}
+.hero-cut::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--cr) - .5px),var(--bg) var(--cr))}
+.cut-left::before,.cut-right::after{display:none}
+/* Outranks each site's own box style for forms. */
+.hero.hero .hero-cut.hero-cut{border-radius:var(--cr) var(--cr) 0 0;box-shadow:none;border:0;max-width:none}
+@media(min-width:1001px){.hero.hero .hero-cut.cut-left{border-top-left-radius:0}.hero.hero .hero-cut.cut-right{border-top-right-radius:0}}
+/* The form as a strip. Answers take the brand tint, so they read as buttons. */
+.hero-cut .qf.qf-hero .qf-option{background:var(--answer,color-mix(in srgb,var(--primary) 11%,#fff));color:var(--ink)}.hero-cut .qf.qf-hero .qf-label{font-weight:600}
+@media(hover:hover){.hero-cut .qf.qf-hero .qf-option:not(:has(:checked)):hover{background:color-mix(in srgb,var(--primary) 13%,#fff);color:var(--ink)}}
+.hero-cut .qf.qf-hero .qf-option:has(:checked){background:var(--primary);color:var(--on-primary)}
+.hero-cut .qf.qf-hero{width:auto;min-height:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.hero-cut .qf.qf-hero legend{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);margin:0}
+.hero-cut .qf.qf-hero .qf-options{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:16px}
+.hero-cut .qf.qf-hero .qf-option{min-height:58px;padding:10px 16px;gap:10px}
+@media(min-width:601px){.hero-cut .qf.qf-hero .qf-options:has(img){grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+.hero-cut .qf.qf-hero .qf-top{margin-bottom:18px}
+.hero-cut .qf.qf-hero .qf-next,.hero-cut .qf.qf-hero .qf-submit{min-height:54px;margin-top:18px}
+.hero-cut .qf.qf-hero .qf-input{margin-top:16px;min-height:54px;padding:12px 18px}.hero-cut .qf.qf-hero [data-type=zip] .qf-input{max-width:340px}
+.hero-cut .qf.qf-hero div.qf-contact{margin-top:16px}.hero-cut .qf.qf-hero .qf-contact .qf-input{margin-top:6px}
+.hero-cut .qf.qf-hero [data-tap] .qf-options{margin-top:0;padding-top:16px}
+.hero-cut .qf.qf-hero [data-tap] .qf-option::after{display:none}.hero-cut .qf.qf-hero [data-tap] .qf-more{grid-column:auto}
+@media(min-width:1001px){
+  .hero-cut .qf.qf-hero:not(.qf-all) [data-tap] .qf-options{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .hero-cut .qf.qf-hero [data-tap] .qf-option{justify-content:center;text-align:center;padding:8px 10px}.hero-cut .qf.qf-hero [data-tap] .qf-label{flex:0 1 auto;font-size:1rem;line-height:1.2}
+  .hero-cut .qf.qf-hero div.qf-contact{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-cut .qf.qf-hero div.qf-contact>label:nth-child(3){grid-column:auto}
+  .hero-row .qf.qf-hero:not(.qf-all) [data-tap]:not([hidden]){display:flex;align-items:center;gap:28px}.hero-row .qf.qf-hero [data-tap] legend{float:left;flex:none;max-width:9em}.hero-row .qf.qf-hero [data-tap] .qf-options{flex:1;padding-top:0}
+}
+@media(max-width:1000px){
+  .hero{--cut:44px}
+  .hero-top{display:block;min-height:0;padding-block:0 calc(var(--cut) + 28px)}
+  .hero-pic,.hero-right .hero-pic{position:relative;inset:auto;height:clamp(230px,58vw,440px);border-radius:0}.has-wash .hero-pic::after{display:none}.has-wash .hero-pic picture{position:static}.has-wash .hero-top{background:var(--tone)}
+  .hero .hero-pic,.is-split .hero-pic,.is-split.hero-right .hero-pic,.is-stage .hero-pic{left:auto;right:auto;min-height:0;flex:none}.is-stage .hero-top{padding-bottom:calc(var(--cut) + 28px)}.is-stage .hw{padding-block:0}.is-stage .hero-say{grid-template-columns:minmax(0,1fr)}.is-stage .hero-say .h1{grid-row:auto}
+  .is-frame .hero-top{margin-inline:0;border-radius:0}.is-frame .hero-top .hw{padding-inline:var(--gut)}
+  .hero-say,.hero-right .hero-say,.is-split .hero-say{max-width:640px;margin:0;padding-top:28px}.is-stage .hero-top{flex-direction:column}
+  .hero-cut{width:calc(100% - 2*(var(--gut) - 12px));margin-inline:auto;padding:22px 12px 0;border-radius:var(--cr) var(--cr) 0 0}
+  .cut-left::before,.cut-right::after{display:block}.hero-cut::before,.hero-cut::after{width:min(var(--cr),calc(var(--gut) - 12px))}
+}
+@media(max-width:600px){.hero-cut .qf.qf-hero [data-tap] .qf-more,.hero-cut .qf.qf-hero [data-tap] .qf-option:last-child:nth-child(odd):not(.qf-more){grid-column:1/-1}.hero-cut .qf.qf-hero .qf-options{grid-template-columns:minmax(0,1fr)}.hero-cut .qf.qf-hero [data-tap] .qf-option{min-height:54px;padding:8px 14px}}

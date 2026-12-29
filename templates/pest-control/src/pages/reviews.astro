@@ -1,0 +1,10 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+---
+<Base title="Customer reviews" description={`What people around ${site.contact.city} say about their visits, by pest and area.`}>
+  <div class="wrap"><Crumbs items={[]} here="Reviews" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>What people said after the visit</h1><p class="lead">Each one says which pest and which part of town.</p>{site.demo && <p class="fine">These are sample reviews. They are here to show the layout and are not from real customers.</p>}</div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap reviews"><ReviewCards site={site} items={site.reviews} /></div></section>
+  <Cta title="Your turn?" body="Tell us what you saw and we will take it from there." />
+</Base>

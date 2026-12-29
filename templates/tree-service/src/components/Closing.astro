@@ -1,0 +1,7 @@
+---
+import site from '../../site.config';
+interface Props { title?: string; text?: string; href?: string; label?: string }
+const { title = 'Tell us about the tree.', text = 'A few taps and a photo if you have one. We call back within one working day.', href = site.cta.href, label = site.cta.label } = Astro.props;
+---
+<section class="close on-dark sec"><div class="wrap close-in"><div class="stack"><h2>{title}</h2><p class="lead">{text}</p></div><div class="btns"><a class="btn hi" href={href}>{label}</a><a class="btn line" href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a></div></div></section>
+<style>.close{border-bottom:1px solid color-mix(in srgb,var(--on-dark) 25%,transparent)}.close-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}@media(max-width:860px){.close-in{grid-template-columns:1fr}}</style>

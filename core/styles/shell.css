@@ -1,0 +1,5 @@
+/* Shared shell: one page width everywhere, no rules around the header, buttons in one shape. */
+:root{--gut:clamp(20px,3.4vw,48px)}
+body .wrap:not(.wrap .wrap){width:100%!important;max-width:1488px!important;padding-inline:var(--gut)!important;margin-inline:auto!important}
+body>header{border-bottom:0!important}
+body>header a[href^="/quote/"],body [class*=bar]:not(header)>a,body [class*=bar]:not(header) .btn,main .btn{border-radius:var(--r-btn)!important}

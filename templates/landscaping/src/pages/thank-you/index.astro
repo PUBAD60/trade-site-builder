@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import site from '../../../site.config'; const q = site.quote;
+---
+<Base title={`Thank you | ${site.brand.name}`} description="Your request is in." noindex bar={false}>
+  <section class="wrap page-top split" style="padding-bottom:clamp(64px,8vw,112px)"><div><h1>{q.success.title}</h1><p class="lede">{q.success.body}</p>{!q.endpoint && <p class="note" style="margin-top:22px">Demo form: nothing was sent.</p>}<p style="margin-top:24px">If it is urgent, call <a href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>.</p><p><a class="more" href="/our-work/">Look at our work</a></p></div><div class="split-pic"><Pic id="grasses" priority /></div></section>
+</Base>

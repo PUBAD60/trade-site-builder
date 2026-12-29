@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro';
+import { x, photos, name, city } from '../../lib/site';
+---
+<Base title={`Our work | ${name}`} description={`Photos of electrical work by ${name} in and around ${city}.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Our work" /><div class="stack"><h1>Our work</h1><p class="lead">Every photo on this page is our own work.</p></div></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap two">{x.lead.work.map((w: any) => <figure style="margin:0"><Photo photos={photos} id={w.id} sizes="(min-width:900px) 580px, 92vw" /><figcaption style="margin-top:.75rem"><strong>{w.title || w.alt}</strong></figcaption></figure>)}</div></section>
+  <Cta title="Got something similar?" body="Tell us what it is and we will call you back." />
+</Base>

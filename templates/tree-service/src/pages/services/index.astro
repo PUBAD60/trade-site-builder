@@ -1,0 +1,16 @@
+---
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import PageHead from '../../components/PageHead.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+const c = site.contact;
+---
+<Layout title="Tree services and starting prices" description={`Every tree job we take on around ${c.city}, what each one includes and where the price starts.`} crumbs={[['Services', '/services/']]}>
+  <PageHead title="What does the tree need?" lead="Dead wood, a new lean or a limb on the roof: each points to a different job. Pick the closest. The arborist will tell you if something smaller would do." />
+  <section class="white"><div class="wrap rows">{site.services.map((s) => <article><Pic id={s.image!} sizes="(max-width:760px) 100vw, 380px" /><div class="stack"><h2><a href={`/services/${s.slug}/`}>{s.name}</a></h2><p>{s.short}</p><p><span class="tag">{s.price}</span></p></div><ul class="ticks small">{(s.includes as string[]).slice(0, 3).map((x) => <li>{x}</li>)}</ul></article>)}
+    <article class="st"><Pic id="car" sizes="(max-width:760px) 100vw, 380px" /><div class="stack"><h2><a href="/storm-damage/">Storm damage</a></h2><p>A tree or limb is down, or about to be. Start with the safety steps, then call.</p></div><div class="btns"><a class="btn" href="/storm-damage/">What to do now</a></div></article>
+  </div></section>
+  <Closing />
+</Layout>
+<style>
+  .rows{padding-block:16px 48px}article{display:grid;grid-template-columns:300px minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:32px;border-bottom:1px solid var(--line)}article:last-child{border:0}
+  article :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-lg)}h2{font-size:1.625rem}h2 a{text-decoration:none;display:inline-block;min-height:40px}h2 a:hover{text-decoration:underline}
+  @media(max-width:960px){article{grid-template-columns:240px 1fr}article>:last-child{grid-column:2}}@media(max-width:640px){article{grid-template-columns:1fr}article>:last-child{grid-column:auto}}
+</style>

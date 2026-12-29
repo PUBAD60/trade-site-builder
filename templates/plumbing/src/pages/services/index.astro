@@ -1,0 +1,16 @@
+---
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import PageHead from '../../components/PageHead.astro'; import Photo from '@core/components/Photo.astro'; import QuotePanel from '../../components/QuotePanel.astro';
+import { priceOf, tripFee, hasFlat } from '../../content/price'; import { crumbs } from '@core/lib/schema';
+const groups = [{ t: 'Fix it now', d: 'Something has stopped working or is getting water where it should not be.', s: ['drain-cleaning', 'leak-repair', 'toilets', 'faucets-fixtures'] }, { t: 'Bigger jobs', d: 'Worth a visit, a written price and a night to think about it.', s: ['water-heaters', 'tankless', 'sewer-lines', 'repiping'] }];
+const listed = new Set(groups.flatMap((g) => g.s)); const extra = site.services.filter((s) => !listed.has(s.slug)).map((s) => s.slug); if (extra.length) groups[0].s.push(...extra);
+---
+<Base title={`Plumbing services in ${site.contact.city} | ${site.brand.name}`} description="Drains, leaks, water heaters, toilets, faucets, sewer lines and repiping. See which jobs have a price range and which need a visit first." schema={[crumbs(site, [['Home', '/'], ['Services', '/services/']])]}>
+  <PageHead title="Services" lead={`Every visit has one trip fee of ${tripFee}. Where a job can be priced without seeing it, the range is here. Where it cannot, we say so.`} />
+  {groups.map((g, i) => <section class:list={['band', { ice: i % 2 }]}><div class="wrap"><div class="head"><h2>{g.t}</h2><p class="lead">{g.d}</p></div>
+    <ul class="grid">{g.s.map((slug) => site.services.find((s) => s.slug === slug)).filter((s) => !!s).map((s) => <li><a href={`/services/${s!.slug}/`}><Photo photos={photos} id={s!.image!} sizes="(max-width:700px) 100vw, 600px" priority={i === 0 && s!.slug === g.s[0]} /><div><h3>{s!.name}</h3><p class="soft">{s!.short}</p></div><p class:list={['num', hasFlat(s!.slug) ? 'yes' : 'soft']}>{priceOf(s!.slug)}</p></a></li>)}</ul></div></section>)}
+  <QuotePanel title="Not sure which one it is?" />
+</Base>
+<style>
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px) clamp(20px,3vw,40px)}.grid a{display:grid;grid-template-columns:1fr auto;gap:6px 20px;text-decoration:none;align-items:start}.grid :global(picture){grid-column:1/-1;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;margin-bottom:10px}.grid :global(img){width:100%;height:100%;object-fit:cover}.grid h3{font-size:1.75rem;margin-bottom:4px}.grid a:hover h3{text-decoration:underline;text-decoration-thickness:2px}.grid .num{padding-top:5px;white-space:nowrap}.yes{font-weight:600}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.grid a{grid-template-columns:1fr}}
+</style>

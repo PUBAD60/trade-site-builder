@@ -1,0 +1,13 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Faq from '../../components/Faq.astro'; import Band from '../../components/Band.astro';
+---
+<Base title="Roofing questions, answered" description="Cost, repair or replace, timing, insurance, decking, warranties and cleanup, answered by roofers." crumbs={[['FAQ', '/faq/']]}>
+  <div class="faq-pg"><Title title="Questions people ask before a new roof" lede="If yours is not here, call. A roofer answers, not a call center." />
+  <section class="wrap end"><Faq /></section></div><Band />
+</Base>
+<style>
+  .end{padding-bottom:var(--sec)}
+  /* On a computer the title stays left and the questions sit beside it, so no line runs the whole width. */
+  @media(min-width:900px){.faq-pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:start;width:min(1296px,calc(100% - 2*clamp(18px,4.5vw,56px)));margin-inline:auto}.faq-pg :global(.wrap){width:100%;max-width:none;margin:0;padding-inline:0}.faq-pg .end{padding-top:clamp(24px,3vw,48px)}}
+</style>

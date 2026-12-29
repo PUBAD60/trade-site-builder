@@ -1,0 +1,24 @@
+/** Sample jobs. Photos show the TYPE of job, not the same house before and after. Swap in the client's own. */
+export interface Project { slug: string; title: string; summary: string; photo: string; more?: string; service: string; area: string; facts: [string, string][]; found: string; options: { name: string; text: string; picked?: boolean }[]; did: string[]; note: string }
+export const projects: Project[] = [
+  { slug: 'waldo-dual-fuel', title: 'Dual fuel in a two-story bungalow', summary: 'A 19-year-old AC failed in June while the furnace was still sound for now.', photo: 'house-bungalow', more: 'heatpump', service: 'heat-pumps', area: 'brookside-waldo',
+    facts: [['Home', 'Two-story, built in the 1920s'], ['Time on site', 'Two days'], ['Price band', '$14,000 to $17,000']],
+    found: 'The compressor had failed and the coil above the furnace was leaking. The furnace itself tested fine, but it was 17 years old and sized for a house with no wall insulation. The owners had added insulation since.',
+    options: [ { name: 'Replace the compressor only', text: 'Cheapest today. Leaves an old leaking coil in place.' }, { name: 'New AC, keep the furnace', text: 'A fair choice, with a second bill likely within a few winters.' }, { name: 'Heat pump with a new gas furnace', text: 'Higher price now. One matched system, and the furnace only runs on the coldest nights.', picked: true } ],
+    did: ['Ran a load calculation using the new insulation', 'Set the heat pump on feet, clear of the drip line', 'Sealed the reachable duct joints in the basement', 'Showed the owners how to change the switch-over temperature'], note: 'The upstairs back bedroom still runs a little warm in late afternoon. We told them so before the job, and a duct change is priced if they want it.' },
+  { slug: 'northland-capacitor', title: 'No cooling, fixed on the first visit', summary: 'The outdoor unit hummed but the fan would not turn. One part, same visit.', photo: 'gauges', more: 'meter', service: 'ac-repair', area: 'northland',
+    facts: [['Home', 'Split-level, built in the 1990s'], ['Time on site', 'Under an hour'], ['Price band', '$150 to $350']],
+    found: 'The capacitor read far below the number on its label. The motors, wiring and refrigerant pressures were all in range.',
+    options: [ { name: 'Replace the capacitor', text: 'Fixes the fault.', picked: true }, { name: 'Replace the system', text: 'Not needed. The unit was nine years old and healthy.' } ],
+    did: ['Showed the owner the meter reading next to the label', 'Installed and tested a new capacitor', 'Washed the outdoor coil while we were there', 'Wrote down the pressures for next time'], note: 'The owner had been told by phone that it “sounded like a compressor”. It was not.' },
+  { slug: 'independence-attic-ductless', title: 'An attic bedroom with no ducts', summary: 'Too hot to sleep in for half the year. One ductless unit solved it.', photo: 'head', more: 'ductless-out', service: 'ductless', area: 'independence',
+    facts: [['Home', 'One and a half stories, built in the 1940s'], ['Time on site', 'One day'], ['Price band', '$3,500 to $5,000']],
+    found: 'The finished attic had one small duct, added later, at the far end of a long run. No larger unit downstairs would have fixed that.',
+    options: [ { name: 'Run bigger ducts to the attic', text: 'Would have meant opening two finished walls.' }, { name: 'One ductless unit', text: 'Heats and cools the attic by itself, with its own remote.', picked: true } ],
+    did: ['Agreed the indoor unit position with tape on the wall first', 'Ran the pipe cover down the back corner, painted to match', 'Drained the condensate to the garden bed, away from the wall', 'Blanked off the old weak duct'], note: 'The filter behind the cover needs a rinse about once a month in summer.' },
+  { slug: 'overland-park-furnace', title: 'A furnace that kept shutting off', summary: 'It ran for four minutes, then quit. The cause was airflow, not the furnace.', photo: 'furnace', more: 'house-brick', service: 'heating-repair', area: 'overland-park',
+    facts: [['Home', 'Ranch, built in the 1970s'], ['Time on site', 'Two hours'], ['Price band', '$130 to $400']],
+    found: 'The furnace was overheating and its safety switch was doing its job. The filter was clogged, and six supply registers had been closed to push heat to the bedrooms.',
+    options: [ { name: 'Clean, reset and rebalance', text: 'New filter, registers open, dampers set.', picked: true }, { name: 'Replace the safety switch', text: 'Would have hidden the real cause.' } ],
+    did: ['Replaced the filter and opened the registers', 'Cleaned the flame sensor', 'Measured the temperature rise until it sat inside the range on the label', 'Set the basement dampers so the bedrooms get more air'], note: 'Closing registers makes the furnace work harder. If a room is too warm, ask for a damper setting instead.' },
+];

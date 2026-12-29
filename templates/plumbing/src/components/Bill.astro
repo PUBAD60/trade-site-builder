@@ -1,0 +1,57 @@
+---
+import site, { rates } from '../../site.config'; import { usd } from '@core/lib/estimate'; import { tripFee, hourly, afterRate } from '../content/price';
+const flats = Object.entries(rates.flat).filter(([slug]) => site.services.some((s) => s.slug === slug));
+const data = { trip: rates.tripFee, hourly: rates.hourly, times: rates.afterHoursMultiply, flat: Object.fromEntries(flats) };
+const { min, max, start } = rates.hours;
+---
+<div class="bill" data-bill={JSON.stringify(data)}>
+  <form class="bill-set" onsubmit="return false">
+    <fieldset><legend>What kind of job?</legend><div class="seg">
+      <label><input type="radio" name="bill-job" value="hour" checked /><span>Repair by the hour</span></label>
+      {flats.map(([slug, f]) => <label><input type="radio" name="bill-job" value={slug} /><span>{f.label}</span></label>)}
+    </div></fieldset>
+    <fieldset><legend>When?</legend><div class="seg">
+      <label><input type="radio" name="bill-when" value="day" checked /><span>Normal hours</span></label>
+      <label><input type="radio" name="bill-when" value="after" /><span>After hours</span></label>
+    </div></fieldset>
+    <div data-hours><label class="hr" for="bill-hours"><span>Hours on the job</span><output class="num" data-hours-out>{start}</output></label><input id="bill-hours" type="range" min={min} max={max} step="0.5" value={start} /></div>
+    <p class="soft">This shows how the bill is built. It is not a quote. Parts and the hours a job takes are only known after a visit.</p>
+  </form>
+  <div class="paper" aria-live="polite">
+    <p class="paper-top"><strong>{site.brand.name}</strong><span>Example bill</span></p>
+    <dl class="num">
+      <div><dt>Trip fee</dt><dd>{tripFee}</dd></div>
+      <div><dt data-line>Labor, {start} hours at {hourly}</dt><dd data-labor>{usd(rates.hourly * start)}</dd></div>
+      <div><dt>Parts and permits</dt><dd>Priced after a visit</dd></div>
+      <div class="sum"><dt>Before parts</dt><dd data-total>{usd(rates.tripFee + rates.hourly * start)}</dd></div>
+    </dl>
+    <p class="soft">After-hours labor is {afterRate} an hour. That covers {rates.afterHoursLabel}.</p>
+  </div>
+</div>
+<style>
+  .bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}.bill-set{display:grid;gap:26px}
+  fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:10px}
+  .seg{display:flex;flex-wrap:wrap;gap:10px}.seg label{position:relative;flex:1 1 180px}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:grid;place-items:center;text-align:center;min-height:54px;padding:8px 14px;border:2px solid var(--muted);border-radius:var(--r-sm);font-weight:600;background:var(--bg);transition:background .16s,border-color .16s}.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+  .hr{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.hr output{font:700 1.8rem/1 var(--font-display)}
+  input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--primary);cursor:pointer}
+  .paper{--b:12px;background:var(--bg);padding:clamp(24px,3vw,44px) clamp(20px,3vw,44px) 44px;filter:drop-shadow(0 14px 22px color-mix(in srgb,var(--ink) 14%,transparent));clip-path:none;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--b)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px var(--b) repeat-x}
+  .paper-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}.paper-top span{white-space:nowrap}.paper-top strong{font:700 1.35rem/1.1 var(--font-display)}
+  dl{margin:0 0 18px}dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}.sum{align-items:baseline;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))!important}.sum dt{font-weight:600}.sum dd{font:700 clamp(1.9rem,3.4vw,2.8rem)/1 var(--font-display);letter-spacing:-.02em}
+  @media(max-width:900px){.bill{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  import { usd } from '@core/lib/estimate';
+  document.querySelectorAll<HTMLElement>('[data-bill]').forEach((b) => {
+    const d = JSON.parse(b.dataset.bill!) as { trip: number; hourly: number; times: number; flat: Record<string, { low: number; high: number; label: string }> };
+    const q = <T extends HTMLElement>(s: string) => b.querySelector<T>(s)!, money = (n: number) => (Number.isInteger(n) ? usd(n) : `$${n.toFixed(2)}`);
+    const range = (lo: number, hi: number) => (lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`);
+    const draw = () => {
+      const job = q<HTMLInputElement>('[name=bill-job]:checked').value, after = q<HTMLInputElement>('[name=bill-when]:checked').value === 'after', h = Number(q<HTMLInputElement>('#bill-hours').value), m = after ? d.times : 1, f = d.flat[job];
+      q('[data-hours]').hidden = !!f; q('[data-hours-out]').textContent = String(h);
+      q('[data-line]').textContent = f ? `${f.label}${after ? ', after hours' : ''}` : `Labor, ${h} ${h === 1 ? 'hour' : 'hours'} at ${money(d.hourly * m)}`;
+      const lo = (f ? f.low : d.hourly * h) * m, hi = (f ? f.high : d.hourly * h) * m;
+      q('[data-labor]').textContent = range(lo, hi); q('[data-total]').textContent = range(lo + d.trip, hi + d.trip);
+    };
+    b.addEventListener('input', draw); draw();
+  });
+</script>

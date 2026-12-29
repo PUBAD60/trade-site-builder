@@ -1,0 +1,14 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import { areas } from '../../../content/areas';
+import { projects } from '../../../content/projects';
+export const getStaticPaths = () => areas.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props, job = projects.find((p) => p.area === a.name), photo = ({ 'seminole-heights': 'bungalow', 'south-tampa': 'southtampa', carrollwood: 'brandon', brandon: 'patio' } as any)[a.slug] ?? a.slug;
+---
+<Base title={`Pest control in ${a.name}`} description={`${a.note}. What homes in ${a.name} tend to get, and what we check first. ZIP ${a.zips.join(', ')}.`} schema={[crumbs(site, [['Home', '/'], ['Areas', '/areas/'], [a.name, `/areas/${a.slug}/`]])]}>
+  <div class="wrap"><Crumbs items={[['Areas', '/areas/']]} here={a.name} /></div>
+  <section class="head has-photo"><div class="wrap"><div class="head-grid"><div class="head-in"><h1>Pest control in {a.name}</h1><p class="lead">{a.houses}</p><div class="btns"><a class="btn" href={`/quote/?zip=${a.zips[0]}`}>Get a quote</a><a class="btn is-line" href={tel}>Call {site.contact.phone}</a></div></div><Photo photos={photos} id={photo} sizes="(min-width: 900px) 42vw, 100vw" priority class="head-photo" /></div></div></section>
+  <section class="sec is-tint"><div class="wrap split"><div class="split-head"><h2>What that means for pests</h2></div><dl class="rows is-wide">{a.means.map(([x, y]) => <div><dt>{x}</dt><dd>{y}</dd></div>)}</dl></div></section>
+  <section class="sec"><div class="wrap split"><div class="split-head"><h2>Worth knowing here</h2></div><div class="ready"><p class="lead">{a.tip}</p><p>We cover ZIP {a.zips.join(', ')}.</p>{job && <p><a class="link" href={`/our-work/${job.slug}/`}>Visit report: {job.title}</a></p>}</div></div></section>
+  <Cta title={`Seen something in ${a.name}?`} body="Start with the room and the sign." href="/find/" label="Start the house check" />
+</Base>

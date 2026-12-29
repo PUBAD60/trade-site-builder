@@ -1,0 +1,14 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+---
+<Base title="Privacy" description={`What ${site.brand.name} collects, why, and how to have it removed.`}>
+  <div class="wrap"><Crumbs items={[]} here="Privacy" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>Privacy</h1><p class="lead">Short version: we use what you send us to answer you and do the job.</p>{site.demo && <p class="fine">Sample text. A lawyer should review it before use.</p>}</div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><div class="prose">
+    <h2>What we collect</h2><p>What you type or upload in the quote form: the problem, the ZIP code, your name, phone number, email if you add it, and photos. If you become a customer we also keep your address, visit notes and payment records.</p>
+    <h2>What we use it for</h2><ul><li>To call you back, give you a price and do the work</li><li>To keep treatment records, as state rules require</li><li>To send visit reminders</li></ul>
+    <h2>Calls and texts</h2><p>We text you only if you tick the box. It is not needed to get a quote. Reply STOP to end texts, or tell us any other way. We do not sell your number or share it for other companies to market to you.</p>
+    <h2>Who else sees it</h2><p>Companies that run our scheduling, payments and email, and only for that work. Regulators, if the law requires it.</p>
+    <h2>Cookies</h2><p>This site sets no advertising or tracking cookies.</p>
+    <h2>See it, fix it, delete it</h2><p>Write to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> or call <a href={tel}>{site.contact.phone}</a>. We may have to keep treatment records for a set time.</p></div></div></section>
+</Base>

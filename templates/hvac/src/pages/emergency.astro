@@ -1,0 +1,35 @@
+---
+import site from '../../site.config';
+import Base from '../layouts/Base.astro';
+import Phone from '../components/Phone.astro';
+import QuotePanel from '../components/QuotePanel.astro';
+import { usd } from '@core/lib/estimate';
+const c = site.contact, x = site.extra!;
+---
+<Base title={`Urgent AC and heating repair in ${c.city} | ${site.brand.name}`} description={`No heat or no cooling in ${c.city}? Call, or send three quick answers and we call you back. ${usd(x.fees.visit)} on weekdays, ${usd(x.fees.afterHours)} after hours.`} trail={[['Urgent repair', '/emergency/']]}>
+  <section class="wrap em">
+    <div class="em-l"><h1>It’s broken. Let’s get someone to you.</h1>
+      <a class="btn big" href={`tel:${c.tel}`}><Phone />{c.phone}</a>
+      <p class="lead">{c.emergency}. Calling is the fastest way. If you cannot talk, answer three questions and we will call you.</p>
+      <dl class="rows"><div><dt>Weekday visit</dt><dd>{usd(x.fees.visit)}</dd></div><div><dt>Nights, weekends, holidays</dt><dd>{usd(x.fees.afterHours)}</dd></div><div><dt>If we do the repair</dt><dd>{x.fees.credited ? 'Visit fee comes off the bill' : 'Visit fee still applies'}</dd></div><div><dt>If you say no</dt><dd>You owe the visit fee only</dd></div></dl>
+      {site.demo && <p class="small muted">Sample prices.</p>}
+    </div>
+    <QuotePanel quote={x.emergencyQuote} />
+  </section>
+  <section class="gas on-dark" id="gas"><div class="wrap two"><h2>Smell gas, or hear a CO alarm? Do not wait for us.</h2><div><p class="lead">Get everyone outside. Leave switches, phones and the garage door alone until you are well away. Then call 911 or your gas utility.</p><div class="btns"><a class="btn" href="tel:911"><Phone />Call 911</a></div></div></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>While you wait.</h2></div><div class="wait">
+    <div><h3>No cooling</h3><ul class="ticks"><li>Turn the system off if you see ice or water</li><li>Close blinds on the sunny side</li><li>Move to the lowest floor and drink water</li><li>Confusion, fainting or very hot skin, sweating or not: call 911</li></ul></div>
+    <div><h3>No heat</h3><ul class="ticks"><li>Open cabinet doors under sinks on outside walls</li><li>Let one tap drip if it is below freezing</li><li>Plug electric heaters straight into the wall</li><li>Never heat with an oven, grill or generator indoors</li></ul></div>
+    <div><h3>A leak or a smell</h3><ul class="ticks"><li>Turn the system off at the thermostat</li><li>Burning smell: switch off its breaker too</li><li>Towels and a pan under the leak</li><li>Any smoke means leave and call 911</li></ul></div>
+  </div></div></section>
+</Base>
+<style>
+  .em{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,72px);align-items:start;padding-block:clamp(16px,2vw,28px) clamp(56px,7vw,96px)}
+  .em h1{font-size:clamp(2.35rem,1.4rem + 3vw,3.8rem)}.em-l{display:grid;gap:22px;justify-items:start}
+  .em :global(.qp){background:var(--surface)}
+  .big{font-size:clamp(1.3rem,1.1rem + .8vw,1.65rem);min-height:68px;padding-inline:30px;white-space:nowrap}
+  dl{width:100%;margin-top:10px}dl>div{display:flex;justify-content:space-between;gap:16px;padding-block:14px!important}dd{font-weight:600;text-align:right}
+  .gas{padding-block:clamp(44px,5vw,76px)}.gas .btns{margin-top:22px}
+  .wait{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.wait h3{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  @media (max-width:860px){.em,.wait{grid-template-columns:minmax(0,1fr)}.big{width:100%}}
+</style>

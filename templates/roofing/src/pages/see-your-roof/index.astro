@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Band from '../../components/Band.astro'; import RoofTool from '../../components/RoofTool.astro';
+---
+<Base title="See your roof in 3D: colors and layers" description="Try shingle, metal and tile colors on a 3D house, or peel the roof back to see the main layers in the price." crumbs={[['See your roof', '/see-your-roof/']]}>
+  <Title title="Try a roof on, or take one apart" lede="Drag to turn the house. Switch to the price view to lift the layers one by one." />
+  <section class="wrap end"><RoofTool /></section>
+  <section class="sec sec-tint"><div class="wrap two"><div><h2>Before you fall for a color</h2><ul class="ticks sub"><li>Look at a real sample outdoors, in sun and in shade</li><li>Hold it against your brick, not a white wall</li><li>Darker roofs run hotter. Good attic airflow matters more with them</li><li>Check whether your HOA has a list</li></ul></div><div><h2>What this house is</h2><div class="stack sub"><p>A sample house, not yours. It is good for comparing materials and colors quickly, and for seeing what sits under the shingles.</p><p>Steepness is not here on purpose: a new roof keeps the slope your house was built with. It does change the price, so it is part of the <a href="/cost/">cost estimator</a>.</p></div></div></div></section>
+  <Band />
+</Base>
+<style>.end{padding-bottom:var(--sec)}.sub{margin-top:20px}</style>

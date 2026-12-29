@@ -1,0 +1,6 @@
+---
+interface Props { head: string[]; rows: string[][]; caption: string }
+const { head, rows, caption } = Astro.props;
+---
+<div class="tbl"><table aria-label={caption}><thead><tr>{head.map((h) => h ? <th scope="col">{h}</th> : <td></td>)}</tr></thead>
+<tbody>{rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td data-h={head[i]}>{c}</td>)}</tr>)}</tbody></table></div>

@@ -1,0 +1,17 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; const n = site.brand.name, c = site.contact;
+---
+<Base title="Terms" description={`Terms for using the ${n} website and text messages.`} crumbs={[['Terms', '/terms/']]}>
+  <Title title="Terms" lede="These cover the website. Roofing work has its own written contract." />
+  <section class="wrap prose end">
+    <h2>Prices on this site</h2><p>Price ranges and the sample quote are for planning. They are not offers. Your price is the one in the written quote we give you after seeing the roof.</p>
+    <h2>The 3D house</h2><p>It shows a sample house. Colors differ between screens and real materials. Choose from a physical sample.</p>
+    <h2 id="sms">Text messages</h2><p>If you tick the box on the form, {n} may text you about your request, visits and job. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help, or call {c.phone}. Consent is not a condition of buying anything. Carriers are not liable for delayed or undelivered messages. See our <a href="/privacy/">privacy page</a>.</p>
+    <h2>Storm and insurance information</h2><p>Our guides are general information, not legal or insurance advice. Your policy and your insurer decide what is covered.</p>
+    <h2>Links</h2><p>We link to other websites where they help. We do not control what they say.</p>
+    <h2>Contact</h2><p>{n}, {c.city}, {c.region}. <a href={`tel:${c.tel}`}>{c.phone}</a>, <a href={`mailto:${c.email}`}>{c.email}</a>.</p>
+    {site.demo && <p class="muted">Sample text. Have a lawyer check it before launch.</p>}
+  </section>
+</Base>
+<style>.end{padding-bottom:var(--sec)}</style>

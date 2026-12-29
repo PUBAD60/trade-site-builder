@@ -1,0 +1,103 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../site.config';
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import Coverage from '@core/components/Coverage.astro'; import Opening from '@core/components/Opening.astro';
+import RoofTool from '../components/RoofTool.astro'; import SampleQuote from '../components/SampleQuote.astro'; import RoofDay from '../components/RoofDay.astro'; import Hail from '../components/Hail.astro'; import Reviews from '../components/Reviews.astro'; import Faq from '../components/Faq.astro'; import Quote from '../components/Quote.astro';
+import { roofRange, usd } from '../lib/roof';
+const c = site.contact, x = site.extra!, e = x.estimator, r = roofRange(e, e.start), pro = x.projects as any[], w = x.warranties;
+import photos from '../photos.manifest.json';
+const shot = (id: string) => ({ id, ...(photos as any)[id] });
+const line = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+---
+<Base title={`Roof repair and replacement in ${c.city}, ${c.region} | ${site.brand.name}`} description={`Leak repair and new roofs in ${c.city}. See a price range in a minute, and get a quote that lists every layer and every price.`}>
+  <Opening site={site} title={x.hero.title.replace('{city}', c.city)} text={x.hero.text} second={{ label: 'See a roof in 3D', href: '#tool', icon: 'turn' }}
+    photo={shot('top')} focus="50% 30%" focusPhone="50% 40%" ask="What does your roof need?" picks={x.picker.map((q: any) => ({ value: q.job, label: q.label, media: line(q.icon) }))} facts={x.facts} />
+
+  <section class="sec deep" id="tool"><div class="wrap"><div class="deep-head"><h2>See what you pay for, layer by layer</h2><p>Try shingle, metal or tile in any color, against your walls. Then peel it back to see what keeps the water out.</p></div><RoofTool onPage /></div></section>
+  <section class="sec sec-tint" id="sample"><div class="wrap two two-57">
+    <div class="sample-text stack"><h2>This is what a quote should look like</h2><p class="lede">One number on a page tells you nothing. Ask every roofer for these lines and you can compare them.</p>
+      <ul class="ticks"><li>New flashing listed, not assumed</li><li>Barrier and underlayment by name</li><li>A price per sheet for bad decking</li><li>When you pay, and how much</li></ul><p><a class="go" href="/sample-quote/">What each line means</a></p><Pic id="chimney" class="sample-pic" sizes="(min-width:900px) 520px, 1px" /></div>
+    <SampleQuote />
+  </div></section>
+
+  <section class="sec"><div class="wrap two two-75">
+    <div><h2 class="svc-h">What we do</h2><ul class="rows svc">{site.services.map((s) => <li><a href={`/services/${s.slug}/`}><h3>{s.name}</h3><p class="muted">{s.short}</p><b class="num">{s.price}</b></a></li>)}</ul></div>
+    <Pic id="nailing" class="photo svc-pic" sizes="(min-width:900px) 38vw, 100vw" />
+  </div></section>
+
+  <section class="sec" id="price"><div class="wrap two two-57">
+    <div class="stack"><h2>What a new roof costs</h2><p class="lede">Move the slider to your home's size. It is a range for a planned replacement, not storm damage.</p>
+      <div class="price-zip"><Coverage site={site} label="Do we cover your street?" /><ul class="ticks">{site.trust.warranty && <li>{site.trust.warranty}</li>}<li>Decking price stated up front</li><li>Balance due after the final walk</li>{(site.trust.licences ?? []).map((l) => <li>{l.label} {l.number}</li>)}{site.trust.insurer && <li>Insured by {site.trust.insurer}</li>}</ul></div></div>
+    <form class="door door-new" action="/cost/" data-mini={JSON.stringify(e)}><h3>New roof</h3>
+      <div class="mini"><label for="mini-sqft">Your home: <output for="mini-sqft" class="num" data-size>{e.start.sqft.toLocaleString('en-US')} sq ft</output></label><input id="mini-sqft" name="sqft" type="range" min={e.sqft.min} max={e.sqft.max} step={e.sqft.step} value={e.start.sqft} />
+        <fieldset><legend class="vh">Stories</legend>{e.stories.slice(0, 2).map((s: any) => <label><input type="radio" name="stories" value={s.value} checked={s.value === e.start.stories} /><span>{s.label} story</span></label>)}</fieldset></div>
+      <p class="door-range num" data-range aria-live="polite">{usd(r.low)} to {usd(r.high)}</p>
+      <p class="small">Architectural shingle, medium pitch, garage included.</p>
+      <button class="btn">Refine this range</button></form>
+  </div></section>
+
+  <div class="sec-tint"><RoofDay /></div>
+
+  <section class="sec"><div class="wrap"><div class="head-row"><h2>Hail damage is hard to see from the driveway</h2><p class="lede">These are real shingles after a hail storm. We mark hits like this on every slope and give you the photos.</p></div><Hail />
+    <div class="btns"><a class="btn" href="/quote/?job=storm&start=job">Book a storm inspection</a><a class="btn btn-line" href="/insurance-claims/">How claims work</a></div></div></section>
+
+  <section class="sec sec-tint"><div class="wrap"><div class="split-head"><h2>Recent roofs</h2><a class="go" href="/projects/">All projects</a></div>
+    <div class="jobs">{pro.slice(0, 3).map((p, i) => <a class="job" href={`/projects/${p.slug}/`}><Pic id={p.photo} sizes={i ? '(min-width:900px) 32vw, 100vw' : '(min-width:900px) 62vw, 100vw'} /><h3>{p.title}</h3><p class="muted">{p.material}. {p.squares} squares, {p.days} {p.days === 1 ? 'day' : 'days'}.</p></a>)}</div>
+    {site.demo && <p class="small muted jobs-note">Sample projects with stock photos.</p>}</div></section>
+
+  <section class="sec"><div class="wrap two">
+    <div><h2>Two warranties, two jobs</h2><p class="lede top">People often find out too late which one they needed.</p><p class="top"><a class="go" href="/warranty/">Read both in full</a></p></div>
+    <div class="warr">{[w.ours, w.maker].map((x: any) => <div><h3>{x.title}</h3><ul class="ticks">{x.points.map((p: string) => <li>{p}</li>)}</ul></div>)}</div>
+  </div></section>
+
+  {site.reviews.length > 0 && <section class="sec sec-tint"><div class="wrap"><div class="split-head"><h2>What people say</h2><a class="go" href="/reviews/">All reviews</a></div><Reviews max={3} bar /></div></section>}
+
+  <section class="sec"><AreaMap site={site} areaBase="/areas/" note="note" /></section>
+
+  <section class="sec sec-tint"><div class="wrap">
+    <div class="ask2"><div><h2>What people ask before roof work</h2><p class="top"><a class="go" href="/faq/">All questions</a></p></div><Faq items={[0, 1, 6, 5, 8].map((i) => site.faq[i]).filter(Boolean)} /></div>
+  </div></section>
+
+  <section class="sec sec-tint"><div class="wrap two two-57"><div class="stack"><h2>Tell us about the roof</h2><p class="lede">Where the stain is, what you see from the ground, how old the roof is. A few questions, with contact details last. We call back the same working day.</p><p>Prefer to talk? <a href={`tel:${c.tel}`}>{c.phone}</a><br />{c.hours.map((h) => `${h.days}, ${h.time}`).join('. ')}.</p></div><Quote /></div></section>
+</Base>
+<style>
+  .ask2{display:grid;gap:28px}@media(min-width:900px){.ask2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:start}}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .top{margin-top:22px}
+  @media (max-width:899px){.sample-text :global(.sample-pic){display:none}}
+  /* 3D section on the dark band, right under the opening */
+  .deep{background:var(--dark);color:#fff}.deep-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}.deep h2{max-width:14ch}.deep-head p{font-size:1.125rem;line-height:1.55;max-width:46ch;color:#e6e7e4}
+  @media(max-width:1000px){.deep-head{grid-template-columns:minmax(0,1fr)}}
+  .deep :global(.tool){color:var(--ink)}
+  .door{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,30px);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg)}
+  .door h3{font-size:clamp(1.5rem,1.3rem + .8vw,2rem)}
+  .door-range{font:600 clamp(1.6rem,1.2rem + .9vw,2.15rem)/1.05 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+  .mini{display:grid;gap:2px}.mini>label{font-weight:600}
+  .mini input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--primary);cursor:pointer}
+  .mini fieldset{border:0;display:flex;gap:8px;position:relative}
+  .mini fieldset label{position:relative;cursor:pointer}.mini fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .mini fieldset span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r-md);transition:border-color .16s}
+  .mini fieldset label:hover span{border-color:var(--ink)}
+  .mini :checked+span{border-color:var(--ink);background:var(--surface);font-weight:600}.mini :focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+  .price-zip{display:grid;gap:22px;margin-top:12px}
+  .door-new .btn{align-self:flex-start}
+  .svc a{display:grid;gap:2px 24px;padding:18px 0;text-decoration:none}.svc a:hover h3,.areas a:hover b{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:.2em}
+  .svc-h{margin-bottom:24px}
+  @media (min-width:600px){.svc a{grid-template-columns:1fr auto}.svc p{grid-column:1}.svc b{grid-column:2;grid-row:1/3;align-self:center}}
+  :global(.svc-pic),:global(.svc-pic img){height:100%}:global(.svc-pic img){min-height:260px;object-position:60% 50%}
+  @media (min-width:900px){.sample-text{display:flex;flex-direction:column}.sample-text :global(.sample-pic){position:relative;display:block;flex:1;min-height:260px;margin-top:16px;border-radius:var(--r-lg);overflow:hidden}.sample-text :global(.sample-pic img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+  .split-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:clamp(28px,3.4vw,48px)}
+  .jobs{display:grid;gap:32px var(--gap)}
+  .job{text-decoration:none}.job h3{margin-top:14px}.job:hover h3{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:.2em}
+  .job :global(img){aspect-ratio:3/2}
+  .jobs-note{margin-top:24px}
+  @media (min-width:900px){.jobs{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}.job:first-child{grid-row:1/3}.job:first-child :global(img){aspect-ratio:4/3.18}}
+  .warr{display:grid;gap:36px}@media (min-width:600px){.warr{grid-template-columns:1fr 1fr}}.warr h3{margin-bottom:8px}
+  .areas{margin-top:24px}.areas a{display:grid;gap:2px;padding:14px 0;text-decoration:none}.areas b{font-size:1.1875rem}
+</style>
+<script>
+  import { roofRange, usd } from '../lib/roof';
+  const f = document.querySelector<HTMLFormElement>('[data-mini]')!, e = JSON.parse(f.dataset.mini!);
+  const run = () => { const d = new FormData(f), sqft = Number(d.get('sqft')), r = roofRange(e, { ...e.start, sqft, stories: String(d.get('stories')) }); f.querySelector('[data-size]')!.textContent = `${sqft.toLocaleString('en-US')} sq ft`; f.querySelector('[data-range]')!.textContent = `${usd(r.low)} to ${usd(r.high)}`; };
+  f.addEventListener('input', run); run();
+</script>

@@ -1,0 +1,25 @@
+---
+/** Main shut-off you can turn: lever along the pipe is open, across it is shut. */
+---
+<div class="valve" data-valve>
+  <svg viewBox="0 0 640 380" aria-hidden="true" focusable="false">
+    <rect class="pipe" x="0" y="196" width="640" height="76" /><rect class="water" x="0" y="212" width="640" height="44" /><rect class="dry" x="320" y="212" width="320" height="44" />
+    <rect class="body" x="196" y="172" width="36" height="124" rx="8" /><rect class="body" x="408" y="172" width="36" height="124" rx="8" /><rect class="body" x="228" y="182" width="184" height="104" rx="22" />
+    <rect class="body" x="296" y="140" width="48" height="50" rx="6" />
+    <g class="lever"><rect x="290" y="112" width="270" height="44" rx="22" /><circle cx="320" cy="134" r="11" /></g>
+  </svg>
+  <p class="valve-say" data-say aria-live="polite"><strong>Open.</strong> The lever runs along the pipe.</p>
+  <button type="button" class="btn" data-turn>Turn the lever</button>
+</div>
+<style>
+  .valve{background:var(--bg);border-radius:var(--r-lg);padding:clamp(18px,3vw,36px);display:grid;gap:16px;justify-items:start;color:var(--ink);overflow:hidden}
+  svg{width:calc(100% + 2*clamp(18px,3vw,36px));max-width:none;margin-inline:calc(-1*clamp(18px,3vw,36px));height:auto;overflow:visible}
+  .pipe{fill:color-mix(in srgb,var(--muted) 38%,var(--bg))}.water{fill:var(--water,var(--accent))}.dry{fill:var(--bg);opacity:0;transition:opacity .2s}.body{fill:var(--bg);stroke:var(--ink);stroke-width:7}
+  .lever{transform-origin:320px 134px;transition:transform .26s var(--ease)}.lever rect{fill:var(--primary)}.lever circle{fill:var(--on-primary)}
+  .valve[data-shut] .lever{transform:rotate(-90deg)}.valve[data-shut] .dry{opacity:1}.valve-say{font-size:1.15rem}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-valve]').forEach((v) => v.querySelector('[data-turn]')!.addEventListener('click', () => {
+    const shut = v.toggleAttribute('data-shut'), p = v.querySelector('[data-say]')!; p.replaceChildren(Object.assign(document.createElement('strong'), { textContent: shut ? 'Shut.' : 'Open.' }), shut ? ' The lever sits across the pipe. Water stops here.' : ' The lever runs along the pipe.');
+  }));
+</script>

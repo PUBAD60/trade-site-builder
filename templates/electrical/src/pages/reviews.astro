@@ -1,0 +1,12 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Review from '../components/Review.astro';
+import Cta from '../components/Cta.astro';
+import { site, name, city } from '../lib/site';
+---
+<Base title={`Reviews | ${name}, ${city}`} description={`What homeowners around ${city} say about our repairs, panels, chargers and lighting.`}>
+  <section class="phead"><div class="wrap two wide-r"><div><Crumbs items={[]} here="Reviews" /><div class="stack"><h1>What customers say</h1><p class="lead">From people we have worked for, in their own words.</p>{site.demo && <p class="sample"><strong style="color:var(--ink)">These are samples.</strong> They were written to show the layout. Real reviews replace them, each with a link to where it was posted.</p>}</div></div><div><div class="rv-one"><ReviewCards site={site} items={site.reviews} /></div></div></div></section>
+  <Cta title="Next one could be yours" body="Tell us what needs doing." />
+</Base>

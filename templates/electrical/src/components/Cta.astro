@@ -1,0 +1,6 @@
+---
+import { site, tel, phone } from '../lib/site';
+interface Props { title: string; body?: string; href?: string; label?: string }
+const { title, body, href = site.cta.href, label = site.cta.label } = Astro.props;
+---
+<section class="sec-tight on-dark"><div class="wrap cta-in"><div class="stack" style="gap:.8rem"><h2>{title}</h2>{body && <p class="lead">{body}</p>}</div><div class="btns"><a class="btn btn-main" href={href}>{label}</a><a class="btn btn-line" href={tel}>Call {phone}</a></div></div></section>

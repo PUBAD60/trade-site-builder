@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Services from '../../components/Services.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config'; import { services } from '../../lib';
+const L = site.extra!.lead;
+---
+<Base title={`Landscaping services in ${site.contact.city} | ${site.brand.name}`} description={`${services.map((s) => s.name).join(', ')}.`}>
+  <div class="wrap page-top"><h1>What we do</h1><p class="lede">Hire us for one job or for the whole yard. Open a job to see the signs it is needed and what is involved.</p></div>
+  {L.groups.map((g: any, i: number) => <section class:list={[i % 2 ? 'sec stone' : 'wrap']} style={i % 2 ? '' : 'padding-bottom:clamp(56px,7vw,100px)'}><div class={i % 2 ? 'wrap' : ''}><h2 style="margin-bottom:28px">{g.title}</h2><Services items={services.filter((s) => g.sides.includes(s.side))} brief /></div></section>)}
+  <Closing title="Not sure which one you need?" text="Describe what you see: dead patches, standing water, a bed gone wild. We will tell you which job it is, or whether it is a job at all." />
+</Base>

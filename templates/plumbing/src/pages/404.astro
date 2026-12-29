@@ -1,0 +1,6 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro';
+---
+<Base title={`Page not found | ${site.brand.name}`} description="That page does not exist. Here is where to go instead." noindex>
+  <PageHead title="Nothing at this address" lead="The page moved or the link has a typo. Water where it should not be? Go straight to the emergency steps."><div class="btns"><a class="btn" href="/emergency/">Emergency steps</a><a class="btn line" href="/">Home page</a><a class="btn line" href="/services/">Services</a></div></PageHead>
+</Base>

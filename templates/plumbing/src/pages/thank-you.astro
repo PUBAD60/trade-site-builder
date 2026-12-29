@@ -1,0 +1,8 @@
+---
+import { phone } from '../content/price';
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro';
+---
+<Base title={`Thank you | ${site.brand.name}`} description="Your request is in. What happens next." noindex>
+  <PageHead title={site.quote.success.title} lead={site.quote.success.body}><div class="btns"><a class="btn num" href={`tel:${site.contact.tel}`}>Call {phone}</a><a class="btn line" href="/emergency/">How to shut the main</a></div></PageHead>
+  <section class="band"><div class="wrap two"><h2>While you wait</h2><ul class="ticks"><li>Clear a path to the problem, and empty the cabinet if it is under a sink.</li><li>Find the main shut-off, in case it gets worse.</li><li>Keep pets in another room.</li><li>Note anything you have already tried.</li></ul></div></section>
+</Base>

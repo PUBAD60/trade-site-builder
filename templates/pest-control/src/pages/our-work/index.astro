@@ -1,0 +1,10 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import { projects } from '../../../content/projects';
+---
+<Base title="Our work: visit reports" description={`Visit reports from homes around ${site.contact.city}: what we found, what we did, what it cost and what happened after.`}>
+  <div class="wrap"><Crumbs items={[]} here="Our work" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>Visit reports</h1><p class="lead">There is not much to photograph when a job goes well. So here is what we found, what we did, what it cost and what happened after.</p>{site.demo && <p class="fine">These are sample reports with stock photos.</p>}</div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap cards">{projects.map((p) => <a class="card" href={`/our-work/${p.slug}/`}><Photo photos={photos} id={p.photo} sizes="(min-width: 640px) 46vw, 100vw" /><h2>{p.title}</h2><p>{p.area}. {p.time}. {p.cost}.</p></a>)}</div></section>
+  <Cta title="Got one like these?" body="Tell us the room and the sign." href="/find/" label="Start the house check" />
+</Base>

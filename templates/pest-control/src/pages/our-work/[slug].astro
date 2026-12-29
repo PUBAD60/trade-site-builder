@@ -1,0 +1,15 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import { projects } from '../../../content/projects';
+export const getStaticPaths = () => projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
+---
+<Base title={`${p.title}, ${p.area}`} description={`${p.called} What we found, what we did and what it cost.`} schema={[crumbs(site, [['Home', '/'], ['Our work', '/our-work/'], [p.title, `/our-work/${p.slug}/`]])]}>
+  <div class="wrap"><Crumbs items={[['Our work', '/our-work/']]} here={p.title} /></div>
+  <section class="head has-photo"><div class="wrap"><div class="head-grid"><div class="head-in"><h1>{p.title}</h1><p class="lead">{p.called}</p>{site.demo && <p class="fine">Sample report. The photo is stock and does not show this job.</p>}</div><Photo photos={photos} id={p.photo} sizes="(min-width: 900px) 42vw, 100vw" priority class="head-photo" /></div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><div class="report">
+    <div><h2>Home</h2><p>{p.home}, {p.area}</p></div><div><h2>Time and cost</h2><p>{p.time}. {p.cost}.</p></div>
+    <div><h2>What we found</h2><ul>{p.found.map((x) => <li>{x}</li>)}</ul></div><div><h2>What we did</h2><ul>{p.did.map((x) => <li>{x}</li>)}</ul></div><div><h2>What the owner did</h2><ul>{p.owner.map((x) => <li>{x}</li>)}</ul></div><div><h2>What happened after</h2><p>{p.after}</p></div></div>
+    <p style="margin-top:20px"><a class="link" href={`/services/${p.service}/`}>About this service: {service(p.service).name}</a></p></div></section>
+  <Cta title="Hearing or seeing the same thing?" body="Tell us where. We will tell you if it needs a visit." />
+</Base>

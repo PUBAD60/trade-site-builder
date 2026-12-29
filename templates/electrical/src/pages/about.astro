@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site, photos, name, city, licence } from '../lib/site';
+const papers = [...licence.map((l) => [l.label, l.number]), site.trust.insurer && ['Insured by', site.trust.insurer], site.trust.warranty && ['Warranty', site.trust.warranty], ...(site.trust.memberships ?? []).map((m) => ['Member of', m]), ['Works in', `${city} and nearby`]].filter(Boolean) as string[][];
+const rules = [['We say no to work you do not need', 'If a $20 breaker fixes it, that is what we fit. A new panel is the answer less often than you would think.'], ['We show you the problem', 'You see the burnt wire or the full panel yourself, and then you decide.'], ['We write it down', 'Price, permit, start time. If something changes, we stop and agree it again.'], ['We label everything', 'Plain words on every breaker. The next electrician will thank us, even if it is not us.']];
+---
+<Base title={`About ${name} | Electricians in ${city}`} description={`How ${name} works: honest advice, written prices, permits and clear labels for homes in ${city}.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="About" /><div class="stack"><h1>Electricians who explain things</h1><p class="lead">{name} works on homes in and around {city}. Repairs, upgrades and the odd mystery left behind by the last owner.</p></div></div></section>
+  <section class="wrap"><Photo photos={photos} id="porch" sizes="(min-width:1240px) 1240px, 92vw" priority class="ab" /></section>
+  <section class="sec"><div class="wrap two wide-r"><h2>Four rules we work by</h2><dl class="dl">{rules.map(([t, d]) => <div><dt style="color:var(--ink);font-weight:600">{t}</dt><dd style="font-weight:400">{d}</dd></div>)}</dl></div></section>
+  <section class="sec-tight grey"><div class="wrap two"><div><h2 style="margin-bottom:1rem">The paperwork</h2><dl class="dl">{papers.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div><Photo photos={photos} id="pendant" sizes="(min-width:900px) 580px, 92vw" class="sq" /></div></section>
+  {site.demo && <section class="sec-tight"><div class="wrap two wide-r"><h2>Your team goes here</h2><p class="lead">This space is for real photos and names of the people who turn up at the door. We leave it empty on the sample site instead of using stock faces.</p></div></section>}
+  <Cta title="Come and meet us at your panel" body="Quote visits for planned work are free." />
+</Base>
+<style is:global>.ab img{aspect-ratio:21/9;object-fit:cover}.sq img{aspect-ratio:1;object-fit:cover}@media(max-width:700px){.ab img{aspect-ratio:3/2}}</style>

@@ -1,0 +1,6 @@
+---
+import type { Review } from '@core/lib/config';
+const { items } = Astro.props as { items: Review[] };
+import Stars from '@core/components/Stars.astro';
+---
+<div class="quotes">{items.map((r) => <figure class="quote">{r.rating && <Stars rating={r.rating} />}<blockquote>{r.text}</blockquote><figcaption>{[r.name, r.place].filter(Boolean).join(', ')}{r.job && `. ${r.job}.`}{r.url && <> <a href={r.url}>{r.source ?? 'Source'}</a></>}</figcaption></figure>)}</div>

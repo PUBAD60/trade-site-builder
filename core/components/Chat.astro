@@ -1,0 +1,292 @@
+---
+/**
+ * Scripted chat helper for any site. No AI, no network calls, no keys. Every answer comes from site.config.ts and
+ * content/chat.ts (site.extra.chat, see core/lib/chat.ts). Not shown on the quote page.
+ * Opens from the "Chat with us" button (desktop, after the hero) or from any [data-open-chat] element (PhoneBar).
+ */
+import { chatData, siteIcon, pillColors } from '../lib/chat';
+import { contrast, onColor, type SiteConfig } from '../lib/config';
+interface Props { site: SiteConfig }
+const { site } = Astro.props;
+const skip = Astro.url.pathname.startsWith('/quote');
+const k = site.theme.colors, p = pillColors(site);
+// Text and link colours that stay readable on the white panel, whatever the brand colours are.
+const link = contrast(k.primary, '#ffffff') >= 4.5 ? k.primary : k.ink;
+const bubble = contrast(k.surface, '#ffffff') > contrast(k.bg, '#ffffff') ? k.surface : k.bg;
+const muted = contrast(k.muted, '#ffffff') >= 4.5 ? k.muted : k.ink;
+const vars = `--c-ink:${k.ink};--c-muted:${muted};--c-line:${k.line};--c-dark:${p.dark};--c-on-dark:${p.onDark};--c-go:${k.primary};--c-on-go:${onColor(k.primary)};--c-link:${link};--c-bubble:${bubble}`;
+const json = skip ? '' : JSON.stringify(chatData(site)).replace(/</g, '\\u003c');
+const logo = site.extra?.chat?.logo ?? siteIcon(site);
+---
+{!skip && <div class="tchat-root" style={vars}>
+  <button type="button" class="tchat-fab" id="tchat-fab" aria-haspopup="dialog" aria-controls="tchat" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg>
+    <span>Chat with us</span>
+  </button>
+  <div class="tchat-scrim" id="tchat-scrim" hidden></div>
+  <section class="tchat" id="tchat" role="dialog" aria-modal="true" aria-labelledby="tchat-title" aria-describedby="tchat-sub" hidden>
+    <header class="tchat-head">
+      <img class="tchat-mark" src={logo} width="40" height="40" alt="" />
+      <div class="tchat-who"><h2 id="tchat-title">{site.brand.name}</h2><p id="tchat-sub">Automated quick answers</p></div>
+      <button type="button" class="tchat-close" id="tchat-close" aria-label="Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="tchat-body" id="tchat-body" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Chat messages"></div>
+    <form class="tchat-form" id="tchat-form" autocomplete="off">
+      <input type="text" id="tchat-input" name="q" maxlength="200" aria-label="Type your question" placeholder={site.contact.tel.startsWith('+44') ? 'Type a question or your town' : 'Type a question or a ZIP code'} enterkeyhint="send" />
+      <button type="submit" class="tchat-send" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </section>
+  <script type="application/json" id="tchat-data" set:html={json} />
+</div>}
+
+<script>
+  // @ts-nocheck
+  import { afterHero } from '../client/afterhero.ts';
+  const dataEl = document.getElementById('tchat-data');
+  const panel = document.getElementById('tchat');
+  if (dataEl && panel && self === top) {
+    const D = JSON.parse(dataEl.textContent);
+    const $ = (id) => document.getElementById(id);
+    const fab = $('tchat-fab'), scrim = $('tchat-scrim'), body = $('tchat-body'), form = $('tchat-form'), input = $('tchat-input');
+    const phoneMq = matchMedia('(max-width: 760px)');
+    let opener = null, started = false, townMode = false;
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const scroll = () => { body.scrollTop = body.scrollHeight; };
+
+    /* ---------- rendering ---------- */
+    const clearChips = () => body.querySelectorAll('.tchat-qr').forEach((n) => n.remove());
+    function user(text) { clearChips(); body.appendChild(el('div', 'tchat-msg me', text)); scroll(); }
+    // actions: { label, href } renders a link button, { label, go } renders a quick reply.
+    function bot(text, actions) {
+      clearChips();
+      const m = el('div', 'tchat-msg us', text); body.appendChild(m);
+      if (actions?.length) {
+        const row = el('div', 'tchat-qr');
+        actions.forEach((a) => {
+          const b = el(a.href ? 'a' : 'button', 'tchat-act' + (a.solid ? ' solid' : ''), a.label);
+          if (a.href) b.href = a.href;
+          else { b.type = 'button'; b.addEventListener('click', () => { user(a.label); a.go(); (phoneMq.matches ? body : input).focus({ preventScroll: true }); }); }
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      }
+      scroll();
+      // A long answer starts at its first line, not its last.
+      if (m.offsetTop < body.scrollTop) body.scrollTop = m.offsetTop - 12;
+    }
+
+    /* ---------- shared pieces ---------- */
+    const callActs = (solid = true) => [{ label: 'Call ' + D.phone, href: 'tel:' + D.tel, solid }].concat(D.text ? [{ label: 'Text us', href: 'sms:' + D.tel }] : []);
+    const reach = D.text ? 'Call or text' : 'Call';
+    const quoteAct = (job) => ({ label: D.cta, href: '/quote/' + (job ? '?' + D.key + '=' + encodeURIComponent(job) : ''), solid: true });
+    const moreAct = { label: 'Something else', go: menu };
+    const quick = () => [
+      { label: 'Get a price', go: askJob }, ...D.quick.map((q) => ({ label: q, go: () => answer(q) })),
+      { label: 'What do you do?', go: whatWeDo }, ...(D.areas.length ? [{ label: 'Do you cover my town?', go: askTown }] : []), { label: reach, go: contact },
+    ];
+
+    /* ---------- flows ---------- */
+    function askJob() {
+      townMode = false;
+      if (!D.jobs.length) { bot('The quote form is the place to start.', [quoteAct(), ...callActs(false)]); return; }
+      bot('What is it about?', D.jobs.map((j) => ({ label: j.label, go: () => quoteFor(j) })));
+    }
+    function quoteFor(j) {
+      if (urgent(j.label)) return;
+      bot(j.label + ': the quote form is the place to start. You can also call.', [quoteAct(j.value), ...callActs(false), moreAct]);
+    }
+    const low = (s) => s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()); // keeps AC and EV as they are
+    function whatWeDo() {
+      townMode = false;
+      bot('Here is what we do: ' + D.services.map((s) => low(s.name)).join(D.services.some((s) => s.name.includes(',')) ? '; ' : ', ') + '. Pick one to read more.',
+        D.services.slice(0, 6).map((s) => ({ label: s.name, go: () => service(s) })).concat([{ label: 'Get a price', go: askJob }]));
+    }
+    function service(s) { townMode = false; bot(s.name + '. ' + s.short, [quoteAct(s.job), { label: 'See details', href: s.href }, moreAct]); }
+    function askTown() { townMode = true; bot(D.uk ? 'Type your town and I will check.' : 'Type your ZIP code or town and I will check.'); input.focus(); }
+    function town(text) {
+      const zip = (text.match(/\b\d{5}\b/) || [])[0], t = norm(text);
+      const found = D.areas.filter((a) => (zip && a.zips.includes(zip)) || names(a.name).some((n) => has(t, n)));
+      if (found.length) {
+        townMode = false;
+        const list = found.map((a) => a.name).join(' and ');
+        const note = found.length === 1 && found[0].note ? ' ' + found[0].note + (/[.!?]$/.test(found[0].note) ? '' : '.') : '';
+        bot((zip ? 'Yes, ' + zip + ' is in our area: ' + list + '.' : 'Yes, we work in ' + list + '.') + note, [{ label: 'Get a price', go: askJob }, ...callActs(false), { label: 'Another town', go: askTown }]);
+        return true;
+      }
+      if (!zip && !townMode) return false;
+      bot(zip && !D.areas.some((a) => a.zips.length) ? 'I can only check town names here. Type your town, or call and ask.' : 'That one is not on our list. If you are close by, call and ask.', callActs().concat([{ label: 'Try another town', go: askTown }]));
+      return true;
+    }
+    function contact() { townMode = false; bot(reach + ' ' + D.phone + '.' + (D.hours ? ' ' + D.hours : '') + (D.emergency ? ' ' + D.emergency : ''), callActs().concat([moreAct])); }
+    function menu() { townMode = false; bot('What else can I help with?', quick()); }
+
+    /* ---------- matching ---------- */
+    const norm = (s) => ' ' + s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9$]+/g, ' ').trim() + ' ';
+    const cache = {};
+    function has(t, word) {
+      return word.split('+').every((w) => {
+        const r = cache[w] ??= new RegExp(' ' + norm(w).trim() + (w.trim().endsWith('*') ? '' : '(s|es|ed|ing)? '));
+        return r.test(t);
+      });
+    }
+    // "Brookside and Waldo" is two names a person might type.
+    const names = (n) => [n, ...n.split(/,| and | & /).filter((x) => x.trim().length > 3)];
+    const STOP = /^(the|and|for|you|your|with|that|this|have|from|can|are|what|how|does|about|will|any|our|them|they|get|its|not|but|into|has|was|need|want|please|much|when|who|why|there|just)$/;
+    const words = (s) => norm(s).trim().split(' ').filter((w) => w.length > 2 && !STOP.test(w));
+
+    function urgent(text) {
+      const t = norm(text), u = D.urgent.find((o) => o.words.some((w) => has(t, w)) && !o.not?.some((w) => has(t, w))); if (!u) return false;
+      townMode = false;
+      const acts = [];
+      if (u.call911) acts.push({ label: 'Call 911', href: 'tel:911', solid: true });
+      if (u.phone) acts.push({ label: u.phone.label, href: 'tel:' + u.phone.tel, solid: !acts.length });
+      if (u.business !== false) acts.push(...callActs(!acts.length));
+      if (u.link) acts.push({ ...u.link, solid: !acts.length });
+      if (!u.call911) acts.push(moreAct);
+      bot(u.answer, acts); return true;
+    }
+    function topic(t) {
+      let best = null, top = 0;
+      D.topics.forEach((o) => { const n = o.words.reduce((s, w) => { const l = has(t, w) ? w.replace(/[^a-z0-9]/gi, '').length : 0; return Math.max(s, l) + Math.min(s, l) / 100; }, 0); if (n > top) { top = n; best = o; } });
+      return best;
+    }
+
+    function answer(text) {
+      const t = norm(text), is = (re) => re.test(t);
+      if (urgent(text)) return; // safety always comes first
+      const zip = /\b\d{5}\b(?! ?(btu|sq|square|dollar|bucks|gallon))/.test(text.toLowerCase()) && !/\$ ?\d/.test(text);
+      if (zip && town(text)) return;
+      const price = is(/ (price[sd]?|pricing|costs?|quotes?|estimates?|how much|afford|fees?|charges?) /), hit = topic(t);
+      if (!hit && town(text)) return; // a town name, or whatever was typed after "Do you cover my town?"
+      townMode = false;
+      if (hit) {
+        const asked = price && hit.job && !hit.words.some((w) => / (price|cost|how much|fee|charge)/.test(norm(w)));
+        bot(hit.answer + (asked ? ' For a price, start with the quote form.' : ''), [...(hit.job ? [quoteAct(hit.job)] : []), ...(hit.link ? [{ ...hit.link, solid: !hit.job }] : []), ...callActs(!hit.job && !hit.link), moreAct]);
+        return;
+      }
+      const s = D.services.find((o) => has(t, o.name)); if (s) { service(s); return; }
+      const ask = [[/ (licen[sc]e[ds]?|bonded) /, D.licence], [/ insur\w* /, D.insurer], [/ (warrant\w*|guarantee\w*) /, D.warranty]].filter(([re]) => is(re));
+      if (ask.length) { bot(ask.map((a) => a[1]).filter(Boolean).join(' ') || 'I do not have that detail here, so I will not guess. Call and ask.', callActs().concat([moreAct])); return; }
+      if (is(/ (hours?|open|close[sd]?|weekends?|sundays?|saturdays?|nights?|after hours) /)) { bot((D.hours || 'We do not list hours here. Call and ask.') + (D.emergency ? ' ' + D.emergency : ''), callActs().concat([moreAct])); return; }
+      if (is(/ (address|located|location|where are you|your office|directions) /)) { bot(D.address ? 'We are at ' + D.address + '.' : 'We are based in ' + D.city + '.', [{ label: 'Do you cover my town?', go: askTown }, ...callActs(false)]); return; }
+      if (is(/ (reviews?|ratings?|stars|google|testimonials?) /)) {
+        bot((D.proof && !D.demo ? 'Customers rate us ' + D.proof.rating + ' out of 5 on ' + D.proof.source + '. ' : '') + 'Our reviews page has what customers say.', [{ label: 'Read the reviews', href: '/reviews/', solid: true }].concat(D.google ? [{ label: 'On Google', href: D.google }] : [])); return;
+      }
+      if (price) { askJob(); return; }
+      if (is(/ (human|person|robot|bot|real|someone|somebody|ai) /)) { bot('This chat is automated. To talk to a person, call ' + D.phone + '.', callActs().concat([moreAct])); return; }
+      if (is(/ (call|text|phone|number|contact|reach|email|talk|speak) /)) { contact(); return; }
+      if (is(/ (what do you do|services?|offer|work on) /)) { whatWeDo(); return; }
+      if (is(/^ (cover|do you cover|service area|areas?) /) || is(/ (service area|which towns|what areas) /)) { askTown(); return; }
+      if (is(/^ (hi|hello|hey|hola|howdy|good (morning|afternoon|evening)) /)) { bot('Hi. What can I help with?', quick()); return; }
+      if (is(/ (thanks?|thank you|bye|ok|okay) /)) { bot('You are welcome. Anything else?', quick()); return; }
+      // Last try: shared words with the questions page. Two words of the question itself must match.
+      const q = words(text); let best = null, top = 0;
+      if (q.length) D.faq.forEach((f) => { const fq = words(f.q), n = q.filter((w) => fq.includes(w)).length; if (n > top) { top = n; best = f; } });
+      if (best && (top >= 2 || (top === 1 && q.length === 1))) { bot(best.a, [{ label: 'Get a price', go: askJob }, ...callActs(false), moreAct]); return; }
+      bot('I am not sure about that one, so I will not guess. Call and ask, or pick one of these.', callActs().concat(quick().slice(0, 4)));
+    }
+
+    /* ---------- open / close ---------- */
+    const shown = (n) => n && document.contains(n) && n.getClientRects().length > 0;
+    const focusables = () => Array.from(panel.querySelectorAll('button, a[href], input, [tabindex="0"]')).filter((n) => !n.disabled && shown(n));
+    // On a phone the panel follows the visible screen, so the keyboard never covers the text box.
+    const vv = window.visualViewport;
+    function fit() {
+      const small = vv && phoneMq.matches && !panel.hidden && vv.scale < 1.05; // always: some phones report the same height with and without the keyboard
+      panel.classList.toggle('typing', !!small && document.activeElement === input);
+      panel.style.top = small ? vv.offsetTop + 8 + 'px' : ''; panel.style.height = small ? vv.height - 8 + 'px' : ''; panel.style.bottom = small ? 'auto' : '';
+      if (small) scroll();
+    }
+    vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit);
+    // Keyboards slide in at their own pace and some phones send no event, so keep checking while it moves.
+    const follow = () => { const end = performance.now() + 1200; const step = () => { fit(); if (performance.now() < end) requestAnimationFrame(step); }; step(); };
+    input.addEventListener('focus', follow); input.addEventListener('blur', follow);
+    function open(from) {
+      if (!panel.hidden) return;
+      opener = from || document.activeElement;
+      panel.hidden = false; scrim.hidden = !phoneMq.matches; fab.hidden = true;
+      if (phoneMq.matches) document.documentElement.classList.add('tchat-lock');
+      if (!started) { started = true; bot('Hi. This is the quick-answer helper for ' + D.brand.replace(/\.$/, '') + '. It is automated, not a person. Pick one, or type a question.', quick()); }
+      // Desktop: ready to type. Phone: leave the keyboard closed so the choices can be read.
+      (phoneMq.matches ? $('tchat-close') : input).focus({ preventScroll: true }); fit();
+    }
+    function close() {
+      if (panel.hidden) return;
+      panel.hidden = true; scrim.hidden = true; fit();
+      document.documentElement.classList.remove('tchat-lock');
+      syncFab();
+      const t = shown(opener) ? opener : shown(fab) ? fab : null; t?.focus({ preventScroll: true });
+      opener = null;
+    }
+    document.addEventListener('click', (e) => { const o = e.target.closest?.('[data-open-chat]'); if (o) { e.preventDefault(); open(o); } });
+    fab.addEventListener('click', () => open(fab));
+    $('tchat-close').addEventListener('click', close);
+    scrim.addEventListener('click', close);
+    // Any link: close the chat first and let the click through, so a quote link opens the site's quote dialog.
+    panel.addEventListener('click', (e) => { if (e.target.closest?.('a')) close(); }, true);
+    document.addEventListener('keydown', (e) => {
+      if (panel.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const f = focusables(), first = f[0], last = f[f.length - 1];
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }, true);
+    form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value.trim().slice(0, 200); if (!v) return; input.value = ''; user(v); answer(v); });
+
+    /* ---------- desktop button: appears once the hero has scrolled away ---------- */
+    let past = false;
+    function syncFab() { fab.hidden = !past || !panel.hidden || phoneMq.matches; }
+    afterHero((v) => { past = v; syncFab(); });
+    phoneMq.addEventListener('change', () => { if (!panel.hidden) { scrim.hidden = !phoneMq.matches; document.documentElement.classList.toggle('tchat-lock', phoneMq.matches); fit(); } syncFab(); });
+  }
+</script>
+
+<style is:global>
+  .tchat-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--c-dark);color:var(--c-on-dark);font:600 1rem/1 var(--font-body);cursor:pointer;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 10px 28px rgb(0 0 0/.26)}
+  .tchat-fab:hover{background:var(--c-go);color:var(--c-on-go)}
+  .tchat-fab[hidden],.tchat[hidden],.tchat-scrim[hidden]{display:none}
+  .tchat-fab:focus-visible,.tchat button:focus-visible,.tchat a:focus-visible,.tchat input:focus-visible,.tchat-body:focus-visible{outline:3px solid var(--c-link);outline-offset:2px}
+  .tchat-body:focus-visible{outline-offset:-3px}
+  .tchat{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;width:392px;height:min(620px,calc(100dvh - 40px));background:#fff;color:var(--c-ink);border-radius:24px;box-shadow:0 24px 64px rgb(0 0 0/.24),0 4px 14px rgb(0 0 0/.12);overflow:hidden;font-family:var(--font-body);text-align:left}
+  .tchat-head{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 18px;border-bottom:1px solid var(--c-line)}
+  .tchat-mark{flex:none;width:40px;height:40px;object-fit:contain}
+  .tchat-who{flex:1;min-width:0}
+  .tchat .tchat-who h2{margin:0;color:var(--c-ink);font:600 1.1875rem/1.15 var(--font-display);letter-spacing:-.01em;text-transform:none}
+  .tchat .tchat-who p{margin:3px 0 0;font-size:.9375rem;line-height:1.2;color:var(--c-muted)}
+  .tchat-close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--c-ink);cursor:pointer}
+  .tchat-close:hover{background:var(--c-bubble)}
+  .tchat-body{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .tchat-msg{max-width:86%;padding:12px 15px;border-radius:18px;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+  .tchat-msg.us{align-self:flex-start;background:var(--c-bubble);color:var(--c-ink);border-bottom-left-radius:6px}
+  .tchat-msg.me{align-self:flex-end;background:var(--c-dark);color:var(--c-on-dark);border-bottom-right-radius:6px}
+  .tchat-qr{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+  .tchat .tchat-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--c-link);border-radius:999px;background:#fff;color:var(--c-link);font:600 .9375rem/1.15 var(--font-body);text-decoration:none;cursor:pointer;text-align:center}
+  .tchat .tchat-act:hover{background:var(--c-bubble);color:var(--c-ink)}
+  .tchat .tchat-act.solid{background:var(--c-go);border-color:var(--c-go);color:var(--c-on-go)}
+  .tchat .tchat-act.solid:hover{background:var(--c-dark);border-color:var(--c-dark);color:var(--c-on-dark)}
+  .tchat-form{display:flex;gap:8px;margin:0;padding:12px 14px;border-top:1px solid var(--c-line);background:#fff}
+  .tchat .tchat-form input{flex:1;width:auto;min-width:0;min-height:48px;margin:0;padding:0 16px;border:1.5px solid var(--c-muted);border-radius:999px;background:#fff;color:var(--c-ink);font:400 1rem/1.2 var(--font-body)}
+  .tchat .tchat-form input::placeholder{color:var(--c-muted);opacity:1}
+  .tchat-send{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:999px;background:var(--c-dark);color:var(--c-on-dark);cursor:pointer}
+  .tchat-send:hover{background:var(--c-go);color:var(--c-on-go)}
+  .tchat-scrim{position:fixed;inset:0;z-index:65;background:rgb(0 0 0/.5)}
+  @media(prefers-reduced-motion:no-preference){
+    .tchat:not([hidden]){animation:tchat-in .22s cubic-bezier(.2,.7,.2,1)}
+    .tchat-msg{animation:tchat-msg .18s ease-out}
+    @keyframes tchat-in{from{opacity:0;transform:translateY(12px)}}
+    @keyframes tchat-msg{from{opacity:0;transform:translateY(4px)}}
+  }
+  @media(max-width:760px){
+    .tchat-fab{display:none}
+    .tchat{left:0;right:0;bottom:0;width:auto;height:calc(100dvh - 12px - env(safe-area-inset-top));border-radius:24px 24px 0 0}
+    .tchat-form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+    .tchat-msg{max-width:92%}
+    .tchat.typing .tchat-head{padding-block:6px}.tchat.typing .tchat-who p{display:none}.tchat.typing .tchat-mark{width:30px;height:30px}
+    .tchat.typing .tchat-body{padding:12px 14px}.tchat.typing .tchat-form{padding:8px 12px}
+  }
+  html.tchat-lock{overflow:hidden}
+  @media print{.tchat-root{display:none}}
+</style>

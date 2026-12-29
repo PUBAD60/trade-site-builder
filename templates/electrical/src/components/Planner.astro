@@ -1,0 +1,50 @@
+---
+import { x, site } from '../lib/site';
+import { drawPanel, type PlannerCfg } from '../lib/panel';
+const c = x.planner as PlannerCfg;
+const start = { main: '200', size: 'm', existing: c.existing.filter((e) => e.on).map((e) => e.value), add: [] as string[] };
+const groups = [
+  { id: 'main', q: 'What number is on your main breaker?', type: 'radio', items: c.mains.map((m) => ({ ...m, label: m.value === 'unsure' ? m.label : `${m.label} amps` })), on: [start.main] },
+  { id: 'size', q: 'How big is the house?', type: 'radio', items: c.sizes, on: [start.size] },
+  { id: 'existing', q: 'What runs on electricity today?', type: 'checkbox', items: c.existing, on: start.existing },
+  { id: 'add', q: 'What do you want to add?', type: 'checkbox', items: c.additions, on: [] as string[] },
+];
+---
+<form class="pl" data-pl data-state="none" data-cfg={JSON.stringify(c)} data-href={site.cta.href}>
+  <div>
+    {groups.map((g) => (
+      <fieldset><legend>{g.q}</legend><div class="opts">{g.items.map((o: any) => (
+        <label class="opt"><input type={g.type} name={g.id} value={o.value} checked={g.on.includes(o.value)} autocomplete="off" /><span>{o.label}</span></label>
+      ))}</div></fieldset>
+    ))}
+    <div class="pl-res"><ul class="scale" aria-hidden="true"><li></li><li></li><li></li></ul>
+      <div aria-live="polite" class="stack" style="gap:.5rem"><h3 data-t>{c.results.none.title}</h3><p data-b>{c.results.none.body}</p><p data-n class="muted" hidden></p></div>
+      <button type="submit" class="btn btn-main" data-send hidden>Attach this to my request</button><p class="sample">{c.disclaimer}</p></div>
+  </div>
+  <div class="pl-view" data-draw set:html={drawPanel(c, start)} />
+</form>
+<script>
+  import { drawPanel, judge, low, summary, swaps, type PlannerCfg, type Picks } from '../lib/panel';
+  import { attach, refresh } from '../lib/attach';
+  document.querySelectorAll<HTMLFormElement>('[data-pl]').forEach((f) => {
+    const c = JSON.parse(f.dataset.cfg!) as PlannerCfg, $ = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
+    const picks = (): Picks => { const d = new FormData(f); return { main: d.get('main') as string, size: d.get('size') as string, existing: d.getAll('existing') as string[], add: d.getAll('add') as string[] }; };
+    let sent = false; // once attached, later changes keep the note in the form up to date
+    const note = () => { const p = picks(), r = judge(c, p); return { title: `Your panel check is attached: ${c.results[r.state].title.toLowerCase()}`, text: summary(c, p), fill: { job: p.add.length === 1 && p.add[0] === 'ev' ? 'ev' : 'panel', amps: p.main, why: 'adding' } }; };
+    const update = () => {
+      const p = picks(), r = judge(c, p), copy = c.results[r.state];
+      f.dataset.state = r.state; $('[data-draw]').innerHTML = drawPanel(c, p);
+      $('[data-t]').textContent = copy.title; $('[data-b]').textContent = copy.body;
+      const notes = r.state === 'none' ? '' : [p.main === 'unsure' && c.unsureNote, ...swaps(c, p).map((s) => c.replaceNote.replace('{new}', low(s.add.label)).replace('{old}', low(s.old.label))), p.add.includes('heatpump') && p.existing.includes('heat') && c.heatNote, r.short && c.spaceNote].filter(Boolean).join(' ');
+      $('[data-n]').textContent = notes; $('[data-n]').hidden = !notes; $('[data-send]').hidden = r.state === 'none';
+      if (sent) refresh(r.state === 'none' ? null : note());
+    };
+    f.addEventListener('change', update);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); sent = true; attach(note(), f.dataset.href!);
+    });
+    const want = new URLSearchParams(location.search).get('add');
+    const box = want && f.querySelector<HTMLInputElement>(`input[name=add][value="${CSS.escape(want)}"]`); if (box) box.checked = true;
+    update();
+  });
+</script>

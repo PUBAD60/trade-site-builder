@@ -1,0 +1,29 @@
+---
+/** Lead version: the lines a good roof quote lists, with what each one means. No prices: the business has not given any. */
+const lines = [
+  ['Tear-off and haul-away', 'Every old layer comes off, down to the wood, and leaves the site.'],
+  ['Ice-and-water barrier', 'A sticky membrane in valleys and around chimneys, where water piles up.'],
+  ['Underlayment', 'A sheet over the whole roof that keeps water out if wind takes a shingle.'],
+  ['Drip edge', 'A bent metal edge that sends water into the gutter, not onto the wood.'],
+  ['New flashing', 'Metal where the roof meets a chimney or a wall. Old flashing under new shingles is where leaks begin.'],
+  ['Pipe boots', 'Collars that seal around each plumbing pipe. They crack before shingles do.'],
+  ['Shingles, starter and ridge caps', 'The part you see, by brand and color.'],
+  ['Ventilation', 'How hot attic air gets out, so the roof does not cook from below.'],
+  ['Clean-up', 'How the yard is protected and how nails are picked up.'],
+];
+---
+<div class="sheet">
+  <div class="sheet-top"><p class="disp">Lines to look for</p><p class="muted">Ask for each one by name</p></div>
+  <ol class="rows lines">{lines.map(([n, t], i) => <li><i class="num">{i + 1}</i><div><b>{n}</b><p class="muted">{t}</p></div></li>)}</ol>
+  <div class="deck"><p><b>Bad decking</b></p><p>Nobody knows until the old roof is off. A good quote states the price per sheet before work starts.</p></div>
+</div>
+<style>
+  .sheet{background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);padding:clamp(18px,2.6vw,38px)}
+  .sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:6px}
+  .disp{font-size:1.625rem;line-height:1.1}
+  .lines li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:12px 0}
+  .lines li:last-child{border-bottom:0}
+  .lines i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-style:normal;font-weight:600;font-size:.875rem}
+  .lines p{margin-top:2px}
+  .deck{display:grid;gap:4px;margin-top:10px;padding:18px;background:var(--surface);border-radius:var(--r-md)}
+</style>

@@ -1,0 +1,22 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Band from '../../components/Band.astro'; import Estimator from '../../components/Estimator.astro';
+import { usd } from '../../lib/roof';
+const e = site.extra!.estimator, d = site.extra!.sampleQuote.decking;
+const why: Record<string, string> = { threetab: 'Lowest price, thinnest shingle. Rental homes and tight budgets.', arch: 'Thicker and layered. What most homes here have.', metal: 'Long life, higher price, needs a crew that knows it.', tile: 'Heavy. The framing has to be checked first.' };
+---
+<Base title={`Roof replacement cost in ${site.contact.city}`} description={`Work out a likely price range for a new roof in ${site.contact.city}. No name or phone number needed.`} crumbs={[['Cost', '/cost/']]}>
+  <Title title="What will a new roof cost?" lede="Answer six quick questions and get a range. We do not ask for your name to show it." />
+  <section class="wrap end"><Estimator /></section>
+  <section class="sec sec-tint"><div class="wrap two two-75">
+    <div><h2>Prices per square, by material</h2><p class="muted sub">Installed, with one old layer removed. One square is 100 square feet of roof.</p>
+      <table class="table"><thead><tr><th scope="col">Material</th><th scope="col">Per square</th></tr></thead><tbody>{e.materials.map((m: any) => <tr><td><b>{m.label}</b><br /><span class="muted">{why[m.value]}</span></td><td><b>{usd(m.low)} to {usd(m.high)}</b></td></tr>)}</tbody></table></div>
+    <div><h2>What the range leaves out</h2><ul class="ticks sub"><li>Bad decking, at {usd(d.rate)} per {d.unit}, counted with photos</li><li>Permit fees, which differ by city</li><li>Skylights, gutters and wood repairs</li><li>Anything we can only see once the old roof is off</li></ul></div>
+  </div></section>
+  <section class="sec"><div class="wrap two">
+    <div><h2>How we work it out</h2><div class="stack sub"><p>We take your living area, divide it by the number of stories and add the garage ({e.garage.filter((g: any) => g.sqft).map((g: any) => `${g.sqft} sq ft for ${g.label.toLowerCase()}`).join(', ')}). That is the footprint. Steeper roofs have more surface, so we multiply by {e.pitch.map((p: any) => `${p.factor} (${p.label.toLowerCase()})`).join(', ')}.</p><p>Then we add {Math.round((e.waste - 1) * 100)}% for cuts and waste, and multiply by the price per square. Each extra layer of old shingles adds {usd(e.tearoff.low)} to {usd(e.tearoff.high)} per square. A second story adds {Math.round((e.stories[1].factor - 1) * 100)}% for labor, a third {Math.round((e.stories[2].factor - 1) * 100)}%. We round to the nearest {usd(e.roundTo)}.</p><p>On site we measure the roof instead of working it out from the floor area.</p></div></div>
+    <div><h2>Repairs and small jobs</h2><table class="table sub wraps"><tbody>{site.services.filter((s) => s.slug !== 'roof-replacement').map((s) => <tr><td><a href={`/services/${s.slug}/`}>{s.name}</a></td><td>{s.price}</td></tr>)}</tbody></table>{site.demo && <p class="small muted sub">Sample prices based on national cost guides.</p>}<p class="sub"><a class="go" href="/sample-quote/">See a full sample quote</a></p></div>
+  </div></section>
+  <Band />
+</Base>
+<style>.end{padding-bottom:var(--sec)}.sub{margin-top:18px}</style>

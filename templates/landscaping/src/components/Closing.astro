@@ -1,0 +1,5 @@
+---
+import site from '../../site.config';
+const { title = 'Tell us about your yard', text = 'A few quick taps, or one phone call. You get a written scope with a fixed price after the visit.', job } = Astro.props;
+---
+<section class="closing"><div class="wrap closing-in"><div><h2>{title}</h2><p>{text}</p></div><div class="closing-act"><a class="btn btn-light" href={job ? `${site.cta.href}?job=${job}` : site.cta.href}>{site.cta.label}</a><a class="closing-tel" href={`tel:${site.contact.tel}`}>or call {site.contact.phone}</a></div></div></section>

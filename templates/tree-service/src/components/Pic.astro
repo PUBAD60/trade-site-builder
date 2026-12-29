@@ -1,0 +1,5 @@
+---
+import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json';
+interface Props { id: string; sizes: string; priority?: boolean; class?: string; alt?: string }
+---
+<Photo photos={photos} {...Astro.props} />

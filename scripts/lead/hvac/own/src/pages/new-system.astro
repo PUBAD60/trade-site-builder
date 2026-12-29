@@ -1,0 +1,21 @@
+---
+import site from '../../site.config';
+import Base from '../layouts/Base.astro';
+import Explorer from '../components/Explorer.astro';
+import QuotePanel from '../components/QuotePanel.astro';
+// Same questions as the main form, minus the ones this page has already answered.
+const quote = { ...site.quote, steps: site.quote.steps.filter((s) => s.id !== 'need' && (!s.showIf?.need || s.showIf.need.includes('new'))).map((s) => ({ ...s, showIf: s.showIf?.interest ? { interest: s.showIf.interest } : undefined })) };
+quote.steps = [...quote.steps.filter((s) => s.id !== 'zip' && s.id !== 'contact' && s.id !== 'photo'), ...quote.steps.filter((s) => s.id === 'zip'), ...quote.steps.filter((s) => s.id === 'photo' || s.id === 'contact')];
+---
+<Base title={`New heating and cooling systems in ${site.contact.city} | ${site.brand.name}`} description="Compare AC and furnace, heat pump, dual fuel and ductless in a 3D house. See what each part does, then tell us which one you are thinking about." trail={[['New system', '/new-system/']]}>
+  <Explorer h1 local title="See the system before you buy it." lead="Four ways to heat and cool a house. Pick one, switch the season, then tap a number to see what each part does." />
+  <section class="sec inc"><div class="wrap two top">
+    <div><h2>What to ask anyone who quotes.</h2><p class="lead">Quotes are hard to compare when they leave things out. Ask for this list from every company, including us.</p></div>
+    <ul class="ticks"><li>A load calculation, so the equipment fits the house</li><li>The make and model of every piece of equipment</li><li>Whether the old system is taken away</li><li>Who applies for the permit, if one is needed</li><li>Start-up readings, written down and left with you</li><li>The warranty terms, in writing</li></ul>
+  </div></section>
+  <section class="sec fill" id="quote"><div class="wrap two top qs">
+    <div><h2>Tell us what you have in mind.</h2><p class="lead">Your choices above are carried in. A few questions about the house, then your details.</p></div>
+    <QuotePanel quote={quote} />
+  </div></section>
+</Base>
+<style>.inc .lead,.qs .lead{margin-top:18px}.inc .ticks{font-size:1.125rem}.qs{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}@media (max-width:980px){.qs{grid-template-columns:minmax(0,1fr)}}</style>

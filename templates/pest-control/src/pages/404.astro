@@ -1,0 +1,6 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+---
+<Base title="Page not found" description="That page is not here." noindex>
+  <section class="head" style="padding-block:clamp(72px,12vw,160px)"><div class="wrap"><div class="head-in"><h1>Nothing in this room</h1><p class="lead">The page has moved or never existed. Try one of these.</p><div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn is-line" href="/pests/">Look up a pest</a><a class="btn is-line" href={tel}>Call {site.contact.phone}</a></div></div></div></section>
+</Base>

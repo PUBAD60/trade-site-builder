@@ -1,0 +1,6 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Phone from '../components/Phone.astro';
+---
+<Base title={`Page not found | ${site.brand.name}`} description="That page is not here." noindex>
+  <section class="wrap pagehead"><h1>That page has been taken out.</h1><p class="lead">Or it was never installed. One of these should help.</p><div class="btns"><a class="btn" href={`tel:${site.contact.tel}`}><Phone />{site.contact.phone}</a><a class="btn line" href="/services/">Services</a><a class="btn line" href="/pricing/">Pricing</a><a class="btn line" href="/">Home</a></div></section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import site from '../../../site.config';
+import photos from '../../photos.manifest.json';
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Close from '../../components/Close.astro';
+const lead = site.extra!.lead as any, ph = photos as any;
+const work = ((lead?.work ?? []) as { id: string; title: string; alt: string }[]).filter((w) => ph[w.id]);
+---
+<Base title={`Our work | ${site.brand.name}`} description={`Photos from ${site.brand.name} jobs.`} trail={[['Our work', '/work/']]}>
+  <section class="wrap pagehead"><h1>Our work.</h1><p class="lead">Photos from our own jobs. Each caption says only what the picture shows.</p></section>
+  <div class="wrap">
+    <ul class="grid">{work.map((w, i) => <li><figure><div class="pic" style={`aspect-ratio:${ph[w.id].width}/${ph[w.id].height}`}><Photo photos={photos} id={w.id} sizes="(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" priority={i < 2} /></div><figcaption><h2>{w.title}</h2><p class="muted">{w.alt}</p></figcaption></figure></li>)}</ul>
+  </div>
+  <Close title="Have a job like these?" text={`Call ${site.contact.phone} or send a request online.`} />
+</Base>
+<style>
+  .grid{columns:3;column-gap:clamp(18px,2vw,32px);padding-bottom:var(--sec)}
+  li{break-inside:avoid;margin-bottom:clamp(28px,3vw,44px)}
+  figure{display:grid;gap:12px}.pic{border-radius:var(--r-md)}
+  h2{font-size:1.3125rem;margin-bottom:4px}figcaption p{font-size:1.0625rem;line-height:1.45}
+  @media (max-width:1100px){.grid{columns:2}}
+  @media (max-width:700px){.grid{columns:1}}
+</style>

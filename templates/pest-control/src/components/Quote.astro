@@ -1,0 +1,22 @@
+---
+import site from '../../site.config';
+import QuoteForm from '@core/components/QuoteForm.astro';
+import { tel } from '../lib/text';
+interface Props { title: string; h?: 'h1' | 'h2'; intro?: string }
+const plans = Object.fromEntries([...site.extra!.plans.items.map((i: any) => [i.id, `${i.name} plan`]), ['once', 'One visit']]), sizes = Object.fromEntries(site.estimator!.factors[0].options.map((o) => [o.value, o.label.toLowerCase()]));
+const { title, h: H = 'h2', intro } = Astro.props;
+---
+<section class="quote" id="quote" data-plans={JSON.stringify(plans)} data-sizes={JSON.stringify(sizes)}>
+  <div class="wrap quote-in">
+    <div class="quote-side">
+      <H>{title}</H>
+      {intro && <p class="lead">{intro}</p>}
+      <p class="quote-pick" data-pick hidden></p>
+      <p class="quote-tel">Prefer to talk? <a href={tel}>{site.contact.phone}</a></p>
+      <dl class="quote-hours">{site.contact.hours.map((x) => <div><dt>{x.days}</dt><dd>{x.time}</dd></div>)}</dl>
+      <p class="quote-911"><b>Stung and struggling to breathe? Call 911.</b> Bat in a room? Leave it there and shut the door. <a href="/urgent/">What to do first</a></p>
+    </div>
+    <div class="quote-form"><QuoteForm site={site} /></div>
+  </div>
+</section>
+<script>import '../scripts/quote-ui.ts';</script>

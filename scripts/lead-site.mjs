@@ -1,0 +1,211 @@
+// node scripts/lead-site.mjs <slug> [--no-build] [--check]
+// Makes templates/<slug> from templates/<slug>/brief.json. The site folder is made again on every run: change brief.json, not the site.
+// Kept between runs: brief.json, photos-raw/, logo files, and content/chat.ts once the chat-maker agent has written it.
+import { createHash } from 'node:crypto';
+import { withoutTwins } from './lead/same-photo.mjs';
+import { ukPhone, ukWords } from './lead/uk.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import sharp from 'sharp';
+import { ROOT, SOURCES, stop, walk, slugify, digits, fact } from './lead/util.mjs';
+import { palette, checkPalette } from './lead/palette.mjs';
+import { writeLogo, readLogo } from './lead/logo.mjs';
+import { gate } from './lead/gate.mjs';
+
+const t0 = Date.now(), args = process.argv.slice(2), slug = args.find((a) => !a.startsWith('--')), checkOnly = args.includes('--check');
+if (!slug || !/^[a-z0-9-]+$/.test(slug)) stop('give the slug, for example: node scripts/lead-site.mjs green-yard-co');
+if (SOURCES.includes(slug)) stop(`${slug} is a source template. This tool never writes to it.`);
+const dir = `${ROOT}/templates/${slug}`, STARTER = '// STARTER made by lead-site.mjs. Take this line out once the file is written for this business, and it will be kept.';
+if (!fs.existsSync(`${dir}/brief.json`)) stop(`no templates/${slug}/brief.json. Run lead-brief.mjs first.`);
+const brief = JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8')), f = (k) => fact(brief, k);
+for (const k of ['name', 'phone', 'city', 'region', 'state']) if (!f(k)) stop(`brief.json has no confirmed ${k}`);
+const UK = f('country') === 'GB' ? ukPhone(f('phone')) : null;
+if (!UK && digits(f('phone')).length !== 10) stop('the phone number in brief.json is not 10 digits');
+if (f('logo') && !fs.existsSync(`${dir}/${f('logo')}`)) stop(`logo file not found: templates/${slug}/${f('logo')}`);
+
+const ready = ['landscaping', 'electrical', 'hvac', 'tree-service', 'roofing', 'pest-control', 'plumbing', 'windows'].filter((t) => fs.existsSync(`${ROOT}/scripts/lead/${t}.mjs`));
+if (!ready.includes(brief.trade)) stop(`no lead adapter for "${brief.trade}" yet. Ready: ${ready.join(', ')}. Write scripts/lead/${brief.trade}.mjs in the shape of electrical.mjs, and add its services to scripts/lead/services.mjs.`);
+const adapter = (await import(`./lead/${brief.trade}.mjs`)).default, src = `${ROOT}/templates/${adapter.base}`;
+const base = (await import(pathToFileURL(`${src}/site.config.ts`).href)).default;
+
+const reviews = brief.reviews.filter((r) => r.confirmed && r.text && r.name && r.source).slice(0, 3);
+const areas = brief.areas.filter((a) => a.confirmed).map((a) => ({ slug: slugify(a.name), name: a.name, zips: a.zips ?? [], ...(a.note ? { note: a.note } : {}) }));
+const own = brief.photos.filter((p) => p.own === true), work = (await withoutTwins(own.filter((p) => (p.use ?? ['work']).includes('work')), (p) => `${dir}/${p.file}`)).map((p) => ({ id: `own_${slugify(p.id).replace(/-/g, '_')}`, file: p.file, alt: p.alt, title: p.title ?? '', by: p.by ?? '' }));
+for (const p of brief.photos) { if (!p.alt) stop(`photo "${p.id}" has no alt text`); if (typeof p.own !== 'boolean') stop(`photo "${p.id}" must say own: true or own: false`); if (!fs.existsSync(`${dir}/${p.file}`)) stop(`photo file not found: templates/${slug}/${p.file}`); }
+
+async function make() {
+  // 1. A clean copy of the design as it is right now.
+  const kept = fs.existsSync(`${dir}/content/chat.ts`) ? fs.readFileSync(`${dir}/content/chat.ts`, 'utf8') : '';
+  for (const e of fs.readdirSync(dir)) if (!['brief.json', 'preview.json', '.gitignore', 'photos-raw', 'logo', 'node_modules'].includes(e) && e !== f('logo')) fs.rmSync(`${dir}/${e}`, { recursive: true, force: true });
+  // Git keeps only what a person or Claude decided for this lead. The rest is made again by this script.
+  fs.writeFileSync(`${dir}/.gitignore`, '/*\n!/.gitignore\n!/brief.json\n!/preview.json\n!/logo/\n!/photos-raw/\n!/content/\n/content/*\n!/content/chat.ts\n');
+  for (const e of fs.readdirSync(src)) if (['src', 'content', 'public', 'astro.config.mjs'].includes(e)) fs.cpSync(`${src}/${e}`, `${dir}/${e}`, { recursive: true });
+  fs.rmSync(`${dir}/content/chat.ts`, { force: true });
+
+  const at = (p) => `${dir}/${p}`, read = (p) => fs.readFileSync(at(p), 'utf8'), write = (p, s) => { fs.mkdirSync(path.dirname(at(p)), { recursive: true }); fs.writeFileSync(at(p), s); };
+  const man = JSON.parse(read('src/photos.manifest.json')), out = at('public/photos');
+  const save = async (id, img, w, h, sizes, meta) => {
+    const widths = [...new Set(sizes.filter((x) => x < w).concat(Math.min(w, sizes.at(-1))))], buf = await img.png({ compressionLevel: 1 }).toBuffer(), { dominant: d } = await sharp(buf).stats();
+    // Making the sizes is the slowest part of a build, so the same picture is made once and kept by its content.
+    const kept = `${ROOT}/qa-out/_leadcache/px-${createHash('sha1').update(buf).update(widths.join()).digest('hex').slice(0, 20)}`, files = widths.flatMap((x) => [[x, 'webp'], [x, 'avif']]);
+    if (!fs.existsSync(`${kept}/done`)) { fs.mkdirSync(kept, { recursive: true }); await Promise.all(files.map(([x, e]) => { const r = sharp(buf).resize(x); return (e === 'webp' ? r.webp({ quality: 78 }) : r.avif({ quality: 54, effort: x > 1000 ? 1 : 2 })).toFile(`${kept}/${x}.${e}`); })); fs.writeFileSync(`${kept}/done`, ''); }
+    for (const [x, e] of files) fs.copyFileSync(`${kept}/${x}.${e}`, `${out}/${id}-${x}.${e}`);
+    man[id] = { width: w, height: h, color: `rgb(${d.r} ${d.g} ${d.b})`, widths, ...meta };
+  };
+  const heroPhoto = own.find((p) => p.use?.includes('hero')), heroOk = heroPhoto && (await sharp(at(heroPhoto.file)).metadata()).width >= 1500;
+  if (heroPhoto && !heroOk) console.log(`note: ${heroPhoto.file} is too small for the top of the page, so the stock photo stays there.`);
+  const ctx = {
+    brief, base, f, dir, areas, reviews, work, ownHero: heroOk ? at(heroPhoto.file) : null, ownHeroAlt: heroPhoto?.alt,
+    write, remove: (...ps) => ps.forEach((p) => fs.rmSync(at(p), { recursive: true, force: true })),
+    overlay: (from, to) => fs.cpSync(`${ROOT}/scripts/lead/${from}`, at(to), { recursive: true }),
+    /** Replaces text in a copied file. Stops when the text is not there, because then the template has changed and a claim may slip through. */
+    sub(p, find, to, { optional = false } = {}) { const s = read(p), hit = typeof find === 'string' ? s.includes(find) : s.search(find) >= 0; if (!hit) { if (optional) return; throw new Error(`${adapter.base}/${p} has changed. This text is gone: ${String(find).slice(0, 110)}\nUpdate scripts/lead/${brief.trade}.mjs.`); } write(p, typeof find === 'string' ? s.split(find).join(to) : s.replace(find, () => to)); },
+    resetPhotos() { fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); for (const k in man) delete man[k]; },
+    stock(from, id) { const m = JSON.parse(fs.readFileSync(`${from}/src/photos.manifest.json`, 'utf8'))[id]; if (!m) throw new Error(`stock photo "${id}" is not in ${from}`); for (const w of m.widths) for (const e of ['avif', 'webp']) fs.copyFileSync(`${from}/public/photos/${id}-${w}.${e}`, `${out}/${id}-${w}.${e}`); man[id] = m; },
+    /** A crop of a stock photo is kept in qa-out/_leadcache, because making the sizes is slow. */
+    async crop(id, file, alt, ratio, position, max) {
+      const own = Boolean(ctx.ownHero), cache = `${ROOT}/qa-out/_leadcache/${id}-${path.basename(file, path.extname(file))}-${ratio}-${max}`;
+      if (!own && fs.existsSync(`${cache}/meta.json`)) { for (const x of fs.readdirSync(cache)) if (x !== 'meta.json') fs.copyFileSync(`${cache}/${x}`, `${out}/${x}`); man[id] = JSON.parse(fs.readFileSync(`${cache}/meta.json`, 'utf8')); return; }
+      const m = await sharp(file).rotate().toBuffer({ resolveWithObject: true }), W = m.info.width, H = m.info.height, w = Math.min(max, W, Math.round(H * ratio)), h = Math.round(w / ratio);
+      await save(id, sharp(m.data).resize(w, h, { fit: 'cover', position }), w, h, [400, 640, 960, 1504, 2200].filter((x) => x < max).concat(max), { alt, own });
+      if (!own) { fs.mkdirSync(cache, { recursive: true }); for (const x of man[id].widths) for (const e of ['avif', 'webp']) fs.copyFileSync(`${out}/${id}-${x}.${e}`, `${cache}/${id}-${x}.${e}`); fs.writeFileSync(`${cache}/meta.json`, JSON.stringify(man[id])); }
+    },
+    /** Their own photo in place of a stock one, uncropped. */
+    async photo(id, p, max) { const { data, info } = await sharp(at(p.file)).rotate().toBuffer({ resolveWithObject: true }), w = Math.min(info.width, max); await save(id, sharp(data).resize(w), w, Math.round((info.height * w) / info.width), [480, 800, 1200, 1600, 2400].filter((v) => v <= max), { alt: p.alt, own: true }); },
+    tile: (name, file) => sharp(file).resize(200, 200, { fit: 'cover', position: 'attention' }).webp({ quality: 80 }).toFile(`${out}/${name}`),
+  };
+
+  // 2. Words, services, form and page changes for this trade.
+  const a = await adapter.build(ctx);
+
+  // 3. Their own photos, for the work section only.
+  for (const w of work) { const img = sharp(at(w.file)).rotate(), { data, info } = await img.toBuffer({ resolveWithObject: true }), W = Math.min(info.width, 1600); if (info.width < 480) console.log(`note: ${w.file} is only ${info.width} px wide and will look soft.`); await save(w.id, sharp(data).resize(W), W, Math.round((info.height * W) / info.width), [480, 800, 1200, 1600], { alt: w.alt, own: true }); }
+  write('src/photos.manifest.json', JSON.stringify(man, null, 1));
+
+  // 4. Logo and colors. The color comes from the brief, or else from the logo.
+  const brand = { name: f('name'), short: f('name') }, logo = f('logo');
+  let color = f('brandColor'); if (logo && !color) color = (await readLogo(at(logo))).color;
+  const colors = { ...palette(color, base.theme.colors), ...(brief.colors ?? {}) }, weak = checkPalette(color ? colors : { ...colors, accent: colors.primary }); if (weak.length) throw new Error(`palette fails: ${JSON.stringify(weak)}`);
+  if (logo) { const L = await writeLogo(at(logo), at('public'), colors.dark); Object.assign(brand, { logo: '/logo.png', logoOnDark: '/logo-dark.png' }, L.square ? { favicon: '/favicon.png' } : {}); }
+
+  // Long names have to fit beside the menu button on a phone. Logos, two reviews or three facts change a few grids.
+  const long = brand.name.length, size = long > 26 ? 1.05 : long > 20 ? 1.15 : long > 15 ? 1.3 : 0;
+  write('src/styles/lead.css', `/* Made by lead-site.mjs. Loaded last. */\n.brand{min-width:0}${logo ? '.brand img{height:48px;max-width:190px}' : `.brand span{overflow-wrap:anywhere}${size ? `.brand{white-space:normal;line-height:1.12}.brand span{max-width:15em}@media(max-width:760px){.brand{font-size:${size}rem;max-width:62vw}}` : ''}`}\n${typeof adapter.css === 'function' ? adapter.css(brief.services.length) : adapter.css ?? ''}\n${heroOk && heroPhoto.height ? `@media(min-width:1000px){.op-pic img{height:${heroPhoto.height}}}\n` : ''}`); // a taller top photo keeps a face or a sign clear of the quote card
+
+  // 5. Pages that would be empty or untrue are left out, along with every link to them.
+  const drop = [...(adapter.dropAlways ?? []), ...(work.length ? [] : [adapter.workRoute]), ...(areas.length > 1 ? [] : ['/areas/']), ...(f('rating') && f('reviewCount') ? [] : ['/reviews/'])];
+  for (const r of drop) { const p = `src/pages${r.slice(0, -1)}`; fs.rmSync(at(p), { recursive: true, force: true }); fs.rmSync(at(`${p}.astro`), { force: true }); }
+  const note = 'Design preview made for {site.brand.name}. Not the official site. Forms here send nothing. Some photos are stock.'; let noted = false;
+  for (const p of walk(dir).filter((x) => /^(src|content)\/.*\.(astro|ts)$/.test(x))) {
+    const before = read(p); let s = before;
+    for (const r of drop) {
+      const e = r.replace(/\//g, '\\/');
+      s = s.replace(new RegExp(`\\s*\\[(['"])[^'"\\]]+\\1,\\s*(['"])${e}\\2\\],?`, 'g'), '').replace(new RegExp(`<a\\b(?:(?!<\\/a>)[^])*?href=(?:"${e}"|'${e}'|\\{\`${e}[^\`]*\`\\})[^]*?<\\/a>`, 'g'), (m, ...r) => (/=>\s*\(?$/.test(r.at(-1).slice(0, r.at(-2))) ? 'null' : '')).replace(new RegExp(` '${e}'(?!:),?`, 'g'), '');
+      s = s.replace(new RegExp(` \\.\\.\\.[\\w.]+\\.map\\(\\([^)]*\\) => \`${e}[^\`]*\`\\),?`, 'g'), '');
+    }
+    if (areas.length < 2) s = s.replace(/<nav aria-label="Areas">[\s\S]*?<\/nav>/, '').replace(/<h2[^>]*>Areas<\/h2><ul>\{site\.areas[\s\S]*?<\/ul>/, '').replace(/\{site\.areas\.map\(\(a\) => <li><\/li>\)\}/g, '');
+    if (!f('email')) s = s.replace(/<div><dt>Email<\/dt>[\s\S]*?<\/div>/g, '').replace(/Email (<a [^>]*mailto:[\s\S]*?<\/a>) or call/g, 'Call').replace(/<a\b[^<]*?mailto:[^<]*?>\{[^}]*\}<\/a>\.?/g, '').replace(/, email, or send/g, ' or send');
+    if (!f('facebook')) s = s.replace(/<a href=\{site\.extra!\.facebook\}[\s\S]*?<\/a>/g, '');
+    // The base's sample labels go, and its footer line becomes ours.
+    if (p === adapter.layout) { const up = '../'.repeat(p.split('/').length - 2); s = s.replace(/^---\r?\n([\s\S]*?)\r?\n---/, (_, h) => `---\n${h.replace(/^(\s*interface |\s*const )/m, (m) => `import '${up}styles/lead.css';\n${m}`)}\n---`); const t = s.replace(/\{site\.demo && <p([^>]*)>[\s\S]*?<\/p>\}/, (_, at) => `<p${at}>${note}</p>`); noted = t !== s; s = t;
+      // The countdown bar and visit alert. Nothing shows until preview-timer.mjs has made preview.json.
+      // the yard base has a bar of its own; every lead uses the shared one, which also sends the visit alert.
+      s = s.replace(/import PreviewBar from '\.\.\/components\/PreviewBar\.astro';/, '').replace(/[ \t]*<PreviewBar \/>\r?\n/, '');
+      const bar = s.replace(/^(---\r?\n)/, `$1import PreviewBar from '@core/components/PreviewBar.astro';\n`).replace(/<header\b/, '<PreviewBar />\n    <header'); if (!bar.includes('<PreviewBar />')) throw new Error('no header found for the countdown bar'); s = bar; }
+    s = s.replace(/\{site\.demo && <p[^>]*>This is a sample site, so nothing was really sent\.<\/p>\}/g, '<p>This is a design preview, so nothing was sent.</p>').replace(/\{site\.demo && <p class="(?:sample|note)"[^>]*>(?:<strong[^>]*>)?(?:These are|Sample|This is a)(?! text)[\s\S]*?<\/p>\}/g, '').replace(/\{site\.demo && <section[\s\S]*?<\/section>\}/g, '').replace(/Sample text\. A lawyer/g, 'Draft text. A lawyer');
+    // the yard base had its own chat before the shared one.
+    if (p === adapter.layout && /components\/Chat\.astro/.test(s) && fs.existsSync(at('src/components/Chat.astro'))) s = s.replace(/(['"])[^'"]*components\/Chat\.astro\1/, "'@core/components/Chat.astro'").replace(/<Chat \/>/, '<Chat site={site} />');
+    // Tags this step has emptied go. Tags that were empty in the template stay: scripts fill them later.
+    const base = `${src}/${p}`, kept = new Set((fs.existsSync(base) ? fs.readFileSync(base, 'utf8') : '').match(/<(p|li)\b[^>]*>\s*<\/\1>/g) ?? []);
+    s = s.replace(/<(p|li)\b[^>]*>\s*<\/\1>/g, (m) => (kept.has(m) ? m : ''));
+    if (s !== before) write(p, s);
+  }
+  if (!noted) throw new Error(`the sample line in the footer of ${adapter.layout} was not found, so the preview line could not be added`);
+  fs.rmSync(at('src/components/Chat.astro'), { force: true });
+
+  // 6. One data file holds everything the site says.
+  const gone = (h) => drop.some((r) => h.startsWith(r)), { chat, extra, services, faq, quote, nav, estimator } = a;
+  if (quote.endpoint) quote.endpoint = '';
+  const list = (k) => [].concat(f(k) || []);
+  // The copywriter's line for each service, when there is one.
+  for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; }
+  homeWords(brief.copy, read, write);
+  const aboutUs = aboutBlock(brief, f, work, reviews); if (aboutUs) putAbout();
+  const data = {
+    demo: true, url: `https://trade-${slug}.pages.dev`, trade: base.trade, schemaType: base.schemaType, brand,
+    contact: { phone: f('phone'), tel: UK ? UK.tel : `+1${digits(f('phone'))}`, email: f('email'), street: f('street'), city: f('city'), region: f('region'), postal: f('postal'), hours: list('hours'), ...(f('emergency') ? { emergency: f('emergency') } : {}) },
+    trust: { licences: list('licences'), insurer: f('insurer'), warranty: f('warranty'), memberships: [], ...(f('rating') && f('reviewCount') ? { proof: { rating: Number(f('rating')), count: Number(f('reviewCount')), source: 'Google', ...(f('since') ? { since: Number(f('since')) } : {}) } } : {}) },
+    theme: { ...base.theme, colors, ...(brief.fonts ? { fonts: brief.fonts } : {}) },
+    nav: nav.filter((n) => !gone(n.href)), cta: base.cta, services, areas, reviews: reviews.map((r) => ({ name: r.name, text: r.text, rating: r.rating, source: r.source, url: r.url || f('maps') })), faq, quote, ...(estimator ? { estimator } : {}),
+    extra: { ...extra, ...(aboutUs ? { aboutUs } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
+  };
+  if (brief.copy?.proof?.length) data.extra.proof = brief.copy.proof;
+  betterProof(data, brief.copy?.proof ?? [], services);
+  delete data.extra.chat;
+  write('lead.data.ts', `// Made by scripts/lead-site.mjs from brief.json. Do not edit: change brief.json and run it again.\nexport default ${JSON.stringify(data, null, 1)};\n`);
+  write('site.config.ts', "import { defineSite } from '../../core/lib/config.ts';\nimport data from './lead.data.ts';\nimport { chat } from './content/chat.ts';\nexport default defineSite({ ...data, extra: { ...data.extra, chat } } as any);\n");
+  // 7. Chat: keep the one written for this business, otherwise start from the trade's topics that are still true here.
+  if (kept && !kept.startsWith(STARTER)) write('content/chat.ts', kept);
+  else {
+    const jobs = new Set((quote.steps.find((s) => s.id === 'job')?.options ?? []).map((o) => o.value)), b = chat ?? base.extra.chat ?? { topics: [] };
+    const page = (h) => { const p = h.replace(/[?#].*$/, ''); return !gone(p) && !(p.startsWith('/services/') && p !== '/services/' && !services.some((s) => p === `/services/${s.slug}/`)); };
+    const fine = (t) => (!t.job || jobs.has(t.job)) && (!t.link || page(t.link.href)) && !/\$\d|\bfree\b|warrant|insured|licens/i.test(t.answer ?? '') && (!t.faq || faq.some((q) => q.q.startsWith(t.faq))) && !(/\{hours\}/.test(t.answer ?? '') && !data.contact.hours.length) && !(/\{emergency\}/.test(t.answer ?? '') && !data.contact.emergency);
+    const c = { ...(b.step ? { step: b.step } : {}), ...(b.quick ? { quick: b.quick.filter((q) => faq.some((x) => x.q === q)) } : {}), topics: b.topics.filter(fine), ...(b.urgent ? { urgent: b.urgent } : {}) };
+    write('content/chat.ts', `${STARTER}\nimport type { ChatConfig } from '../../../core/lib/chat.ts';\nexport const chat: ChatConfig = ${JSON.stringify(c, null, 2)};\n`);
+  }
+  write('README.md', `# ${f('name')}: design preview\n\nMade by \`node scripts/lead-site.mjs ${slug}\` from \`brief.json\`. Change the brief and run it again; edits to the site files are lost.\nKept between runs: \`brief.json\`, \`photos-raw/\`, the logo file and \`content/chat.ts\` once it is written for this business.\n\nAsk the owner before launch:\n${[...brief.ask, ...brief.missing.map((m) => `missing: ${m}`)].map((m) => `- ${m}`).join('\n')}\n`);
+  console.log(`Made templates/${slug} from ${adapter.base} in ${((Date.now() - t0) / 1000).toFixed(1)}s. Left out: ${drop.join(' ') || 'nothing'}. Color: ${color || 'template default'}. Work photos: ${work.length}.`);
+}
+
+/** We know a few of a lead's towns, never all. So a ZIP that is not on the list is an open question, not a no. */
+/** The headings every trade shares are written for this business instead. Without a copywriter's line the standard heading stays. */
+function homeWords(copy, read, write) {
+  if (!copy) return;
+  const p = 'src/pages/index.astro', put = (h, re, words) => words ? h.replace(re, (_m, a, z) => a + words.replace(/[{}<>]/g, '') + z) : h, H = (t) => new RegExp(`(<h2\\b[^>]*>)(?:${t})(<\\/h2>)`, 'g'); let h = read(p);
+  h = put(h, H('What we do|What we fix|Services'), copy.servicesTitle);
+  h = put(h, H('Our work|Jobs we have done\\.'), copy.workTitle);
+  h = put(h, H('What people say|What customers say|What customers wrote on Google\\.|From people we have visited'), copy.reviewsTitle);
+  if (copy.areaText) h = h.replace(/<AreaMap\b[^\n]*?\/?>(?=<|\s|$)/m, (t) => t.replace(/\stext=("[^"]*"|\{`[^`]*`\})/, '').replace('<AreaMap', `<AreaMap text=${JSON.stringify(copy.areaText.replace(/["{}<>\\]/g, ''))}`));
+  write(p, h);
+}
+/** The strip under the hero gives reasons to choose the business. The address and the phone number are elsewhere on the page, so they only fill a gap when nothing better is proven. */
+function betterProof(node, proof, services) {
+  if (!node || typeof node !== 'object') return;
+  for (const [k, v] of Object.entries(node)) {
+    if (k !== 'facts' || !Array.isArray(v) || !v.some((x) => x?.icon && x?.title)) { betterProof(v, proof, services); continue; }
+    const weak = (x) => ['pin', 'phone', 'tool'].includes(x.icon) || (x.icon === 'paper' && /^Based in/.test(x.title)), strong = v.filter((x) => !weak(x)).map((x) => ({ ...x, text: /^ask to see/.test(x.text) ? 'you can ask to see the papers' : x.text }));
+    const icons = ['shield', 'tool', 'calendar', 'text'], said = strong.map((x) => `${x.title} ${x.text}`.toLowerCase()).join(' '), add = proof.filter((x) => { const y = `${x.title} ${x.text}`.match(/\b(19|20)\d\d\b/); return !(y && said.includes(y[0])) && !(/licen|insured/i.test(`${x.title} ${x.text}`) && /licen/.test(said)) && !(/family/i.test(`${x.title} ${x.text}`) && /family/.test(said)); }).map((x, i) => ({ icon: icons[i % 4], title: x.title, text: x.text })), used = [...strong, ...add].slice(0, 4);
+    node[k] = [...used, ...v.filter((x) => weak(x)).sort((a, b) => (a.icon === 'phone') - (b.icon === 'phone')).slice(0, Math.max(0, Math.min(v.length, 4) - used.length))];
+  }
+}
+/** "About the business", just above the map: the facts we can prove and up to three things customers praise, in their words. */
+function aboutBlock(brief, f, work, reviews) {
+  const b = brief.about ?? {}, shown = reviews.map((r) => r.text), says = (b.says ?? []).filter((s, _i, all) => all.length < 3 || !shown.some((t) => t.includes(s.quote))), n = f('reviewCount'), city = f('city');
+  if (!says.length && !f('story') && !n) return null;
+  const photo = work.find((w) => brief.photos.some((p) => p.file === w.file && p.use?.includes('about'))) ?? work[1] ?? work[0];
+  const own = brief.copy ?? {};
+  return { title: own.aboutTitle || `About ${f('name')}`, says, photo: photo?.id ?? '', credit: photo?.by ?? '', text: [
+    `${b.runBy ? `${b.runBy} and the team are` : 'We are'} based in ${city}${f('since') ? ` and have been in business since ${f('since')}` : ''}.${n && f('rating') ? ` ${n} people have reviewed us on Google, and the average is ${f('rating')} out of 5.` : ''}`,
+    ...(f('story') && f('story').length < 260 ? [f('story')] : []) ].slice(own.about?.length ? 9 : 0).concat(own.about?.length ? [...own.about, n && f('rating') ? `${n} people have reviewed us on Google, with an average of ${f('rating')} out of 5.` : ''].filter(Boolean) : []) };
+}
+function putAbout() {
+  const p = `${dir}/src/pages/index.astro`, s = fs.readFileSync(p, 'utf8'), at = s.search(/<AreaMap\b/); if (at < 0) throw new Error('No map section on the home page, so there is no place for "About the business".');
+  const cut = s.lastIndexOf('\n', at) + 1; fs.writeFileSync(p, s.slice(0, cut).replace(/^---\r?\n/, "---\nimport AboutUs from '@core/components/AboutUs.astro'; import aboutPhotos from '../photos.manifest.json';\n") + '  <AboutUs site={site} photos={aboutPhotos as any} />\n' + s.slice(cut));
+}
+function knownTownsOnly() {
+  const W = [[/That (ZIP|one) is outside (?:our|the) usual area\.?/g, 'That $1 is not on our list yet.'], [/That is outside our usual area\./g, 'That ZIP is not on our list yet.'], [/is outside our usual area\./g, 'is not on our list yet.'], [/for a (?:straight )?yes or no\b/g, 'and we will check our list']];
+  for (const x of walk(`${dir}/src`)) { if (!/\.(astro|ts)$/.test(x)) continue; const q = `${dir}/src/${x}`, o = fs.readFileSync(q, 'utf8'); let n = o; for (const [a, b] of W) n = n.replace(a, b); if (n !== o) fs.writeFileSync(q, n); }
+}
+
+try {
+  if (!checkOnly) await make();
+  if (args.includes('--no-build')) process.exit(0);
+  if (!checkOnly) knownTownsOnly();
+  if (UK && !checkOnly) ukWords(dir);
+  if (!checkOnly) { const t = Date.now(), r = spawnSync(process.execPath, ['scripts/site.mjs', 'build', slug], { cwd: ROOT, encoding: 'utf8' }); if (r.status) stop(`build failed\n${(r.stdout + r.stderr).split('\n').slice(-25).join('\n')}`); console.log(`Built in ${((Date.now() - t) / 1000).toFixed(1)}s.`); }
+  const site = (await import(`${pathToFileURL(`${dir}/lead.data.ts`).href}?${Date.now()}`)).default, g = gate({ dir, base, site, brief, adapter, reviews, work });
+  if (g.bad.length) stop(`${g.bad.length} problems in the finished site. It is not ready to show.\n${g.bad.map((b) => `  ${b}`).join('\n')}`);
+  console.log(`OK: ${g.pages} pages, none of the ${g.traces} base facts found. Total ${((Date.now() - t0) / 1000).toFixed(1)}s.\nNext: npm run qa ${slug}`);
+} catch (e) { stop(e.message); }

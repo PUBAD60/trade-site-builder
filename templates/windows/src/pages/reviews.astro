@@ -1,0 +1,8 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import Page from '../layouts/Page.astro'; import site from '../../site.config';
+---
+<Page title={`Reviews | ${site.brand.name}`} description={`What customers say about window and door work by ${site.brand.short}.`} crumbs={[['Reviews', '/reviews/']]}>
+  <section class="phead"><div class="wrap"><div class="head" style="margin:0"><h1>What people say afterward</h1>{site.demo ? <p class="note">These are sample reviews, written to show the layout. A live site shows real reviews with a link to where they were posted.</p> : <p class="lead">Every review links to where it was posted.</p>}</div></div></section>
+  <section class="sec tight"><div class="wrap"><ReviewCards site={site} items={site.reviews} /></div></section>
+</Page>

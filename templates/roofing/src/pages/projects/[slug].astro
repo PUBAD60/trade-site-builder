@@ -1,0 +1,21 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+export const getStaticPaths = () => (site.extra!.projects as any[]).map((p, i, l) => ({ params: { slug: p.slug }, props: { p, next: l[(i + 1) % l.length] } }));
+const { p, next } = Astro.props, area = site.areas.find((a) => a.slug === p.area);
+---
+<Base title={p.title} description={`${p.reason} ${p.material}, ${p.squares} squares.`} image={`/photos/${p.photo}-800.webp`} crumbs={[['Projects', '/projects/'], [p.title, `/projects/${p.slug}/`]]}>
+  <section class="title"><div class="wrap"><h1>{p.title}</h1></div></section>
+  <div class="wrap"><Pic id={p.photo} priority sizes="(min-width:1300px) 1296px, 100vw" class="photo big" /></div>
+  <section class="sec"><div class="wrap two two-57">
+    <dl class="rows">{[['Roof', p.material], ['Size', `${p.squares} squares`], ['Time on site', `${p.days} ${p.days === 1 ? 'day' : 'days'}`], ['Area', area?.name ?? '']].filter((x) => x[1]).map(([k, v]) => <div><dt class="muted">{k}</dt><dd><b>{v}</b></dd></div>)}</dl>
+    <div class="story"><h2>Why they called</h2><p>{p.reason}</p><h2>What we found</h2><p>{p.found}</p><h2>What we did</h2><p>{p.did}</p>{site.demo && <p class="small muted">Sample project with a stock photo.</p>}<p><a class="go" href={`/projects/${next.slug}/`}>Next: {next.title}</a></p></div>
+  </div>{p.extra && <div class="wrap more">{p.extra.map((x: string) => <Pic id={x} sizes="(min-width:1300px) 1296px, 100vw" />)}</div>}</section>
+  <Band title="Curious what is under yours?" />
+</Base>
+<style>
+  .title{padding-bottom:28px}:global(.big img){aspect-ratio:2/1;object-position:50% 60%}
+  dl{align-self:start}dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0}dd{text-align:right}
+  .story h2{font-size:var(--h3)}.story h2+p{margin:6px 0 26px;font-size:1.1875rem}.story p+p{margin-top:16px}
+  .more{margin-top:48px}.more :global(img){aspect-ratio:2/1}
+</style>

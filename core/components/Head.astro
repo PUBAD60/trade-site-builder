@@ -1,0 +1,28 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/modern.css';
+import { themeCss, type SiteConfig } from '../lib/config';
+import { siteIcon } from '../lib/chat';
+import { businessSchema } from '../lib/schema';
+interface Props { site: SiteConfig; title: string; description: string; image?: string; schema?: object[]; noindex?: boolean }
+const { site, title, description, image, schema = [], noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+// No favicon file yet? Use the first letter of the name on the main colour.
+const icon = siteIcon(site);
+const ld = JSON.stringify([businessSchema(site), ...schema]).replace(/</g, '\\u003c');
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{(site.demo || noindex) && <meta name="robots" content="noindex" />}
+<meta name="theme-color" content={site.theme.colors.bg} />
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+{image && <meta property="og:image" content={new URL(image, site.url).href} />}
+<link rel="icon" href={icon} />
+<Font cssVariable="--font-display" preload />
+<Font cssVariable="--font-body" preload />
+<style is:inline set:html={themeCss(site)} />
+<script is:inline type="application/ld+json" set:html={ld} />
+<script is:inline>document.documentElement.classList.add('js');if(self!==top){document.documentElement.classList.add('embed');addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('quote:close',location.origin)});addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host===location.host&&!a.hash)a.target='_top'},true);document.addEventListener('DOMContentLoaded',function(){var n=document.querySelector('main form.qf');while(n&&n.tagName!=='MAIN'){for(var c of n.parentElement.children)if(c!==n&&!c.hidden&&!/SCRIPT|STYLE|TEMPLATE/.test(c.tagName))c.classList.add('em-off');n=n.parentElement}})}</script>

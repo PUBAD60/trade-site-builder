@@ -1,0 +1,15 @@
+---
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro';
+export const getStaticPaths = () => site.extra!.projects.map((p: any, i: number, l: any[]) => ({ params: { slug: p.slug }, props: { p, next: l[(i + 1) % l.length] } }));
+const { p, next } = Astro.props; const s = site.services.find((y) => y.slug === p.style || y.slug.startsWith(p.style))!;
+---
+<Page title={`${p.name}, ${p.place} | ${site.brand.short}`} description={`${p.brief} ${p.count}, ${p.days}.`} crumbs={[['Our work', '/our-work/'], [p.name, `/our-work/${p.slug}/`]]}>
+  <section class="phead" style="padding-bottom:40px"><div class="wrap"><h1 style="max-width:18ch">{p.name}</h1></div></section>
+  <div class="wrap"><Shot id={p.photo} sizes="(min-width: 1280px) 1280px, 92vw" priority /></div>
+  <section class="sec"><div class="wrap split wide-r top-al">
+    <dl class="facts"><dt>Where</dt><dd>{p.place}</dd><dt>Size</dt><dd>{p.count}</dd><dt>Frame</dt><dd>{p.material}</dd><dt>Method</dt><dd>{p.install}</dd><dt>Time</dt><dd>{p.days}</dd></dl>
+    <div class="stack measure" style="gap:28px"><div><h2>Why they called</h2><p style="margin-top:12px">{p.brief}</p></div><div><h2>What we found</h2><p style="margin-top:12px">{p.found}</p></div><div><h2>What we did</h2><p style="margin-top:12px">{p.did}</p></div><p class="note">{p.note}</p>{site.demo && <p class="quiet">Sample project. The photos are stock images and do not show one home.</p>}</div>
+  </div></section>
+  <section class="sec tight"><div class={p.more.length > 1 ? 'wrap two' : 'wrap'}>{p.more.map((m: string) => <Shot id={m} />)}</div></section>
+  <section class="sec tight"><div class="wrap row" style="justify-content:space-between"><a class="link" href={`/${s.group}/${s.slug}/`}>About {s.name.toLowerCase()}</a><a class="link" href={`/our-work/${next.slug}/`}>Next: {next.name}</a></div></section>
+</Page>

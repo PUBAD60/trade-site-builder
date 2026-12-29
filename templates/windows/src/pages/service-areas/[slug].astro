@@ -1,0 +1,12 @@
+---
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro';
+export const getStaticPaths = () => site.areas.map((a: any) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props; const pic: Record<string, string> = { minneapolis: 'twowalls', 'st-paul': 'talllight', edina: 'livingpair', 'st-louis-park': 'kitchenblue', bloomington: 'kitchenwide', 'golden-valley': 'bigroom' };
+const local = site.extra!.projects.filter((p: any) => p.place.includes(a.name));
+---
+<Page title={`Window replacement in ${a.name}, ${site.contact.region} | ${site.brand.short}`} description={`${a.title}. What to check before you replace windows in ${a.name}, and the ZIP codes we cover.`} crumbs={[['Service areas', '/service-areas/'], [a.name, `/service-areas/${a.slug}/`]]}>
+  <section class="phead"><div class="wrap split wide-l"><div class="stack"><h1>Windows in {a.name}</h1><p class="lead">{a.title}.</p><a class="btn" href="/quote/">{site.cta.label}</a></div><Shot id={pic[a.slug] ?? 'farmhouse'} casing priority /></div></section>
+  <section class="sec tight"><div class="wrap split wide-l top-al"><div class="stack measure">{a.body.map((p: string) => <p class="lead">{p}</p>)}</div><div><h2 style="font-size:1.6rem;margin-bottom:8px">Worth checking here</h2><ul class="tick">{a.check.map((c: string) => <li>{c}</li>)}</ul></div></div></section>
+  {local.length > 0 && <section class="sec tight"><div class="wrap"><h2 style="font-size:1.6rem;margin-bottom:16px">A job in {a.name}</h2><ul class="lines">{local.map((p: any) => <li><a href={`/our-work/${p.slug}/`}><b>{p.name}</b><span class="quiet">{p.brief}</span></a></li>)}</ul>{site.demo && <p class="pl-note">Sample project.</p>}</div></section>}
+  <section class="sec tight"><div class="wrap two"><div><h2 style="font-size:1.6rem">ZIP codes</h2><p>{a.zips.join(', ')}</p></div><div><h2 style="font-size:1.6rem">Nearby</h2><ul class="cols2">{site.areas.filter((b) => b.slug !== a.slug).map((b) => <li><a href={`/service-areas/${b.slug}/`}>{b.name}</a></li>)}</ul></div></div></section>
+</Page>

@@ -1,0 +1,11 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import { phone } from '../content/price';
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import { crumbs } from '@core/lib/schema';
+---
+<Base title={`Reviews | ${site.brand.name}`} description={`What customers say about ${site.brand.name}, with the job and the place for each review.`} schema={[crumbs(site, [['Home', '/'], ['Reviews', '/reviews/']])]}>
+  <PageHead title="Reviews" lead={site.demo ? 'These are sample reviews. They show the layout and were not written by customers. A live site lists only real reviews with a link to each source.' : 'Every review here links to where it was first posted.'} />
+  <section class="band"><div class="wrap"><ReviewCards site={site} items={site.reviews} /></div></section>
+  <section class="band ice"><div class="wrap two"><h2>How we handle reviews</h2><div class="prose"><p>We ask every customer, happy or not. We do not pay for reviews, offer discounts for five stars, or ask anyone to take one down.</p><p>Had a bad visit? Call {phone} and tell us what happened. You are free to post about it either way.</p></div></div></section>
+</Base>
+<style>.rv{display:grid}figure{margin:0;display:grid;grid-template-columns:8fr 4fr;gap:20px clamp(28px,5vw,80px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}blockquote{margin:0;font:700 clamp(1.4rem,2.5vw,2.05rem)/1.2 var(--font-display);letter-spacing:-.012em}figcaption{display:grid;gap:2px;align-content:start}@media(max-width:760px){figure{grid-template-columns:1fr}}</style>

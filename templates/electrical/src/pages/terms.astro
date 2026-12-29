@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, name, tel, phone, x } from '../lib/site';
+---
+<Base title={`Terms | ${name}`} description={`Terms for using the ${name} website, its price guide and its panel planner.`}>
+  <section class="phead"><div class="wrap prose"><Crumbs items={[]} here="Terms" /><h1>Terms</h1>
+    <p>Last updated: {x.year}. {site.demo && <strong>Template text. A lawyer should check it before this site goes live.</strong>}</p>
+    <h2>This website</h2><p>The advice here is general. It is not a substitute for an electrician looking at your home. If you have smoke, sparks, fire or a burning smell, leave and call 911.</p>
+    <h2>The price guide</h2><p>Ranges are guides and not offers. The price that counts is the written one we give you after seeing the job.</p>
+    <h2>The panel planner</h2><p>It sorts your answers into three rough results. It is not a load calculation, a design or advice to add anything to your panel. Do not buy equipment or start work because of it.</p>
+    <h2>Work we do for you</h2><p>Is covered by the written agreement you sign, including payment, changes, warranty and cancellation. If that agreement and this page disagree, the agreement wins.</p>
+    <h2>Questions</h2><p>Call <a href={tel}>{phone}</a> or email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </div></section>
+</Base>

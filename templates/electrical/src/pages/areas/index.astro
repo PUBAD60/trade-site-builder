@@ -1,0 +1,15 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Coverage from '@core/components/Coverage.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, x, photos, name, city, covered } from '../../lib/site';
+---
+<Base title={`Areas we cover around ${city} | ${name}`} description={`Check your ZIP code and see the ${city} neighborhoods and suburbs where we do electrical work.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Areas" /><div class="two" style="align-items:center"><div class="stack"><h1>Do we come to your street?</h1><p class="lead">Type your ZIP and find out now.</p><div style="width:100%;max-width:440px"><Coverage site={covered} yes="Yes, we cover that ZIP." label="Your ZIP code" /></div></div><Photo photos={photos} id="aerial" sizes="(min-width:900px) 580px, 92vw" priority /></div></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Where we work most</h2><ul>{site.areas.map((a) => <li><a class="dir-row" style="grid-template-columns:minmax(0,1fr) auto;padding-inline:0" href={`/areas/${a.slug}/`}><strong>{a.name}</strong><span class="dir-price num">{a.zips.join(', ')}</span><small style="grid-column:1">{x.areaDetails[a.slug].homes}</small></a></li>)}</ul></div></section>
+  <Cta title="Just outside the list?" body="Call and ask. If it is a short drive we will usually come." />
+  <section class="sec"><AreaMap site={site} title="On the map" towns={false} /></section>
+</Base>

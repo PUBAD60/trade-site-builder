@@ -1,0 +1,27 @@
+---
+import { phone } from '../content/price';
+import site, { gas } from '../../site.config'; import QuoteForm from '@core/components/QuoteForm.astro'; import { tripFee } from '../content/price';
+interface Props { title?: string; level?: 1 | 2 }
+const { title = 'Tell us what you need', level = 2 } = Astro.props; const H = `h${level}` as any; const c = site.contact;
+---
+<section class="band ice" id="quote"><div class="wrap qp">
+  <div class="qp-side">
+    <H>{title}</H>
+    <p class="lead">A few taps, then we call you back. Water running right now? Shut the main first, then phone.</p>
+    <a class="btn line num" href={`tel:${c.tel}`}>Call {phone}</a>
+    <dl class="qp-facts"><div><dt>Trip fee</dt><dd class="num">{tripFee}</dd></div>{c.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
+    {c.emergency && <p class="soft">{c.emergency}</p>}
+  </div>
+  <div data-zips={site.areas.flatMap((a) => a.zips).join(' ')}>
+    <noscript><p class="qp-stop"><strong>Smell gas?</strong> Do not use this form. Leave the house, then call 911 or {gas.utility} at {gas.phone}. <strong>Water near outlets or the panel?</strong> Stay out of that room and call {phone}.</p></noscript>
+    <QuoteForm site={site} id="quote-form" choiceNext />
+  </div>
+</div></section>
+<style>
+  .qp-stop{margin-bottom:18px;padding:18px 20px;border-radius:var(--r-md);background:var(--dark);color:var(--on-dark)}
+  .qp:has(:global(.qf-call[href="tel:911"])):has(:global([data-stopbox]:not([hidden]))) .qp-side .btn{display:none}
+  .qp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}.qp-side{display:grid;gap:20px;justify-items:start}
+  .qp-facts{width:100%;margin:6px 0 0}.qp-facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.qp-facts dt{color:var(--muted)}.qp-facts dd{margin:0;font-weight:600}
+  @media(max-width:900px){.qp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>import '../client/quote-extra.ts';</script>

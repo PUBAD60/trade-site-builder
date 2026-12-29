@@ -1,0 +1,8 @@
+---
+interface Props { title: string; lead?: string; trail?: [string, string][] }
+const { title, lead, trail = [] } = Astro.props;
+---
+<section class="page-head ice"><div class="wrap">
+  <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li>{trail.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li aria-current="page">{title}</li></ol></nav>
+  <div class="in"><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div>
+</div></section>

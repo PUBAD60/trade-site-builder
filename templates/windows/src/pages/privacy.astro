@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; const b = site.brand.name, c = site.contact;
+---
+<Page title={`Privacy | ${b}`} description={`What ${b} collects through this website, why, and how to have it removed.`} crumbs={[['Privacy', '/privacy/']]} endCta={false}>
+  <section class="phead"><div class="wrap prose"><h1>Privacy</h1>{site.demo && <p class="note" style="margin-top:24px">Sample text. Have a lawyer review it for your business and state before you publish.</p>}
+    <h2>What we collect</h2><p>Only what you type into the quote form: your name, phone, email if you give it, ZIP code, answers about the job and any photos you add.</p>
+    <h2>Why</h2><p>To price your job, arrange a visit and do the work. We do not sell your details or pass them to other contractors.</p>
+    <h2>Text messages</h2><p>We text you only if you tick the box on the form. Message and data rates may apply. Reply STOP to end texts, or HELP for help. We do not share your number or your consent with other companies for their marketing.</p>
+    <h2>The wall planner</h2><p>Your design is kept in your own browser until you close the tab. It is sent to us only if you send the quote form with it.</p>
+    <h2>Keeping and removing</h2><p>We keep quote requests as long as we need them for the job, warranty and tax records. To see, correct or delete what we hold, write to {c.email} or call {c.phone}.</p></div></section>
+</Page>

@@ -1,0 +1,96 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../site.config';
+import photos from '../photos.manifest.json';
+import Base from '../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Coverage from '@core/components/Coverage.astro';
+import Phone from '../components/Phone.astro';
+import Explorer from '../components/Explorer.astro'; import Opening from '@core/components/Opening.astro';
+import RepairSheet from '../components/RepairSheet.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+import { projects } from '../content/projects';
+import { estimate, usd } from '@core/lib/estimate';
+const c = site.contact, x = site.extra!, est = site.estimator!, room = estimate(est, 'ductless', 1, { tier: 'good' }).low, whole = estimate(est, 'ac-furnace', 0, { size: 'xs', ducts: 'ok', tier: 'good' }).low;
+const line = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const kinds = [['ac-furnace', 'AC and furnace'], ['heat-pump', 'Heat pump'], ['dual-fuel', 'Dual fuel'], ['ductless', 'Ductless'], ['', 'Not sure yet']];
+const groups = [['fix', 'When it breaks'], ['replace', 'When it is time for a new one'], ['care', 'To keep it running']];
+---
+<Base title={`${site.brand.name} | Heating and cooling in ${c.city}, ${c.region}`} description={`Heating and AC repair and new systems in ${c.city}. See typical prices before you call. ${usd(x.fees.visit)} visit, taken off the bill if we do the repair.`}>
+  <Opening site={site} title={x.hero.title.replace('{city}', c.city)} text={x.hero.text} second={{ label: 'See a house in 3D', href: '#inside', icon: 'turn' }}
+    photo={{ id: 'top', ...(photos as any).top }} tall={{ id: 'top-tall', ...(photos as any)['top-tall'] }} focus="50% 72%" focusPhone="50% 50%" ask="What is going on?" more="Something else"
+    picks={x.picker.map((q: any) => ({ value: q.job, label: q.label, media: line(q.icon) }))} facts={x.facts} />
+
+  <Explorer band id="inside" title="See what goes in your house, and what it does." lead="Pick a system and a season, then tap a number to see what each part does and what it costs." />
+
+  <section class="sec"><div class="wrap">
+    <div class="head row"><h2>What a repair costs, before you call anyone.</h2><p class="lead">Most breakdowns come down to a handful of parts. This is how your price gets written down.</p></div>
+    <RepairSheet />
+    <p class="after"><a class="go" href="/pricing/">All repair prices</a></p>
+    <div class="plan-row"><div><h3>Planning a new system?</h3><p class="muted">From {usd(room)} for one ductless room, {usd(whole)} for an AC and furnace. No contact details needed.</p></div>
+      <div class="taps">{kinds.map(([v, l]) => <a href={v ? `/new-system/?system=${v}#range` : '/new-system/'}>{l}</a>)}</div></div>
+  </div></section>
+
+
+  <section class="sec"><div class="wrap two rr">
+    <div class="pic"><Photo photos={photos} id="gauges" sizes="(max-width:860px) 100vw, 50vw" /></div>
+    <div>
+      <h2>Sometimes the right answer is a {usd(x.repairs[0].low)} part.</h2>
+      <p class="lead">An old system is not a broken system. We put the repair price and the replacement price side by side and tell you which one we would pick.</p>
+      <ul class="ticks"><li>You see the failed part, or a photo of it</li><li>Both prices in writing, good for 30 days</li><li>Get a second opinion. We will not mind</li></ul>
+      <a class="btn line" href="/repair-or-replace/">How to decide</a>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2 class="sv-h">Services</h2>
+    <div class="sv">{groups.map(([g, l]) => <div><h3>{l}</h3><ul>{site.services.filter((s) => s.group === g).map((s) => <li><a href={`/services/${s.slug}/`}><strong>{s.name}</strong><span>{s.short}</span><em>{s.price}</em></a></li>)}</ul></div>)}</div>
+  </div></section>
+
+  <section class="plan-band on-dark"><div class="wrap two">
+    <div><h2>{x.plan.name}. Two visits a year, {usd(x.plan.price)}.</h2><p class="lead">Cooling checked in spring, heating checked in fall. You get the readings, so next year you can compare.</p><div class="btns"><a class="btn" href="/maintenance-plan/">See what is checked</a></div></div>
+    <ul class="ticks">{x.plan.points.map((p: string) => <li>{p}</li>)}</ul>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head row"><h2>Jobs like yours.</h2><p class="lead">What was wrong, what we did and roughly what it cost.</p></div>
+    <div class="jobs">{projects.slice(0, 3).map((p) => <a href={`/work/${p.slug}/`}><div class="pic"><Photo photos={photos} id={p.photo} sizes="(max-width:860px) 100vw, 33vw" /></div><h3>{p.title}</h3><p class="muted">{p.summary}</p></a>)}</div>
+    <p class="after"><a class="go" href="/work/">More of our work</a></p>
+  </div></section>
+
+  <section class="sec fill"><div class="wrap">
+    <div class="head"><h2>What people say after the bill arrives.</h2>{site.demo && <p class="muted">These are sample reviews that show the layout. Real ones will link to where they were posted.</p>}</div>
+    <Reviews list={site.reviews.slice(0, 3)} bar />
+  </div></section>
+
+  <section class="sec"><AreaMap site={site} areaBase="/areas/" note="note"><div class="cov-w"><Coverage site={site} label="Check your ZIP code" no={`That ZIP is outside our usual area. Call ${c.phone} and we will tell you straight.`} /></div></AreaMap></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="faq-w"><div><h2>Good questions.</h2><p><a class="go" href="/faq/">All questions</a></p></div><Faq items={site.faq.slice(0, 5)} /></div>
+  </div></section>
+  <Close />
+</Base>
+<style>
+  .after{margin-top:22px}
+  .plan-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px var(--gap);align-items:center;margin-top:clamp(36px,4vw,56px);padding:clamp(22px,2.4vw,32px);border-radius:var(--r-lg);background:var(--surface)}.plan-row h3{font-size:clamp(1.4rem,1.2rem + .6vw,1.8rem);margin-bottom:6px}
+  .taps{display:flex;flex-wrap:wrap;gap:8px}.taps a{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:var(--r-sm);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 38%,transparent);transition:background-color .16s,color .16s}.taps a:hover{background:var(--ink);color:var(--surface)}
+  @media (max-width:860px){.plan-row{grid-template-columns:minmax(0,1fr)}}
+  .rr>div:last-child{display:grid;gap:22px;justify-items:start}
+  .sv-h{margin-bottom:clamp(28px,3vw,44px)}
+  .sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:var(--gap)}
+  @media (min-width:981px){.sv>div:nth-child(2) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}.sv a{height:100%;align-content:start}}
+  .sv h3{padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .sv a{display:grid;gap:3px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .sv strong{font-size:1.1875rem;font-weight:600}.sv a:hover strong{text-decoration:underline;text-decoration-thickness:2px}.sv span{color:var(--muted);line-height:1.45}.sv em{font-style:normal;font-weight:600;font-size:1rem;margin-top:4px}
+  .plan-band{padding-block:clamp(56px,7vw,104px)}.plan-band .lead{margin-block:18px 28px}.plan-band .ticks{font-size:1.125rem;gap:16px}
+  .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+  .jobs a{text-decoration:none;display:grid;gap:8px;align-content:start}.jobs .pic{border-radius:var(--r-md);aspect-ratio:4/3;margin-bottom:10px}.jobs :global(img){transition:transform .25s var(--ease)}.jobs a:hover :global(img){transform:scale(1.02)}.jobs a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+  @media (max-width:760px){.jobs{grid-template-columns:minmax(0,1fr);gap:32px}}
+  .cov-w{margin-block:26px 30px}.arl>li{padding:0}.arl a{display:grid;gap:2px;padding:15px 0;text-decoration:none}.arl a:hover strong{text-decoration:underline}.arl strong{font-weight:600}.faq-w{display:grid;gap:24px}.faq-w p{margin-top:16px}@media(min-width:900px){.faq-w{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:start}}
+  .ar h2{font-size:clamp(1.8rem,1.3rem + 1.7vw,2.6rem)}
+  @media (max-width:980px){.sv{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:860px){
+  }
+</style>

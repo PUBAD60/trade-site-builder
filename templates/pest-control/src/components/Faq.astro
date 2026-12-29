@@ -1,0 +1,5 @@
+---
+import { t } from '../lib/text';
+interface Props { items: { q: string; a: string }[] }
+---
+<div class="faq">{Astro.props.items.map((f) => <details><summary>{f.q}</summary><p>{t(f.a)}</p></details>)}</div>

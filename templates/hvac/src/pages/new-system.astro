@@ -1,0 +1,26 @@
+---
+import { terms } from '../content/financing';
+import site from '../../site.config';
+import Base from '../layouts/Base.astro';
+import Explorer from '../components/Explorer.astro';
+import Range from '../components/Range.astro';
+import QuotePanel from '../components/QuotePanel.astro';
+import Financing from '../components/Financing.astro';
+// Same questions as the main form, minus the ones this page has already answered.
+const quote = { ...site.quote, steps: site.quote.steps.filter((s) => s.id !== 'need' && (!s.showIf?.need || s.showIf.need.includes('new'))).map((s) => ({ ...s, showIf: s.showIf?.interest ? { interest: s.showIf.interest } : undefined })) };
+quote.steps = [...quote.steps.filter((s) => s.id !== 'zip' && s.id !== 'contact' && s.id !== 'photo'), ...quote.steps.filter((s) => s.id === 'zip'), ...quote.steps.filter((s) => s.id === 'photo' || s.id === 'contact')];
+---
+<Base title={`New heating and cooling systems in ${site.contact.city} | ${site.brand.name}`} description="Compare AC and furnace, heat pump, dual fuel and ductless in a 3D house, then see good, better and best price ranges without giving your details." trail={[['New system', '/new-system/']]}>
+  <Explorer h1 local title="See the system before you buy it." lead="Four ways to heat and cool a house. Pick one, switch the season, then tap a number to see what each part does." />
+  <Range mode="form" />
+  <section class="sec inc"><div class="wrap two top">
+    <div><h2>What the price includes.</h2><p class="lead">Quotes are hard to compare when they leave things out. Ask for this list from everyone, including us.</p></div>
+    <ul class="ticks"><li>A load calculation, so the equipment fits the house</li><li>The equipment, thermostat and refrigerant lines</li><li>Taking away the old system</li><li>The permit and meeting the inspector</li><li>Start-up readings, written down and left with you</li><li>Registering the manufacturer’s warranty in your name</li></ul>
+  </div></section>
+  {terms && <section class="sec"><div class="wrap"><div class="head"><h2>Paying over time.</h2></div><Financing /><p style="margin-top:18px"><a class="go" href="/financing/">Financing and rebates</a></p></div></section>}
+  <section class="sec fill"><div class="wrap two top qs">
+    <div><h2>Get three options in writing.</h2><p class="lead">Your choices above are carried in. We visit, measure, and send good, better and best on one page.</p></div>
+    <QuotePanel quote={quote} />
+  </div></section>
+</Base>
+<style>.inc .lead,.qs .lead{margin-top:18px}.inc .ticks{font-size:1.125rem}.qs{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}@media (max-width:980px){.qs{grid-template-columns:minmax(0,1fr)}}</style>

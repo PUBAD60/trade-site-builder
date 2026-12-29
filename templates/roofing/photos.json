@@ -1,0 +1,212 @@
+{
+ "top": {
+  "src": "https://images.pexels.com/photos/33501308/pexels-photo-33501308.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/historic-home-roof-replacement-in-weatherford-33501308/",
+  "author": "Ryan Stephens",
+  "alt": "Roofing crew laying new underlayment on an older wood-sided home with a wide front porch",
+  "ratio": "3:2",
+  "max": 2400
+ },
+ "hero": {
+  "src": "https://images.pexels.com/photos/38028508/pexels-photo-38028508.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/roofer-at-work-38028508/",
+  "author": "Ryan Stephens",
+  "alt": "Roofer in a safety harness laying shingles on a steep roof",
+  "ratio": "16:10",
+  "max": 2000,
+  "focus": "right"
+ },
+ "nailing": {
+  "src": "https://images.pexels.com/photos/33404248/pexels-photo-33404248.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/professional-roofer-installing-shingles-on-new-roof-33404248/",
+  "author": "Ryan Stephens",
+  "alt": "Roofer nailing architectural shingles over gray underlayment",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "laying": {
+  "src": "https://images.pexels.com/photos/37677394/pexels-photo-37677394.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/professional-roofing-installation-in-allen-texas-37677394/",
+  "author": "Ryan Stephens",
+  "alt": "Roofer kneeling to line up a row of brown shingles",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "protect": {
+  "src": "https://images.pexels.com/photos/33404981/pexels-photo-33404981.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/roof-repair-and-construction-in-fort-worth-33404981/",
+  "author": "Ryan Stephens",
+  "alt": "Roof stripped to bare decking, with plywood leaned over the windows and a tarp on the flower beds",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "tearoff": {
+  "src": "https://images.pexels.com/photos/34304714/pexels-photo-34304714.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/brick-house-roof-34304714/",
+  "author": "Ryan Stephens",
+  "alt": "Tear-off in progress on a stone house with the windows boarded for protection",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "historic": {
+  "src": "https://images.pexels.com/photos/33501308/pexels-photo-33501308.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/historic-home-roof-replacement-in-weatherford-33501308/",
+  "author": "Ryan Stephens",
+  "alt": "Older wood-sided home with fresh underlayment across the whole roof",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "hail": {
+  "src": "https://images.pexels.com/photos/37677521/pexels-photo-37677521.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/hail-damage-37677521/",
+  "author": "Ryan Stephens",
+  "alt": "Old asphalt shingles with dark hail bruises where the granules are gone",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "chimney": {
+  "src": "https://images.pexels.com/photos/26707536/pexels-photo-26707536.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/brick-chimney-on-roof-26707536/",
+  "author": "",
+  "alt": "Brick chimney with metal flashing where it meets the shingles",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "overflow": {
+  "src": "https://images.pexels.com/photos/13307118/pexels-photo-13307118.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/water-on-the-gutter-in-macro-shot-photography-13307118/",
+  "author": "Devin Brown",
+  "alt": "Rainwater pouring over the end of a gutter",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "drip": {
+  "src": "https://images.pexels.com/photos/20113440/pexels-photo-20113440.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/water-drops-in-gutter-20113440/",
+  "author": "Zeynep Sude Emek",
+  "alt": "Open gutter end dripping beside the wall of a house",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "aerial": {
+  "src": "https://images.pexels.com/photos/17286412/pexels-photo-17286412.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/aerial-view-of-a-suburban-neighborhood-17286412/",
+  "author": "Drones Flown",
+  "alt": "Neighborhood roofs seen from above",
+  "ratio": "4:3",
+  "max": 1600
+ },
+ "ladder": {
+  "src": "https://images.pexels.com/photos/38346741/pexels-photo-38346741.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/roofing-contractor-climbing-ladder-to-job-site-38346741/",
+  "author": "Daniel & Hannah Snipes",
+  "alt": "Roofer with a harness walking toward a ladder at a garage",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "gear": {
+  "src": "https://images.pexels.com/photos/34019840/pexels-photo-34019840.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/construction-worker-in-safety-gear-beside-white-house-34019840/",
+  "author": "Chris Shafer",
+  "alt": "Back of a roofer wearing a harness and tool belt",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "clouds": {
+  "src": "https://images.pexels.com/photos/4798643/pexels-photo-4798643.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/houses-under-gloomy-sky-4798643/",
+  "author": "",
+  "alt": "Heavy storm clouds over trees and a low roof",
+  "crop": "Cropped by hand to the sky, trees and roof line on the right",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "metal": {
+  "src": "https://images.pexels.com/photos/29672245/pexels-photo-29672245.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/modern-dark-exterior-house-in-scenic-field-29672245/",
+  "author": "Iulian Sandu",
+  "alt": "Modern house with a gray standing seam metal roof in an open field",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "tile": {
+  "src": "https://images.pexels.com/photos/31763541/pexels-photo-31763541.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/roof-installation-with-terracotta-tiles-in-progress-31763541/",
+  "author": "",
+  "alt": "Red roof tiles going on over wood battens",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "tileclose": {
+  "src": "https://images.pexels.com/photos/40719491/pexels-photo-40719491.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/close-up-of-textured-terracotta-roof-tiles-40719491/",
+  "author": "",
+  "alt": "Close view of overlapping clay tiles",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "flat": {
+  "src": "https://images.pexels.com/photos/38781390/pexels-photo-38781390.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/worker-applying-waterproofing-coating-on-roof-38781390/",
+  "author": "Bulat843",
+  "alt": "Worker rolling out membrane on a flat roof",
+  "ratio": "4:5",
+  "max": 1600
+ },
+ "brick2": {
+  "src": "https://images.pexels.com/photos/4682073/pexels-photo-4682073.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/house-in-village-4682073/",
+  "author": "",
+  "alt": "Two-story brick house with a gray shingle roof",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "ranch": {
+  "src": "https://images.pexels.com/photos/8031882/pexels-photo-8031882.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/front-view-of-a-residential-house-in-the-suburbs-8031882/",
+  "author": "",
+  "alt": "White brick ranch house with a dark shingle roof",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "ranch2": {
+  "src": "https://images.pexels.com/photos/8031873/pexels-photo-8031873.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/front-exterior-of-a-family-home-8031873/",
+  "author": "",
+  "alt": "Front door and eave of the same white brick ranch house",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "blue": {
+  "src": "https://images.pexels.com/photos/5785100/pexels-photo-5785100.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/single-storey-house-under-blue-sky-5785100/",
+  "author": "",
+  "alt": "Dark blue single-story house with a weathered-wood shingle roof",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "dormer": {
+  "src": "https://images.pexels.com/photos/3990589/pexels-photo-3990589.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/white-and-brown-concrete-house-near-green-grass-3990589/",
+  "author": "",
+  "alt": "Brick house with two dormers and a charcoal shingle roof",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "craftsman": {
+  "src": "https://images.pexels.com/photos/40265537/pexels-photo-40265537.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/charming-craftsman-house-in-troup-texas-40265537/",
+  "author": "",
+  "alt": "White painted brick house with several steep gables in Texas",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "crew": {
+  "src": "https://images.pexels.com/photos/37677476/pexels-photo-37677476.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/workers-renovating-roof-of-brick-house-in-texas-37677476/",
+  "author": "Ryan Stephens",
+  "alt": "Crew on the roof of a brick home, half the slope in new shingles and half in underlayment",
+  "ratio": "3:2",
+  "max": 1600
+ }
+}

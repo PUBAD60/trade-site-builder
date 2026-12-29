@@ -1,0 +1,43 @@
+---
+import Burger from '@core/components/Burger.astro';
+import '../styles.css';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro'; import QuotePop from '@core/components/QuotePop.astro'; import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro';
+import { crumbs as crumbSchema } from '@core/lib/schema';
+interface Props { title: string; description: string; crumbs?: [string, string][]; schema?: any[]; bar?: boolean; noindex?: boolean; endCta?: boolean; image?: string }
+const { title, description, crumbs, schema = [], bar = true, noindex, endCta = true, image } = Astro.props;
+const path = Astro.url.pathname, cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
+const c = site.contact, x = site.extra!, t = site.trust, win = site.services.filter((s) => s.group === 'windows'), drs = site.services.filter((s) => s.group === 'doors');
+const trail: [string, string][] | undefined = crumbs && [['Home', '/'], ...crumbs];
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={title} description={description} noindex={noindex} image={image ?? '/og.jpg'} schema={[...(trail ? [crumbSchema(site, trail)] : []), ...schema]} /></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <Brand site={site} />
+  <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}</nav>
+  <div class="hdr-end"><a class="tel" href={`tel:${c.tel}`}>{c.phone}</a>
+  <a class="btn" href={site.cta.href}>{site.cta.label}</a></div>
+  <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav aria-label="Menu">{[...site.nav, { label: 'Repair or replace', href: '/repair-or-replace/' }, { label: 'About', href: '/about/' }, { label: 'How it works', href: '/how-it-works/' }, { label: 'Service areas', href: '/service-areas/' }, { label: 'Questions', href: '/faq/' }].map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}<a href={`tel:${c.tel}`}>Call {c.phone}</a></nav></details>
+</div></header>
+{trail && <nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{trail.map(([n, h], i) => <li>{i < trail.length - 1 ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>}
+<main id="main"><slot /></main>
+{endCta && <section class="sec pale"><div class="wrap end"><div><h2>One visit, then a written price</h2><p class="lead" style="margin-top:16px">Your quote is good for {x.quoteValidDays} days, so there is time to compare it.</p></div><div class="row"><a class="btn" href={site.cta.href}>{site.cta.label}</a><a class="tel" href={`tel:${c.tel}`}>or call {c.phone}</a></div></div></section>}
+<footer class="foot dark"><div class="wrap">
+  <div class="foot-grid">
+    <div><Brand site={site} onDark /><p>Window and door replacement in {c.city} and nearby.</p><p><a class="tel" href={`tel:${c.tel}`}>{c.phone}</a><br /><a class="tel" href={`mailto:${c.email}`}>{c.email}</a></p>
+      {c.street && <p>{c.street}, {c.city}, {c.region} {c.postal}</p>}
+      {t.licences?.map((l) => <p>{l.label} {l.number}</p>)}{t.insurer && <p>Insured by {t.insurer}</p>}{x.leadSafeCertificate && <p>EPA lead-safe firm certificate {x.leadSafeCertificate}</p>}
+      {site.demo && <p class="sample">Sample site. {site.brand.name} is not a real business. Prices, reviews and projects are examples.</p>}</div>
+    <div><h2>Windows</h2><ul>{win.map((s) => <li><a href={`/windows/${s.slug}/`}>{s.name.replace(' windows', '')}</a></li>)}<li><a href="/insert-or-full-frame/">Insert or full-frame</a></li></ul></div>
+    <div><h2>Doors and planning</h2><ul>{drs.map((s) => <li><a href={`/doors/${s.slug}/`}>{s.name}</a></li>)}<li><a href="/design/">Wall planner</a></li><li><a href="/prices/">Prices</a></li><li><a href="/repair-or-replace/">Repair or replace</a></li></ul></div>
+    <div><h2>Company</h2><ul>{[['How it works', '/how-it-works/'], ['Our work', '/our-work/'], ['Warranty', '/warranty/'], ['Service areas', '/service-areas/'], ['Reviews', '/reviews/'], ['About', '/about/'], ['Questions', '/faq/']].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>
+  </div>
+  <div class="foot-end"><p>© {new Date().getFullYear()} {site.brand.name}</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>{c.hours.map((h) => <p>{h.days}, {h.time}</p>)}</div>
+</div></footer>
+{bar && <><PhoneBar site={site} /><Chat site={site} /></>}
+<script>const m = document.querySelector<HTMLDetailsElement>('.menu'); addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.open) { m.open = false; m.querySelector('summary')!.focus(); } });</script>
+<QuotePop /></body></html>

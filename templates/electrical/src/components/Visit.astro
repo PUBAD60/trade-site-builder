@@ -1,0 +1,11 @@
+---
+import Photo from '@core/components/Photo.astro';
+import { photos, x } from '../lib/site';
+const steps = [
+  ['You tell us what is going on', 'By phone or with the form. Photos of the panel help us bring the right parts.'],
+  ['We look, test and explain', `For repairs, the ${x.visitFee} fee ${x.visitFeeNote}. Quote visits for planned work are free.`],
+  ['You get one written price', 'Itemized, with the permit in it if the job needs one. No work starts until you say yes.'],
+  ['We do the work and clean up', 'Shoe covers on, dust sheets down, circuits labeled. If there is an inspection, we meet the inspector.'],
+];
+---
+<section class="sec"><div class="wrap two"><Photo photos={photos} id="site" sizes="(min-width:900px) 560px, 92vw" class="tall" /><div><h2 style="margin-bottom:1.5rem">What a visit looks like</h2><ol class="steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol></div></div></section>

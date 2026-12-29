@@ -1,0 +1,174 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../site.config';
+import photos from '../photos.manifest.json';
+import Base from '../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Phone from '../components/Phone.astro';
+import Explorer from '../components/Explorer.astro';
+import Opening from '@core/components/Opening.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+const c = site.contact, x = site.extra!, lead = x.lead as any, ph = photos as any;
+const line = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const has = (id: string) => Boolean(ph[id]);
+const svc = (slug: string) => site.services.find((s) => s.slug === slug);
+const link = (slugs: string[]) => slugs.map(svc).filter(Boolean) as typeof site.services;
+// The brand moment needs a two-tone mark, the slogan and at least one service on each side.
+const cool = link(['ac-repair', 'ac-installation', 'ductless']), heat = link(['furnace-installation', 'heating-repair', 'heat-pumps']);
+const moment = Boolean(lead?.mark && lead?.markSplit && lead?.slogan && cool.length && heat.length);
+const [s1, s2] = String(lead?.slogan ?? '').split(/,\s*/);
+const work = ((lead?.work ?? []) as { id: string; title: string; alt: string }[]).filter((w) => has(w.id));
+const jobs = work.slice(0, 4);
+const biz = svc('commercial'), homes = site.services.filter((s) => s.slug !== 'commercial');
+const heroTall = has('hero-tall') ? { id: 'hero-tall', ...ph['hero-tall'] } : undefined;
+const hours = c.hours.map((h) => `${h.days} ${h.time}`);
+---
+<Base title={`${site.brand.name} | Heating and cooling in ${c.city}, ${c.region}`} description={`${lead?.story ?? `Heating and cooling in ${c.city}, ${c.region}.`} Call ${c.phone}.`}>
+  <Opening site={site} title={x.hero.title.replace('{city}', c.city)} text={x.hero.text} second={{ label: 'See a house in 3D', href: '#inside', icon: 'turn' }}
+    photo={{ id: 'hero', ...ph.hero }} tall={heroTall} focus="50% 52%" focusPhone="50% 50%" ask="What is going on?" more="Something else"
+    picks={x.picker.map((q: any) => ({ value: q.job, label: q.label, media: line(q.icon) }))} facts={x.facts} />
+
+  <Explorer band id="inside" title="See what goes in your house, and what it does." lead="Pick a system and a season, then tap a number to see what each part does." />
+
+  {moment && (
+    <section class="sec fill mom" id="mom" aria-labelledby="mom-h">
+      <div class="wrap">
+        <h2 id="mom-h" class="mom-h"><span>{s1},</span> <span>{s2}</span></h2>
+        <div class="mom-grid">
+          <div class="side cool">
+            <h3><a href={`/services/${cool[0].slug}/`}>Cooling</a></h3>
+            <ul>{cool.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+          </div>
+          <div class="mark" aria-hidden="true">
+            <a class="half l" href={`/services/${cool[0].slug}/`} tabindex="-1"><img src={lead.mark} alt="" width="645" height="791" loading="lazy" decoding="async" /></a>
+            <a class="half r" href={`/services/${heat[0].slug}/`} tabindex="-1"><img src={lead.mark} alt="" width="645" height="791" loading="lazy" decoding="async" /></a>
+          </div>
+          <div class="side heat">
+            <h3><a href={`/services/${heat[0].slug}/`}>Heating</a></h3>
+            <ul>{heat.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+          </div>
+        </div>
+        <p class="mom-call"><a class="btn" href={`tel:${c.tel}`}><Phone />Call {c.phone}</a></p>
+      </div>
+    </section>
+  )}
+
+  {jobs.length > 0 && (
+    <section class="sec" id="jobs">
+      <div class="wrap">
+        <div class="head row"><h2>Jobs we have done.</h2><p class="lead">Photos from our own jobs, with what each one shows.</p></div>
+        <ul class="jobs">{jobs.map((w) => <li><a href="/work/"><div class="pic"><Photo photos={photos} id={w.id} sizes="(max-width:700px) 78vw, (max-width:1100px) 50vw, 25vw" /></div><h3>{w.title}</h3><p class="muted">{w.alt}</p></a></li>)}</ul>
+        <p class="after"><a class="go" href="/work/">See all {work.length} jobs</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <h2 class="sv-h">Services</h2>
+      <div class={['sv', biz ? 'two-up' : ''].join(' ')}>
+        <div>
+          <h3>For your home</h3>
+          <ul class="sv-home" style={`--rows:${Math.ceil(homes.length / 2)}`}>{homes.map((s) => <li><a href={`/services/${s.slug}/`}><strong>{s.name}</strong><span>{s.short}</span></a></li>)}</ul>
+        </div>
+        {biz && (
+          <div class="biz">
+            <h3>For your business</h3>
+            <a class="biz-in" href={`/services/${biz.slug}/`}>
+              {has(biz.image) && <div class="pic"><Photo photos={photos} id={biz.image} sizes="(max-width:980px) 100vw, 34vw" /></div>}
+              <strong>{biz.name}</strong><span>{biz.short}</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fill"><div class="wrap">
+    <div class="head row"><h2>What customers wrote on Google.</h2><p class="lead">{lead?.maps && <a class="go" href={lead.maps}>Read them on Google</a>}</p></div>
+    <Reviews list={site.reviews.slice(0, 3)} bar />
+  </div></section>
+
+  <section class="sec"><AreaMap site={site} /></section>
+
+  <section class="sec"><div class="wrap two top ar">
+    <div><h2>Before you call a technician.</h2><div class="faq-w"><Faq items={site.faq.slice(0, 5)} /><a class="go" href="/faq/">All questions</a></div></div>
+    <div class="where"><h2>How to reach us.</h2>
+      <dl class="rows">{hours.length > 0 && <div><dt>Hours</dt><dd>{hours.map((h) => <span>{h}</span>)}</dd></div>}
+        <div><dt>Phone</dt><dd><a href={`tel:${c.tel}`}>{c.phone}</a></dd></div>
+        {c.street && <div><dt>Address</dt><dd><span>{c.street}</span><span>{c.city}, {c.region} {lead?.postal ?? ''}</span></dd></div>}</dl>
+    </div>
+  </div></section>
+  <Close title={(site.extra as any).lead?.closeTitle || 'Tell us what it is doing.'} text={`Call ${c.phone}${hours[0] ? `, ${hours[0].replace(/^(\w+ to \w+) /, '$1, ')},` : ''} or send a request online.`} />
+</Base>
+
+<script>
+  // The two halves of the mark settle together the first time the section is seen. Nothing else on the page moves by itself.
+  const m = document.querySelector<HTMLElement>('.mom');
+  if (m && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    m.classList.add('pre');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { m.classList.remove('pre'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(m.querySelector('.mark')!);
+  }
+</script>
+
+<style>
+  .after{margin-top:22px}
+  /* The mark: one real file, shown twice and cut at the middle gap, so each half can be a link. */
+  .mom-h{font-size:clamp(1.95rem,1rem + 3.2vw,3.7rem);line-height:1.06;letter-spacing:-.035em;margin-inline:auto;text-align:center;text-wrap:balance}
+  .mom-h span{display:inline}
+  @media (min-width:700px){.mom-h span{display:block}}
+  .mom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:var(--gap);margin-top:clamp(32px,4vw,56px)}
+  .mark{position:relative;width:clamp(220px,26vw,380px);aspect-ratio:645/791}
+  .half{position:absolute;inset:0;display:block;transition:transform .7s var(--ease),opacity .35s}
+  .half img{display:block;width:100%;height:100%}
+  .half.l{clip-path:inset(0 50% 0 0)}.half.r{clip-path:inset(0 0 0 50%)}
+  .side h3{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);letter-spacing:-.03em;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--surface))}
+  .side h3 a{text-decoration:none}.side h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+  .side ul{display:grid}.side li a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-size:1.1875rem;font-weight:600;text-decoration:none}
+  .side li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+  .side.cool{text-align:right}.side.cool li a{justify-content:flex-end}
+  .mom-call{display:flex;justify-content:center;margin-top:clamp(32px,4vw,52px)}
+  @media (min-width:861px){
+    .mom-grid:has(.cool:is(:hover,:focus-within)) .half.l,.mom-grid:has(.half.l:hover) .half.l{transform:translateX(-10px)}
+    .mom-grid:has(.cool:is(:hover,:focus-within)) .half.r,.mom-grid:has(.half.l:hover) .half.r{opacity:.35}
+    .mom-grid:has(.heat:is(:hover,:focus-within)) .half.r,.mom-grid:has(.half.r:hover) .half.r{transform:translateX(10px)}
+    .mom-grid:has(.heat:is(:hover,:focus-within)) .half.l,.mom-grid:has(.half.r:hover) .half.l{opacity:.35}
+    .pre .half.l{transform:translateX(-26px)}.pre .half.r{transform:translateX(26px)}
+  }
+  @media (max-width:860px){
+    .mom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px var(--gap)}
+    .mark{grid-column:1/-1;grid-row:1;justify-self:center;width:min(66vw,260px)}
+    .side.cool{text-align:left}.side.cool li a{justify-content:flex-start}
+    .side h3{font-size:1.6rem}.side li a{font-size:1.0625rem}
+    .pre .half.l{transform:translateX(-14px)}.pre .half.r{transform:translateX(14px)}
+  }
+  @media (max-width:480px){.mom-grid{grid-template-columns:minmax(0,1fr)}.side{max-width:none}}
+  @media (prefers-reduced-motion:reduce){.half{transition:none}}
+  /* Jobs: their photos are upright, so they stay upright. */
+  .jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+  .jobs a{display:grid;gap:6px;align-content:start;text-decoration:none}
+  .jobs .pic{aspect-ratio:3/4;border-radius:var(--r-md);margin-bottom:10px}
+  .jobs h3{font-size:1.3125rem}.jobs p{font-size:1.0625rem;line-height:1.45}
+  .jobs :global(img){transition:transform .25s var(--ease)}.jobs a:hover :global(img){transform:scale(1.02)}.jobs a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+  @media (max-width:1100px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){
+    .jobs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,4vw,56px));padding-inline:clamp(20px,4vw,56px);scroll-padding-inline:clamp(20px,4vw,56px);padding-bottom:6px}
+    .jobs li{flex:0 0 78%;scroll-snap-align:start}
+  }
+  /* Services */
+  .sv-h{margin-bottom:clamp(28px,3vw,44px)}
+  .sv{display:grid;gap:var(--gap)}.sv.two-up{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .sv h3{padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}
+  .sv a{display:grid;gap:3px;text-decoration:none}
+  .sv-home{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;column-gap:var(--gap)}
+  .sv-home a{height:100%;align-content:start;padding:18px 0;border-bottom:1px solid var(--line)}
+  .sv strong{font-size:1.1875rem;font-weight:600}.sv a:hover strong{text-decoration:underline;text-decoration-thickness:2px}.sv span{color:var(--muted);line-height:1.45}
+  .biz-in{padding-top:20px;gap:6px}.biz-in .pic{aspect-ratio:4/3;border-radius:var(--r-md);margin-bottom:12px}
+  @media (max-width:980px){.sv.two-up{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:620px){.sv-home{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+  .faq-w{margin-top:20px}.ar h2{font-size:clamp(1.8rem,1.3rem + 1.7vw,2.6rem)}
+  .where dl{margin-top:26px}.where dt{font-weight:600}.where dd{display:grid;gap:2px;margin-top:2px}.where dd a{text-decoration:none;font-weight:600}.where dd a:hover{text-decoration:underline}
+</style>

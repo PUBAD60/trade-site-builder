@@ -1,0 +1,354 @@
+{
+ "top-tall": {
+  "alt": "Plumber in overalls working on the pipes behind an opened bathroom wall, toolbox on the toilet",
+  "width": 1000,
+  "height": 1250,
+  "color": "rgb(120 120 104)",
+  "widths": [
+   480,
+   800,
+   1000
+  ],
+  "page": "https://unsplash.com/photos/jaP5ClBdIyU",
+  "author": "bhagya laxmi"
+ },
+ "sinkhands": {
+  "alt": "Hands under a running black kitchen faucet",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/5495066/",
+  "author": ""
+ },
+ "kitchen": {
+  "alt": "Bright kitchen with a pull-down faucet over a white sink",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/37468213/",
+  "author": ""
+ },
+ "top": {
+  "alt": "Plumber in overalls working on the pipes behind an opened bathroom wall, toolbox on the toilet",
+  "width": 2000,
+  "height": 1125,
+  "color": "rgb(120 120 104)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "page": "https://unsplash.com/photos/jaP5ClBdIyU",
+  "author": "bhagya laxmi"
+ },
+ "boiler": {
+  "alt": "Gloved hands working on the controls of a wall-hung boiler",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(232 232 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/7859953/",
+  "author": ""
+ },
+ "bathgray": {
+  "alt": "Finished bathroom with a gray double vanity and white tiled tub",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/41511234/",
+  "author": ""
+ },
+ "heater": {
+  "alt": "Tank water heater standing beside a furnace in a clean basement",
+  "width": 1600,
+  "height": 1600,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/41329784/",
+  "author": ""
+ },
+ "tankless": {
+  "alt": "Wall-hung water heater fitted inside a narrow cabinet",
+  "width": 1600,
+  "height": 1200,
+  "color": "rgb(152 152 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/9551366/",
+  "author": ""
+ },
+ "shower": {
+  "alt": "Chrome shower valve on a white tiled wall",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/4194862/",
+  "author": ""
+ },
+ "tubtile": {
+  "alt": "Tub and shower with marble-look tile and black fixtures",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/40701259/",
+  "author": ""
+ },
+ "tubtap": {
+  "alt": "Chrome tub filler against white tile",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(168 168 168)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/3609956/",
+  "author": ""
+ },
+ "bathwhite": {
+  "alt": "White bathroom with a black shower head and trim",
+  "width": 1600,
+  "height": 1200,
+  "color": "rgb(216 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/35505514/",
+  "author": ""
+ },
+ "copper": {
+  "alt": "Row of new copper pipe fittings",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(24 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/28169591/",
+  "author": ""
+ },
+ "toilet": {
+  "alt": "White toilet in a bright room with tile floor",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/18559644/",
+  "author": ""
+ },
+ "trench": {
+  "alt": "Open trench with pipe bedding ready for a new line",
+  "width": 1600,
+  "height": 900,
+  "color": "rgb(168 120 72)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/37627672/",
+  "author": ""
+ },
+ "bend": {
+  "alt": "Hands bending copper pipe in a vise",
+  "width": 1600,
+  "height": 2000,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/39885416/",
+  "author": ""
+ },
+ "wrench": {
+  "alt": "Gloved hand tightening a pipe with a wrench",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(72 56 40)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/16509869/",
+  "author": ""
+ },
+ "steel": {
+  "alt": "Hands tightening a fitting on a steel pipe",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(56 56 56)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/6419128/",
+  "author": ""
+ },
+ "homes": {
+  "alt": "Stucco houses on an Arizona street under a blue sky",
+  "width": 2000,
+  "height": 1333,
+  "color": "rgb(104 136 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "page": "https://www.pexels.com/photo/15504477/",
+  "author": ""
+ },
+ "valley": {
+  "alt": "Aerial view of an Arizona neighborhood with mountains behind",
+  "width": 2000,
+  "height": 1125,
+  "color": "rgb(184 184 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "page": "https://www.pexels.com/photo/34873752/",
+  "author": ""
+ },
+ "faucet": {
+  "alt": "Black spring faucet over a stainless sink",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/6253786/",
+  "author": ""
+ },
+ "sunset": {
+  "alt": "Phoenix at sunset seen from the foothills",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(24 40 40)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/32371656/",
+  "author": ""
+ },
+ "tap": {
+  "alt": "Hand turning on a chrome bathroom faucet",
+  "width": 1280,
+  "height": 1600,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ],
+  "page": "https://www.pexels.com/photo/5710332/",
+  "author": ""
+ },
+ "valves": {
+  "alt": "Two red valve wheels on a red pipe",
+  "width": 1600,
+  "height": 2000,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/40786140/",
+  "author": ""
+ },
+ "bathstone": {
+  "alt": "Bathroom with stone tile around the tub and a white vanity",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/35493890/",
+  "author": ""
+ }
+}

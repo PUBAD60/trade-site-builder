@@ -1,0 +1,58 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { usd } from '../lib/price';
+import Ask from '@core/components/Ask.astro'; import '@core/styles/home.css'; import '../styles/home.css';
+const x = site.extra!, e = site.estimator!, c = site.contact, days = x.quoteValidDays, r = site.reviews[1], ph = photos as any;
+const from = (slug: string) => { const s = site.services.find((y) => y.slug === slug)!, j = e.jobs.find((y) => y.id === s.job); return j ? `From ${usd(j.unit!.perLow)} installed` : `From ${usd(s.startsAt as number)}, set at measure`; };
+const jobs = (x.projects as any[]).slice(0, 3);
+import Coverage from '@core/components/Coverage.astro'; import { drawing } from '../lib/wall';
+const row = [['double-hung', 'double-hung', 'Double-hung'], ['casement', 'casement-awning', 'Casement'], ['awning', 'casement-awning', 'Awning'], ['sliding', 'sliding', 'Sliding'], ['picture', 'picture', 'Picture'], ['bay-bow', 'bay-bow', 'Bay and bow']];
+import GoogleRating from '@core/components/GoogleRating.astro'; import Clients from '@core/components/Clients.astro';
+import '@core/styles/studio.css'; import Reviews from '@core/components/Reviews.astro';
+import Opening from '@core/components/Opening.astro'; import WallPeek from '../components/WallPeek.astro';
+const shot = (id: string) => ({ id, ...ph[id] }), pr = site.trust.proof!;
+// Clean line icons for the first question, one stroke weight on a 24 grid.
+const ICON: Record<string, string> = {
+  replace: 'M5 3h14v18H5z M12 3v18 M5 12h14', doors: 'M4 21h16 M7 21V3h10v18 M14 12.5v.01', both: 'M3 21h18 M5 21V8h7v13 M15 4h6v7h-6z M18 4v7 M15 7.5h6',
+  fog: 'M5 3h14v18H5z M8 9c1.3-1 2.7-1 4 0s2.7 1 4 0 M8 13c1.3-1 2.7-1 4 0s2.7 1 4 0 M8 17c1.3-1 2.7-1 4 0s2.7 1 4 0', draft: 'M3 8h10a3 3 0 1 0-3-3 M3 12h15a3 3 0 1 1-3 3 M3 16h6',
+  stuck: 'M5 3h14v18H5z M5 11h14 M12 20v-6 M9.5 16.5 12 14l2.5 2.5', broken: 'M5 3h14v18H5z M11 3l2 5-3 3 3 4-2 6', repair: 'M14 6a4 4 0 0 1 5-1l-3 3 1 2 2 1 3-3a4.5 4.5 0 0 1-6 5l-8 8-3-3 8-8a4.5 4.5 0 0 1 1-4z',
+};
+const svg = (d: string) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const picks = [['replace', 'New windows'], ['doors', 'New door'], ['both', 'Windows and doors'], ['fog', 'Foggy glass'], ['draft', 'Drafty window'], ['stuck', 'Stuck or slipping'], ['broken', 'Broken glass'], ['repair', 'Other repair']].map(([value, label]) => ({ value, label, media: svg(ICON[value]) }));
+const facts = [
+  { icon: 'clock', title: `Since ${pr.since}`, text: `fitting windows in ${c.city}` },
+  { icon: 'google', title: `${pr.rating} on Google`, text: `from ${pr.count} reviews`, href: '/reviews/' },
+  { icon: 'paper', title: `Price holds ${days} days`, text: 'written, one line per window' },
+  { icon: 'pin', title: `${c.city} and nearby`, text: `${site.areas.slice(1, 3).map((a: any) => a.name).join(', ')} and more`, href: '/service-areas/' },
+];
+---
+<Page endCta={false} title={`${site.brand.name} | Window replacement in ${c.city}, ${c.region}`} description={`New windows and doors in ${c.city}, with installed prices you can see before you give us a phone number. One visit, one written quote.`}>
+  <Opening site={site} title={`New windows for ${c.city} homes`} text={`Drafty, foggy or hard to open? We measure once and give you a written price for every window, good for ${days} days.`}
+    second={{ label: 'Try it on a wall', href: '#wall', icon: 'turn' }} photo={shot('greatroom')} focus="50% 34%" focusPhone="50% 38%" picks={picks} ask="What can we help with?" facts={facts} />
+
+  <section class="deep" id="wall"><div class="hw"><div class="deep-head"><h2 class="h2">See it on a wall before you buy</h2><p>Change how each window opens, the frame color inside and out, the trim and the siding. The price moves with it.</p></div><WallPeek site={site} /></div></section>
+
+<section class="htint"><div class="hs hw"><div class="hhead"><h2 class="h2">Six ways a window can open, or not</h2><p class="hp">Each one suits a different spot in the house. Open one to see where it works.</p></div>
+    <ul class="w-row">{row.map(([k, slug, name], i) => <li><a href={`/windows/${slug}/`}><span class="w-draw" set:html={drawing(k, undefined, `h${i}`)} /><b class="h3">{name}</b><span>{from(slug)}</span></a></li>)}</ul></div></section>
+
+  <Clients site={site} title="Homeowners, builders and landlords we work for" />
+
+  <section class="hs hw hfs wr at"><div class="hstack"><h2 class="h2">Installed prices, out in the open</h2><p class="hp">Per window, in vinyl, fitted into a sound frame. The prices page does the math for other materials.</p><a class="hbtn" href="/prices/">Price my own mix</a></div>
+    <dl class="w-price">{e.jobs.map((j) => <div><dt>{j.label}</dt><dd>{usd(j.unit!.perLow)} to {usd(j.unit!.perHigh)}</dd></div>)}<div><dt>Bay or bow</dt><dd>From {usd(site.services.find((s) => s.slug === 'bay-bow')!.startsAt as number)}</dd></div></dl></section>
+
+  <section class="wf"><Photo photos={ph} id="moisture" sizes="(min-width:1000px) 50vw, 100vw" /><div class="hstack"><h2 class="h2">You may not need a new window.</h2><p class="hp">Fog, drafts and a sash that will not stay up are often a part, not a window. We check that first.</p><a class="hbtn" href="/repair-or-replace/">Repair or replace?</a></div></section>
+
+  <section class="hs hw hfs wl"><Photo photos={ph} id="install" sizes="(min-width:900px) 55vw, 100vw" /><div class="hstack"><h2 class="h2">How a job goes</h2><ol class="hsv">{[['We measure', 'One visit, before your quote. We check every frame for rot and square.'], ['You get a written quote', `Every window on its own line. It is good for ${days} days.`], ['The factory makes them', `Made to order, which takes ${x.leadTime}. We call if the date moves.`], ['We fit them', 'One room at a time, floors covered, old windows taken away the same day.'], ['You try every one', 'You open, close and lock each window with us before we call it finished.']].map(([a, b]) => <li><h3 class="h3">{a}</h3><p>{b}</p></li>)}</ol></div></section>
+
+  <section class="hs hs-t0 hw"><div class="hhead"><h2 class="h2">Recent work</h2><a class="hbtn soft" href="/our-work/">See all our work</a></div>
+    <div class="ww hrail">{jobs.map((p) => <a class="ht" href={`/our-work/${p.slug}/`}><span class="ph"><Photo photos={ph} id={p.photo ?? p.image ?? p.photos?.[0]} sizes="(min-width:760px) 33vw, 78vw" /></span><h3 class="h3">{p.title ?? p.name}</h3><p>{p.place ?? p.area ?? ''}</p></a>)}</div>
+    {site.demo && <p class="hfoot" style="margin-top:28px">Sample projects with stock photos.</p>}</section>
+
+  <Reviews site={site} />
+
+  <section class="sec"><AreaMap site={site} title="Do we work on your street?" areaBase="/service-areas/"><Coverage site={site} label="Your ZIP code" yes="Yes, we work in {area}." /></AreaMap></section>
+
+  <section class="hs hs-t0 hw wa"><h2 class="h2">What people ask before they choose</h2><div><Ask items={site.faq.slice(0, 4)} /><a class="hlink" style="margin-top:18px" href="/faq/">All questions</a></div></section>
+
+  <section class="wc"><div class="hw hs"><h2 class="h1">The price is good for {days} days. Use them.</h2><div class="wc-act"><a class="hbtn white" href={site.cta.href}>{site.cta.label}</a><a class="hlink" href={`tel:${c.tel}`}>{c.phone}</a></div></div></section>
+</Page>

@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'; import Faq from '../../components/Faq.astro'; import Closing from '../../components/Closing.astro'; import site from '../../../site.config';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`Questions about cost, timing and permits | ${site.brand.name}`} description="Visit fees, upkeep contracts, start dates, permits, HOA approval and what happens if something is not right." schema={[ld]}>
+  <section class="wrap page-top ask" style="padding-bottom:clamp(64px,8vw,112px)"><div><h1 style="font-size:clamp(2rem,1.4rem + 2vw,3.1rem)">Questions people ask us</h1><p class="lede">Something else? Call <a href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>.</p></div><Faq items={site.faq} /></section>
+  <Closing />
+</Base>

@@ -1,0 +1,33 @@
+---
+import { site, x } from '../lib/site';
+const e = site.estimator!;
+const first = e.jobs[0];
+---
+<form class="est" data-est data-cfg={JSON.stringify(e)} data-q={JSON.stringify(x.estimatorQuestions)} data-form={JSON.stringify(x.estimatorToForm)} data-href={site.cta.href}>
+  <div>
+    <fieldset><legend>What is the job?</legend><div class="opts">{e.jobs.map((j) => <label class="opt"><input type="radio" name="job" value={j.id} checked={j === first} autocomplete="off" /><span>{j.label}</span></label>)}</div></fieldset>
+    {e.jobs.filter((j) => j.unit).map((j) => <div data-unit={j.id} hidden style="margin-bottom:1.6rem"><label class="est-l" for={`u-${j.id}`}><span>{j.unit!.label}</span><output class="num" for={`u-${j.id}`}>{j.unit!.start}</output></label><input type="range" id={`u-${j.id}`} min={j.unit!.min} max={j.unit!.max} value={j.unit!.start} autocomplete="off" /></div>)}
+    {e.factors.map((f) => <fieldset data-factor={f.id} hidden={!x.estimatorQuestions[first.id].includes(f.id)}><legend>{f.label}</legend><div class="opts">{f.options.map((o, i) => <label class="opt"><input type="radio" name={f.id} value={o.value} checked={i === 0} autocomplete="off" /><span>{o.label}</span></label>)}</div></fieldset>)}
+  </div>
+  <div class="est-out"><h3 data-name>{first.label}</h3><p class="est-price" data-price aria-live="polite"></p><p data-note></p><p class="sample">{e.disclaimer}</p><button class="btn btn-main">Attach this to my request</button></div>
+</form>
+<script>
+  import { estimate, usd } from '@core/lib/estimate';
+  import { attach } from '../lib/attach';
+  const f = document.querySelector<HTMLFormElement>('[data-est]')!, cfg = JSON.parse(f.dataset.cfg!), qs = JSON.parse(f.dataset.q!), map = JSON.parse(f.dataset.form!);
+  const $ = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
+  const want = new URLSearchParams(location.search).get('job'); const w = want && f.querySelector<HTMLInputElement>(`input[name=job][value="${CSS.escape(want)}"]`); if (w) w.checked = true;
+  function run() {
+    const d = new FormData(f), id = d.get('job') as string, job = cfg.jobs.find((j: any) => j.id === id), slider = f.querySelector<HTMLInputElement>(`#u-${id}`), n = Number(slider?.value ?? 0);
+    f.querySelectorAll<HTMLElement>('[data-unit]').forEach((u) => { u.hidden = u.dataset.unit !== id; });
+    f.querySelectorAll<HTMLElement>('[data-factor]').forEach((u) => { u.hidden = !qs[id].includes(u.dataset.factor); });
+    if (slider) slider.parentElement!.querySelector('output')!.textContent = String(n);
+    const picks = Object.fromEntries(qs[id].map((q: string) => [q, d.get(q) as string]));
+    const r = estimate(cfg, id, n, picks), price = `${usd(r.low)} to ${usd(r.high)}`;
+    $('[data-name]').textContent = slider ? `${job.label}: ${n}` : job.label; $('[data-price]').textContent = price; $('[data-note]').textContent = job.note ?? '';
+    const said = qs[id].map((q: string) => { const x = cfg.factors.find((y: any) => y.id === q); return `${x.label.replace(/\?$/, '')}: ${x.options.find((o: any) => o.value === picks[q]).label.toLowerCase()}`; }).join('. ');
+    const fill = { ...map[id], ...(id === 'ev' && { distance: picks.run }), ...(id === 'recessed' && { above: picks.ceiling }) };
+    return { title: `Your price guide is attached: ${price}`, text: `Price guide: ${job.label.replace(/\b[A-Z][a-z]/g, (w: string) => w.toLowerCase())}${slider ? ` x ${n}` : ''}. ${said}. Range shown: ${price}.`, fill };
+  }
+  f.addEventListener('input', run); f.addEventListener('submit', (e) => { e.preventDefault(); attach(run(), f.dataset.href!); }); run();
+</script>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Review from '../../components/Review.astro';
+import Cta from '../../components/Cta.astro';
+import { crumbs } from '@core/lib/schema';
+import { site, x, photos, name, city, region, tel, phone } from '../../lib/site';
+export const getStaticPaths = () => site.areas.map((a) => ({ params: { slug: a.slug } }));
+const a = site.areas.find((o) => o.slug === Astro.params.slug)!, d = x.areaDetails[a.slug];
+const review = site.reviews.find((r) => r.place === a.name), job = x.projects.find((p: any) => p.place === a.name);
+---
+<Base title={`Electrician in ${a.name}, ${region} | ${name}`} description={`Electrical work in ${a.name}: ${d.jobs[0].toLowerCase()}, and more. Who issues the permit, and what to check first.`} schema={[crumbs(site, [['Home', '/'], ['Areas', '/areas/'], [a.name, `/areas/${a.slug}/`]])]}>
+  <section class="phead"><div class="wrap"><Crumbs items={[['Areas', '/areas/']]} here={a.name} /><div class="two wide-r"><div class="stack"><h1>Electrician in {a.name}</h1><p class="lead">{d.homes}</p><div class="btns"><a class="btn btn-main" href={`/quote/?zip=${a.zips[0]}`}>{site.cta.label}</a><a class="btn btn-line" href={tel}>Call {phone}</a></div></div><Photo photos={photos} id={d.image} sizes="(min-width:900px) 660px, 92vw" priority /></div></div></section>
+  <section class="sec-tight grey"><div class="wrap two"><div><h2 style="margin-bottom:1rem">What we get called for here</h2><ul class="ticks">{d.jobs.map((j: string) => <li>{j}</li>)}</ul></div><div class="stack"><h2>Permits in {a.name}</h2><p>{d.permit}</p><h3 style="margin-top:.75rem">Worth checking first</h3><p>{d.tip}</p><p class="muted">ZIP codes: <span class="num">{a.zips.join(', ')}</span></p></div></div></section>
+  {(review || job) && <section class="sec-tight"><div class={`wrap two${job && review ? "" : " wide-r"}`}>{!job && <h2>From {a.name}</h2>}{job && <a class="job" href={`/projects/${job.slug}/`}><Photo photos={photos} id={job.image} sizes="(min-width:900px) 580px, 92vw" /><span><strong>{job.title}</strong><span class="muted">{job.ask}</span></span></a>}{review && <div>{job && <h2>From {a.name}</h2>}{site.demo && <p class="sample" style="margin:0 0 1rem">Sample review</p>}<Review r={review} /></div>}</div></section>}
+  <section class="sec-tight" style="padding-top:0"><div class="wrap"><h2 style="font-size:1.6rem;margin:1rem 0 .5rem">Other areas around {city}</h2><ul class="alist">{site.areas.filter((o) => o !== a).map((o) => <li><a href={`/areas/${o.slug}/`}>{o.name}</a></li>)}</ul></div></section>
+  <Cta title={`Got a job in ${a.name}?`} body="Tell us what it is and we will call you back." />
+</Base>

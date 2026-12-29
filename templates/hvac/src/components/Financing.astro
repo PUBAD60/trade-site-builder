@@ -1,0 +1,24 @@
+---
+/** Renders ONLY when payment, APR, number of payments, total of payments and lender are all present and add up.
+ *  A monthly figure is never shown without the total and the repayment period at the same size. */
+import site from '../../site.config';
+import { usd } from '@core/lib/estimate';
+const f = site.extra!.financing;
+const has = f && [f.amount, f.apr, f.payments, f.monthly, f.total].every((n) => typeof n === 'number' && n > 0) && f.lender;
+if (has && Math.abs(f.monthly * f.payments + (f.down ?? 0) - f.total) > Math.max(2, f.total * 0.002)) throw new Error('site.config financing: total must equal monthly x payments (plus any down payment)');
+const cents = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+---
+{has && <div class="fin">
+  <p>Example for a {usd(f.amount)} system{f.down ? ` with ${usd(f.down)} down` : ', nothing down'}</p>
+  <dl><div><dt>Each month</dt><dd>{cents(f.monthly)}</dd></div><div><dt>Number of payments</dt><dd>{f.payments} months</dd></div><div><dt>Total of payments</dt><dd>{cents(f.total)}</dd></div><div><dt>APR</dt><dd>{f.apr}%</dd></div></dl>
+  <p class="small muted">Credit from {f.lender}. {f.note} {site.demo && 'These terms are sample figures.'}</p>
+</div>}
+<style>
+  .fin{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);padding:clamp(24px,3vw,40px);display:grid;gap:22px}
+  :global(.fill) .fin{background:var(--bg)}
+  dl{display:grid;grid-template-columns:repeat(4,auto);gap:20px var(--gap)}
+  dt{color:var(--muted);font-size:1rem}
+  dd{font:700 clamp(1.35rem,1.1rem + 1vw,1.9rem)/1.2 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+  .fin .muted{color:var(--muted)}
+  @media (max-width:860px){dl{grid-template-columns:1fr 1fr}}
+</style>

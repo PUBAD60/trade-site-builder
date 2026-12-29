@@ -1,0 +1,10 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Phone from '../components/Phone.astro';
+const c = site.contact;
+---
+<Base title={`Contact | ${site.brand.name}`} description={`Call ${c.phone}, email or send a request. Opening hours and where to find us.`} trail={[['Contact', '/contact/']]}>
+  <section class="wrap ct"><div><h1>Talk to a person.</h1><p class="lead">Calls are quickest for anything urgent. For a quote, the form gives us what we need.</p><div class="btns"><a class="btn" href={`tel:${c.tel}`}><Phone />{c.phone}</a><a class="btn line" href="/quote/">{site.cta.label}</a></div><p style="margin-top:22px"><a class="go" href={`mailto:${c.email}`}>{c.email}</a></p></div>
+    <div class="sheet"><h2>Hours</h2><dl>{c.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>{c.street && <p>{c.street}, {c.city}, {c.region} {c.postal}</p>}</div></section>
+  <section class="sec"><div class="wrap two top"><div><h2>Do we come to you?</h2><p class="lead" style="margin-top:14px">We are based in {c.city}, {c.region}. Put your ZIP code in the quote form and we will confirm we cover it.</p></div><div class="btns"><a class="btn" href="/quote/">{site.cta.label}</a></div></div></section>
+</Base>
+<style>.ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;padding-block:clamp(20px,3vw,40px) var(--sec)}.ct .lead{margin-block:20px 28px}.sheet{display:grid;gap:18px}.sheet h2{font-size:1.6rem}dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}dd{font-weight:600;text-align:right}@media (max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}</style>

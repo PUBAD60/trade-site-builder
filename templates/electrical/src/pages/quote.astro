@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import { name, tel, phone, x } from '../lib/site';
+---
+<Base title={`Get a quote | ${name}`} description="Tell us about the electrical job in a few taps. One question at a time, contact details last." >
+  <section class="phead"><div class="wrap two wide-r"><div class="stack"><h1>Tell us about the job</h1><p class="lead">One question at a time. Most people finish in about two minutes.</p><ul class="ticks" style="width:100%"><li>We call you back during working hours</li><li>Quote visits for planned work are free</li><li>Repair visits are {x.visitFee}, and that {x.visitFeeNote}</li></ul><p>Rather talk? <a href={tel}><strong>{phone}</strong></a></p></div><QuoteBlock /></div></section>
+</Base>

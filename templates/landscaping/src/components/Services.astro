@@ -1,0 +1,15 @@
+---
+import Pic from './Pic.astro';
+import { services } from '../lib';
+const { items = services, brief = false } = Astro.props;
+---
+<div class="svc" data-svc>
+  <ul class="svc-list">{items.map((s: any) => <li><a href={`/services/${s.slug}/`}><span class="thumb"><Pic id={s.image} sizes="84px" alt="" /></span><b>{s.name}</b>{!brief && <em>{s.price}</em>}<span>{s.short}</span></a></li>)}</ul>
+  <div class="svc-pics" aria-hidden="true">{items.map((s: any, i: number) => <Pic id={s.image} sizes="(min-width: 900px) 60vw, 1px" alt="" class={i === 0 ? 'on' : ''} />)}</div>
+</div>
+<script>
+  document.querySelectorAll('[data-svc]').forEach((r) => {
+    const pics = r.querySelectorAll('.svc-pics picture');
+    r.querySelectorAll('.svc-list a').forEach((a, i) => ['pointerenter', 'focus'].forEach((e) => a.addEventListener(e, () => pics.forEach((p, k) => p.classList.toggle('on', k === i)))));
+  });
+</script>

@@ -1,0 +1,8 @@
+---
+/** One line-icon set: 32 grid, 2 px stroke, round ends. Add a drawing here, then name it in site.config.ts. */
+import { icons } from '../content/icons';
+interface Props { name?: string }
+const { name = 'leak' } = Astro.props;
+const d = icons;
+---
+<svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={d[name] ?? d.leak} />

@@ -1,0 +1,468 @@
+{
+ "hero": {
+  "alt": "White lap-sided house with slate window casings and flowers on the sills",
+  "width": 2000,
+  "height": 766,
+  "color": "rgb(232 232 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "page": "https://unsplash.com/photos/9hCoIC4qkRc",
+  "author": "@steinart"
+ },
+ "bluehouse": {
+  "alt": "Blue-gray two-story house with white double-hung windows and a yellow front door",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(168 184 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/vbuR2ahidq0",
+  "author": "@rstar50"
+ },
+ "farmhouse": {
+  "alt": "White farmhouse with dark shutters and double-hung windows",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/iAnpbETyLO0",
+  "author": "@rstar50"
+ },
+ "greyhouse": {
+  "alt": "Gray lap-sided house with tall dark-framed casement windows and white trim",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/CO052Aw0Z54",
+  "author": "@willhaddock"
+ },
+ "twowalls": {
+  "alt": "A tall double-hung window on red siding beside a wide gridded window on green siding",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(88 120 120)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/--VYqNpE-Ro",
+  "author": "@ele1010"
+ },
+ "livingroom": {
+  "alt": "Living room with two picture windows and a black glazed door standing open to the woods",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/nL2CbhdingE",
+  "author": "@claybanks"
+ },
+ "sidinghouse": {
+  "alt": "Tan two-story house with a front porch and shuttered windows",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(40 56 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/KP6jM2TUz1g",
+  "author": "@rstar50"
+ },
+ "porchhouse": {
+  "alt": "Dark cottage with a timber porch and white-framed front windows",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(40 40 40)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/LUdiEvMAyQ8",
+  "author": "@rstar50"
+ },
+ "talllight": {
+  "alt": "Tall white-framed windows filling a wall, with snow and pines outside",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/olbACVWiIgo",
+  "author": "@francotheshooter"
+ },
+ "picturewall": {
+  "alt": "Wide picture window between two casement windows above a white sofa, with evergreens outside",
+  "width": 2400,
+  "height": 1600,
+  "color": "rgb(152 152 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2400
+  ],
+  "page": "https://unsplash.com/photos/0zSTCagno1I",
+  "author": "@francotheshooter"
+ },
+ "bigroom": {
+  "alt": "White living room with black-framed windows on two walls",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/yQvGZRrnk30",
+  "author": "@goodlifeconstruction"
+ },
+ "livingpair": {
+  "alt": "Living room with a pair of black-framed windows looking onto a green bank",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(168 168 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/7pvC_d2iXSE",
+  "author": "@claybanks"
+ },
+ "kitchenhung": {
+  "alt": "Pair of white double-hung windows over a kitchen sink with fall trees outside",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/KMcOLSZuTe0",
+  "author": "@greg_rosenke"
+ },
+ "casementsink": {
+  "alt": "Pair of white casement windows with grids above a kitchen sink",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(104 104 104)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/BKhCfWgiecQ",
+  "author": "@suchasthis"
+ },
+ "kitchenblue": {
+  "alt": "Double-hung window above a farmhouse sink in a blue kitchen",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(120 104 88)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/IIy2d0-0Ueg",
+  "author": "@claybanks"
+ },
+ "kitchenblack": {
+  "alt": "Black three-part window above a white kitchen counter",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(168 168 168)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/J9o4fBedgqY",
+  "author": "@goodlifeconstruction"
+ },
+ "kitchenwide": {
+  "alt": "Wide, low window running above a kitchen counter",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/BmqCwvRKAks",
+  "author": "@zacgudakov"
+ },
+ "seatdetail": {
+  "alt": "Cushions on a built-in window seat below a white-framed window",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/o9Xg8jqIQ8k",
+  "author": "@francotheshooter"
+ },
+ "windowseat": {
+  "alt": "Window seat with cushions under a three-part gridded window",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(120 104 88)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/Fd9tUmRBJzk",
+  "author": "@robwingate"
+ },
+ "patiowood": {
+  "alt": "Wood-framed sliding glass doors across a living room, with bare trees outside",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 168 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/A9DmoCgM5iw",
+  "author": "@claybanks"
+ },
+ "patioblack": {
+  "alt": "Wide black sliding patio door open to a dining room",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/LCzQE5dOGrk",
+  "author": "@___atmos"
+ },
+ "entrywood": {
+  "alt": "Covered entry with a wood front door and black-framed windows",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/MUiv6OcHoto",
+  "author": "@goodlifeconstruction"
+ },
+ "entryglass": {
+  "alt": "Wood entry door beside large glass panels and stone steps",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/y8pxowXGKTE",
+  "author": "@3dottawa"
+ },
+ "entrybrick": {
+  "alt": "Pale gray entry door centered in a brick house between tall sash windows",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(40 40 40)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/fHYztTcPZvU",
+  "author": "@sonance"
+ },
+ "tools": {
+  "alt": "Hammer and hand tools resting on the sill of an old wooden window during repair",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/1j0NFW5fZUI",
+  "author": "@anniespratt"
+ },
+ "moisture": {
+  "alt": "Condensation on the panes of an old window",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(120 136 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/9EyiD1RRYRs",
+  "author": "@ozgut"
+ },
+ "install": {
+  "alt": "New window units set in an opening with sealing tape still showing around the frame",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(72 72 72)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/E8fXT092H5o",
+  "author": "@fabiankleiser"
+ },
+ "oldpaint": {
+  "alt": "Old painted window with worn wood and small panes",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(88 88 88)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/awFiJ8yQLSQ",
+  "author": "@nickruss"
+ },
+ "herophone": {
+  "alt": "White lap-sided house with slate window casings and flowers on the sills",
+  "width": 1200,
+  "height": 480,
+  "color": "rgb(232 232 232)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "page": "https://unsplash.com/photos/9hCoIC4qkRc",
+  "author": "@steinart"
+ },
+ "nightcorner": {
+  "alt": "Pair of white double-hung windows at the corner of a sided house at dusk",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(40 56 72)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/xktaUxeTocM",
+  "author": "@dotnny"
+ },
+ "skyline": {
+  "alt": "Minneapolis skyline seen over neighborhood rooftops",
+  "width": 1600,
+  "height": 900,
+  "color": "rgb(72 120 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/qDOF_Xh-2no",
+  "author": "@sratnam"
+ },
+ "oldhouse": {
+  "alt": "Weathered house with old double-hung windows and vines",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://unsplash.com/photos/GS1Oo-alvOw",
+  "author": "@cbischoff"
+ },
+ "greatroom": {
+  "alt": "White room with tall black-framed windows and glass doors under a pitched ceiling, a wood stove beside them",
+  "width": 2400,
+  "height": 1600,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2400
+  ],
+  "page": "https://unsplash.com/photos/NFz1Up96P8E",
+  "author": "@claybanks"
+ }
+}

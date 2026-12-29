@@ -1,0 +1,24 @@
+---
+/** Flat line drawing: how a transfer switch keeps the street and the generator apart. */
+---
+<figure class="tf" style="margin:0">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Diagram. Power from the street and power from a generator both reach a transfer switch. Only one can connect at a time. The switch feeds the chosen circuits: fridge, furnace, sump pump and lights.">
+    <style>.tf-w{fill:none;stroke-width:4;stroke-linecap:round}.tf-t{font:600 17px var(--font-body);fill:var(--ink)}.tf-b{fill:var(--bg);stroke:var(--ink);stroke-width:2}</style>
+    <path class="tf-w tf-a" d="M150 72H262" /><path class="tf-w tf-g" d="M150 228H262" /><path class="tf-w" d="M378 150H440M440 54V246M440 54h24M440 118h24M440 182h24M440 246h24" style="stroke:var(--primary)" />
+    <rect class="tf-b" x="10" y="40" width="140" height="64" rx="6" /><text class="tf-t" x="80" y="78" text-anchor="middle">Street</text>
+    <rect class="tf-b" x="10" y="196" width="140" height="64" rx="6" /><text class="tf-t" x="80" y="234" text-anchor="middle">Generator</text>
+    <rect x="252" y="40" width="136" height="220" rx="8" style="fill:color-mix(in srgb,var(--ink) 13%,var(--bg));stroke:var(--ink)" stroke-width="2" />
+    <circle cx="278" cy="72" r="7" style="fill:var(--ink)" /><circle cx="278" cy="228" r="7" style="fill:var(--ink)" /><circle cx="360" cy="150" r="7" style="fill:var(--ink)" />
+    <line class="tf-arm" x1="360" y1="150" x2="278" y2="72" stroke-width="9" stroke-linecap="round" style="stroke:var(--primary)" />
+    {['Fridge', 'Furnace', 'Sump pump', 'Lights'].map((l, i) => <><rect class="tf-b" x="464" y={30 + i * 64} width="160" height="48" rx="6" /><text class="tf-t" x="544" y={60 + i * 64} text-anchor="middle">{l}</text></>)}
+  </svg>
+  <div class="btns" style="margin-top:1.25rem"><button type="button" class="btn btn-main" data-tf>Cut the street power</button></div>
+</figure>
+<style>
+  @media(max-width:640px){.tf .tf-t{font-size:24px}}.tf svg{display:block;width:100%;height:auto}.tf .tf-a{stroke:var(--primary)}.tf .tf-g{stroke:color-mix(in srgb,var(--ink) 26%,var(--bg))}
+  .tf .tf-arm{transform-origin:360px 150px;transition:transform .25s var(--ease)}
+  .tf[data-out] .tf-arm{transform:rotate(-87deg)}.tf[data-out] .tf-a{stroke:color-mix(in srgb,var(--ink) 26%,var(--bg));stroke-dasharray:2 10}.tf[data-out] .tf-g{stroke:var(--primary)}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.tf').forEach((f) => { const b = f.querySelector<HTMLButtonElement>('[data-tf]')!; b.addEventListener('click', () => { const out = f.toggleAttribute('data-out'); b.textContent = out ? 'Bring the street power back' : 'Cut the street power'; }); });
+</script>

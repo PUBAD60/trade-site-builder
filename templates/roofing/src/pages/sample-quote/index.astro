@@ -1,0 +1,14 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Band from '../../components/Band.astro'; import SampleQuote from '../../components/SampleQuote.astro';
+const lay = site.extra!.visual.layers, q = site.extra!.sampleQuote;
+const rows = [...q.lines.map((l: any) => ({ name: l.name, text: l.text ?? lay.find((x: any) => x.id === l.layer)?.text })), { name: q.decking.name, text: lay.find((x: any) => x.id === 'decking')?.text }];
+---
+<Base title="Sample roof quote, explained" description="A full sample roofing quote with every line, plus what to ask when another roofer leaves one out." crumbs={[['Sample quote', '/sample-quote/']]}>
+  <Title title="A full roof quote, with nothing folded away" lede="Use it to check ours, or anyone else’s. If a line is missing, ask whether it is included or forgotten." />
+  <section class="wrap end sheet-w"><SampleQuote /></section>
+  <section class="sec sec-tint"><div class="wrap two two-57"><div><h2>What each line means</h2><p class="lede sub">The roof layers are on the 3D house too, where you can lift each one.</p><p class="sub"><a class="go" href="/see-your-roof/">Open the 3D house</a></p></div><dl class="rows">{rows.map((l: any) => <div><dt><b>{l.name}</b></dt><dd class="muted">{l.text}</dd></div>)}</dl></div></section>
+  <section class="sec"><div class="wrap two two-57"><h2>Six questions for any roofer</h2><ul class="ticks"><li>Is the old roof coming off completely?</li><li>Is the flashing new, or reused?</li><li>What do you charge per sheet of decking, and will I see photos first?</li><li>Who is on my roof: your crew or a subcontractor?</li><li>Can your insurance agent send me the certificates directly?</li><li>When is each payment due?</li></ul></div></section>
+  <Band />
+</Base>
+<style>.end{padding-bottom:var(--sec)}.sub{margin-top:18px}.sheet-w>:global(*){max-width:980px}dl div{padding:16px 0}</style>

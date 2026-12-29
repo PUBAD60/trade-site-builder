@@ -1,0 +1,18 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Range from '../components/Range.astro'; import RepairSheet from '../components/RepairSheet.astro'; import Close from '../components/Close.astro'; import { usd } from '@core/lib/estimate';
+const x = site.extra!;
+const table = (s: string) => x.repairs.filter((r: any) => r.system === s || (s === 'heat' && r.system === 'both'));
+---
+<Base title={`Heating and cooling prices in ${site.contact.city} | ${site.brand.name}`} description={`Visit fee, repair price ranges, tune-ups and installed price ranges for new systems in ${site.contact.city}. No contact details needed.`} trail={[['Pricing', '/pricing/']]}>
+  <section class="wrap pagehead"><h1>Our prices, out in the open.</h1><p class="lead">Ranges for the usual jobs. You get one exact figure in writing before any work starts.{site.demo && ' Every price on this sample site is an example.'}</p>
+    <dl class="fees"><div><dt>Weekday visit</dt><dd class="display">{usd(x.fees.visit)}</dd></div><div><dt>After hours</dt><dd class="display">{usd(x.fees.afterHours)}</dd></div><div><dt>Tune-up</dt><dd class="display">{usd(x.fees.tuneUp)}</dd></div><div><dt>New system quote</dt><dd class="display">Free</dd></div></dl></section>
+  <section class="sec fill" id="repairs"><div class="wrap"><div class="head"><h2>Repairs</h2><p class="lead">Part and labor together.</p></div><div class="two top">
+    {[['ac', 'Cooling'], ['heat', 'Heating and controls']].map(([s, l]) => <table class="table"><caption><h3>{l}</h3></caption><thead><tr><th scope="col">Part</th><th scope="col">Usual range</th></tr></thead><tbody>{table(s).map((r: any) => <tr><th scope="row">{r.part}<small>{r.plain}</small></th><td>{usd(r.low)} to {usd(r.high)}</td></tr>)}</tbody></table>)}
+  </div></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>How that turns into your bill</h2></div><RepairSheet /></div></section>
+  <Range title="New systems" lead="Good, better and best, side by side. We confirm after a home visit." />
+  <section class="sec fill"><div class="wrap two top"><div><h2>What moves the price.</h2><p class="lead">If a quote is far above or below the others, one of these is usually why.</p></div>
+    <dl class="rows">{[['Ducts', 'Sealing or replacing runs is separate work. A quote that skips them may not mention it.'], ['Electrical', 'A heat pump may need its own circuit, or room the panel does not have.'], ['Access', 'Attics, crawl spaces and tight closets take longer.'], ['The old system', 'Removing it, recovering the refrigerant and closing an old flue all cost something.'], ['After hours', `Urgent visits at night, on weekends and on holidays are ${usd(x.fees.afterHours)}. That comes off the bill too if we do the repair.`]].map(([a, b]) => <div><dt>{a}</dt><dd class="muted">{b}</dd></div>)}</dl></div></section>
+  <Close title="Want one figure, not a range?" text={`That takes a visit. ${usd(x.fees.visit)} for a repair, free for a new system.`} />
+</Base>
+<style>.fees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(36px,4vw,60px);padding-top:28px;border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}.fees dt{color:var(--muted)}.fees dd{font-size:clamp(2rem,1.3rem + 2.4vw,3.3rem)}caption{text-align:left;padding-bottom:18px}.rows dt{font-weight:600}.two .lead{margin-top:16px}@media (max-width:720px){.fees{grid-template-columns:1fr 1fr}}</style>

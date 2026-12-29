@@ -1,0 +1,19 @@
+import type { Area } from '../../../core/lib/config.ts';
+export interface AreaPage extends Area { houses: string; means: [string, string][]; tip: string }
+export const areas: AreaPage[] = [
+  { slug: 'seminole-heights', name: 'Seminole Heights', zips: ['33603', '33604', '33610'], note: 'Raised bungalows, old oaks',
+    houses: 'A lot of the homes here are wood-frame bungalows from the 1910s to the 1940s, set up on piers with open space below.',
+    means: [['Under the floor', 'Open piers let animals and roaches live right below you. We check the crawl space covers, vents and pipe holes on every first visit.'], ['Old wood', 'Original siding, porches and window frames are what drywood termites like. A yearly look is worth more than a one-time spray.'], ['Oak branches', 'Limbs touching the roof are a road for roof rats. Trimming them back often does more than traps.']], tip: 'If you are restoring, call us while the walls are open. It is the easiest time to close gaps.' },
+  { slug: 'south-tampa', name: 'South Tampa', zips: ['33606', '33609', '33611', '33616', '33629'], note: 'Close lots, water nearby',
+    houses: 'Older block and wood homes sit beside tall new builds, often a few feet apart and never far from the bay.',
+    means: [['Neighbors matter', 'On close lots, rats and roaches use fences and shared hedges. We look at the boundary as well as your wall.'], ['Teardowns next door', 'Construction pushes rodents to the next house along. If a lot near you is being cleared, have the roof edge checked.'], ['Water', 'Salt marsh mosquitoes fly in from miles away. Yard treatment helps, but it will not stop all of them.']], tip: 'Townhouse or condo? Ask your association what it already pays for before you buy a plan.' },
+  { slug: 'carrollwood', name: 'Carrollwood', zips: ['33618', '33624', '33625'], note: 'Lakes, mature yards',
+    houses: 'Mostly block homes from the 1960s to the 1990s, with big trees, screened pools and small lakes between the streets.',
+    means: [['Lakes and ponds', 'We keep treatment back from the water line and concentrate on shade and containers.'], ['Attics', 'Older roof vents and soffit joints open up with age. That is the first place we look for rats and squirrels.'], ['Pool cages', 'Paper wasps like the corners of a screen frame. Check before the first swim of spring.']], tip: 'Citrus and palms drop fruit that feeds rats. Pick it up weekly and the attic gets quieter.' },
+  { slug: 'brandon', name: 'Brandon', zips: ['33510', '33511'], note: 'Slab homes, family yards',
+    houses: 'Most houses are block or frame on a concrete slab, from the 1970s on, with fenced yards and an attached garage.',
+    means: [['The slab edge', 'Subterranean termites come up at the slab edge and around pipes. Keep mulch a few inches below the siding so tubes are easy to see.'], ['The garage', 'A worn bottom seal lets in roaches, mice and spiders together. It is a cheap fix.'], ['Lawns', 'Fire ants rebuild after heavy rain. Plans from every other month include the mounds.']], tip: 'Check the seal under the garage door at night with the light on. If you see light, so do they.' },
+  { slug: 'riverview', name: 'Riverview', zips: ['33569', '33578', '33579'], note: 'Newer homes, open land',
+    houses: 'Many streets are recent subdivisions built on former farmland, with retention ponds and new planting.',
+    means: [['New is not sealed', 'Pipe and cable holes in new homes are often left open behind the cover plate. We check them on the first visit.'], ['Disturbed soil', 'Fire ants arrive with new sod and move fast through bare ground.'], ['Your builder', 'Many new homes come with a termite treatment and paperwork. Find it before you pay for another one.']], tip: 'Keep the builder termite certificate with your closing papers. Cover can lapse if a yearly check is missed.' },
+];

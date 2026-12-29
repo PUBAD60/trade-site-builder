@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import GoogleRating from '@core/components/GoogleRating.astro'; import Picker from '../components/Picker.astro'; import YardPeek from '../components/YardPeek.astro'; import Quotes from '../components/Quotes.astro'; import Faq from '../components/Faq.astro'; import Closing from '../components/Closing.astro'; import AreaMap from '@core/components/AreaMap.astro'; import Icon from '../components/Icon.astro';
+import Sign from '@core/components/Sign.astro';
+import site from '../../site.config'; import { photos, services, fill } from '../lib';
+const c = site.contact, x = site.extra!, L = x.lead, p = site.trust.proof, set = (id: string, ext: string) => photos[id].widths.map((w: number) => `/photos/${id}-${w}.${ext} ${w}w`).join(', ');
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1), address = [c.street, `${c.city}, ${c.region} ${c.postal ?? ''}`.trim()].filter(Boolean).join(', ');
+const facts = [
+  p?.rating && ['google', `${p.rating.toFixed(1)} on Google`, `from ${p.count} reviews`], L.since && ['clock', `Since ${L.since}`, `working in and around ${c.city}`],
+  ...((x.proof ?? []) as any[]).map((v, i) => [['shield', 'tool', 'calendar', 'text'][i % 4], v.title, v.text]),
+  ['pin', `Based in ${c.city}`, [c.street, c.postal].filter(Boolean).join(', ') || L.state], c.hours[0] && ['clock', c.hours[0].days, c.hours[0].time], ['phone', 'Call or text', c.phone],
+].filter(Boolean) as string[][];
+---
+<Base title={`${cap(L.nouns)} in ${c.city}, ${c.region} | ${site.brand.name}`} description={`${site.brand.name} in ${c.city}, ${L.state}. ${services.slice(0, 5).map((s) => s.name).join(', ')}. Call or text ${c.phone}.`}>
+  <section class="hero">
+    <div class="wrap hero-top"><div><GoogleRating site={site} /><h1>{fill(x.hero.title)}</h1></div><div class="hero-side"><p>{x.hero.text}</p><div class="hero-act"><a class="btn" href={`tel:${c.tel}`}><Icon name="phone" size={20} />Call {c.phone}</a><a class="btn btn-soft" href={`sms:${c.tel}`}><Icon name="text" size={20} />Text a photo</a></div></div></div>
+    <div class="hero-pic"><picture>
+      <source media="(max-width: 700px)" type="image/avif" srcset={set('hero-tall', 'avif')} sizes="100vw" /><source media="(max-width: 700px)" type="image/webp" srcset={set('hero-tall', 'webp')} sizes="100vw" />
+      <source type="image/avif" srcset={set('hero', 'avif')} sizes="100vw" />
+      <img src={`/photos/hero-${photos.hero.widths[1]}.webp`} srcset={set('hero', 'webp')} sizes="100vw" width={photos.hero.width} height={photos.hero.height} alt={photos.hero.alt} fetchpriority="high" />
+    </picture></div>
+    <div class="cut"><Picker /></div>
+  </section>
+
+  <section class="wrap facts" aria-label="About us in short"><dl data-n={Math.min(4, facts.length)}>{facts.slice(0, 4).map(([i, t, d]) => <div><dt><Sign name={i} size={26} />{t}</dt><dd><span style={i === 'phone' ? 'white-space:nowrap' : ''}>{d}</span></dd></div>)}</dl></section>
+
+  <section class="sec deep" id="yard"><div class="wrap"><div class="deep-head"><h2>{L.stone ? 'Try the stone before we set it' : 'Try ideas on a sample yard'}</h2><p>Pick a patio, plants, trees and lights. Turn it round, see it by day or at dusk, then send it to us so we know what you like.</p></div><YardPeek /></div></section>
+
+  {L.work.length === 1 && <section class="sec"><div class="wrap work-one"><div><h2>Our work</h2><p class="lede" style="margin-top:16px">{L.work[0].title || L.work[0].alt}. A photo of our own.</p></div><a class="rail-pic" href="/our-work/" aria-label={L.work[0].title || L.work[0].alt}><Pic id={L.work[0].id} sizes="(min-width: 900px) 780px, 92vw" /></a></div></section>}
+  {L.work.length > 1 && <section class="sec work-sec" data-rail>
+    <div class="wrap rail-head"><div><h2>Our work</h2><p class="lede">Every photo here is our own work.</p></div>{L.work.length > 2 && <div class="rail-btns"><button type="button" data-go="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-go="1" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>}</div>
+    <ul class="rail" data-track tabindex="0" aria-label="Our work, scroll sideways">{L.work.map((w: any) => <li><a class="rail-pic" href="/our-work/" aria-label={w.title || w.alt}><Pic id={w.id} sizes="(min-width: 700px) 400px, 80vw" /></a>{w.title && <h3>{w.title}</h3>}<p>{w.alt}</p></li>)}</ul>
+  </section>}
+
+  <section class="sec stone"><div class="wrap"><div class="head"><h2>What we do</h2><p class="lede">Each job lists the signs you will notice, what is involved and what changes the cost.</p></div>
+    <div class="halves" style={L.groups.length === 1 ? 'grid-template-columns:1fr' : ''}>{L.groups.map((g: any) => <div class="half"><Pic id={g.pic} sizes="(min-width: 900px) 640px, 100vw" /><div class="half-in"><h3>{g.title}</h3><p>{g.text}</p><ul>{services.filter((v) => g.sides.includes(v.side)).map((v) => <li><a href={`/services/${v.slug}/`}><span>{v.name}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>)}</ul></div></div>)}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap how">
+    <div class="how-pics"><Pic id={L.how[0]} sizes="(min-width: 900px) 30vw, 60vw" /><Pic id={L.how[1]} sizes="(min-width: 900px) 20vw, 40vw" /></div>
+    <div><h2>From first photo to tidy yard</h2><ol class="how-steps">
+      <li><h3>Send us a photo</h3><p>Show us the bed, the lawn or the wet spot, and tell us what bothers you about it.</p></li>
+      <li><h3>We look at the yard</h3><p>Slope, sun, soil and access change a job more than its size. Small jobs can often be talked through from photos. For bigger ones we come and see it.</p></li>
+      <li><h3>We do the work and clear up</h3><p>You know what is included before we start. Cuttings, spoil and packaging go when we do.</p></li>
+    </ol></div>
+  </div></section>
+
+  {p?.rating && <section class="sec stone"><div class="wrap"><div class="head"><h2>What customers say</h2></div><Quotes /></div></section>}
+
+  <section class="sec"><AreaMap site={site} /></section>
+
+  <section class="sec stone"><div class="wrap ask"><div><h2>Asked before most jobs</h2><p style="margin-top:14px"><a class="more" href="/faq/">All questions</a></p></div><Faq items={site.faq.slice(0, 5)} /></div></section>
+  <Closing />
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((r) => {
+    const t = r.querySelector<HTMLElement>('[data-track]')!, b = [...r.querySelectorAll<HTMLButtonElement>('[data-go]')]; if (!b.length) return;
+    const edge = () => { b[0].disabled = t.scrollLeft < 8; b[1].disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+    const step = () => (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft;
+    b.forEach((x) => x.addEventListener('click', () => t.scrollBy({ left: Number(x.dataset.go) * step() * (innerWidth > 1000 ? 2 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+    t.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
+  });
+</script>

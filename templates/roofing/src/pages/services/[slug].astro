@@ -1,0 +1,40 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro'; import Faq from '../../components/Faq.astro'; import Hail from '../../components/Hail.astro'; import RoofDay from '../../components/RoofDay.astro'; import Disclosure from '../../components/Disclosure.astro';
+import { details } from '../../data/services'; import { serviceSchema } from '@core/lib/schema';
+export const getStaticPaths = () => site.services.filter((s) => details[s.slug]).map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props, d = details[s.slug], c = site.contact, slug = s.slug, urgent = slug === 'emergency-tarp' || slug === 'leak-repair';
+---
+<Base title={`${s.name} in ${c.city}, ${c.region}`} description={`${s.short} ${s.price}. ${site.brand.name}, ${c.city}.`} image={`/photos/${s.image}-800.webp`} schema={[serviceSchema(site, s.name, s.short)]} crumbs={[['Services', '/services/'], [s.name, `/services/${slug}/`]]}>
+  <Title title={d.title} lede={d.lede} photo={(d.photo ?? s.image) as string}>
+    <div class="btns">{urgent ? <><a class="btn" href={`tel:${c.tel}`}>Call {c.phone}</a><a class="btn btn-line" href={`/quote/?job=${s.job}`}>Send details instead</a></> : <><a class="btn" href={`/quote/?job=${s.job}`}>{slug === 'storm-damage' || slug === 'roof-inspection' ? 'Book an inspection' : site.cta.label}</a>{slug === 'roof-replacement' ? <a class="btn btn-line" href="/cost/">See a price range</a> : <a class="btn btn-line" href={`tel:${c.tel}`}>Call {c.phone}</a>}</>}</div>
+    <p class="price num"><b>{s.price}</b></p>
+  </Title>
+  {slug === 'storm-damage' && <section class="wrap after"><Hail /></section>}
+  <section class="sec sec-tint"><div class="wrap two">
+    <div><h2>{d.signsTitle}</h2><ul class="ticks top">{d.signs.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>{d.priceTitle}</h2><ul class="rows plain top">{d.price.map((x) => <li>{x}</li>)}</ul></div>
+  </div></section>
+  <section class="sec"><div class:list={['wrap', d.second && 'two two-75']}>
+    <div><h2>{d.doTitle}</h2><ol class="steps">{d.steps.map(([t, x], i) => <li><i class="num">{i + 1}</i><div><h3>{t}</h3><p class="muted">{x}</p></div></li>)}</ol></div>
+    {d.second && <Pic id={d.second} sizes="(min-width:900px) 38vw, 100vw" class="photo side" />}
+  </div></section>
+  {slug === 'roof-replacement' && <div class="sec-tint"><RoofDay /></div>}
+  {slug === 'storm-damage' && <section class="wrap after"><Disclosure /></section>}
+  <section class:list={['sec', slug !== 'roof-replacement' && 'sec-tint']}><div class="wrap two">
+    <div><h2>{d.noTitle}</h2><ul class="ticks ticks-no top">{d.no.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>People also ask</h2><div class="top"><Faq items={d.faq.map((i) => site.faq[i]).filter(Boolean)} /></div></div>
+  </div></section>
+  <Band job={s.job} title={urgent ? 'Still dripping?' : undefined} text={urgent ? 'The phone is fastest. If you cannot talk right now, send the details and we will call you.' : undefined} />
+</Base>
+<style>
+  .top{margin-top:22px}.price{margin-top:22px;font-size:1.125rem}
+  .after{padding-bottom:var(--sec)}
+  .plain li{padding:12px 0}
+  .steps{display:grid;gap:26px 40px;margin-top:32px}
+  .steps li{display:grid;grid-template-columns:36px 1fr;gap:16px}
+  .steps i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-style:normal;font-weight:600}
+  .steps p{margin-top:4px}
+  :global(.side img){height:100%;max-height:620px}
+  @media (min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+</style>

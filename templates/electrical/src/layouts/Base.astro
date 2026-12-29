@@ -1,0 +1,50 @@
+---
+import Burger from '@core/components/Burger.astro';
+import '../styles/site.css';
+import { Font } from 'astro:assets';
+import Head from '@core/components/Head.astro';
+import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+import { site, x, tel, phone, name, city, region, licence } from '../lib/site';
+interface Props { title: string; description: string; image?: string; schema?: object[]; noindex?: boolean; bar?: boolean; urgent?: boolean }
+const { title, description, image = '/photos/hero-1200.webp', schema, noindex, bar = true, urgent } = Astro.props;
+const path = Astro.url.pathname;
+const on = (h: string) => (path.startsWith(h) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={title} description={description} image={image} schema={schema} noindex={noindex} /><Font cssVariable="--font-mono" /></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr"><div class="wrap hdr-in">
+    <Brand site={site} />
+    <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}</nav>
+    <div class="hdr-end"><a class="hdr-call" href={tel}>{phone}</a>
+    <a class="btn btn-main" href={site.cta.href}>{site.cta.label}</a></div>
+    <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav class="menu-panel" aria-label="Phone menu">
+      {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/emergency/">Emergency</a><a href="/areas/">Service areas</a><a href="/faq/">Questions</a><a href="/contact/">Contact</a><a href={tel}>Call {phone}</a>
+      <a class="btn btn-main" href={site.cta.href}>{site.cta.label}</a>
+    </nav></details>
+  </div></header>
+  <main id="main"><slot /></main>
+  <footer class="ftr on-dark"><div class="wrap">
+    <div class="ftr-grid">
+      <div class="stack" style="gap:.4rem"><Brand site={site} onDark /><p class="muted">Electricians for homes in {city} and nearby.</p>
+        <a class="ftr-big" href={tel}>{phone}</a><a class="ftr-big" style="font-size:1.1rem" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div>
+      <div><h2>Services</h2><ul>{site.services.map((s) => <li><a class="f" href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+      <div><h2>Company</h2><ul>{[['Emergency', '/emergency/'], ['Panel planner', '/panel-planner/'], ['Pricing', '/pricing/'], ['Our work', '/projects/'], ['Reviews', '/reviews/'], ['About', '/about/'], ['Questions', '/faq/'], ['Contact', '/contact/']].map(([l, h]) => <li><a class="f" href={h}>{l}</a></li>)}</ul></div>
+      <div><h2>Hours</h2><ul class="muted">{site.contact.hours.map((h) => <li>{h.days}<br /><span style="color:var(--on-dark)">{h.time}</span></li>)}</ul>{site.contact.emergency && <p class="muted" style="margin-top:.8rem">{site.contact.emergency}</p>}
+        <h2 style="margin-top:1.75rem">Areas</h2><ul>{site.areas.map((a) => <li><a class="f" href={`/areas/${a.slug}/`}>{a.name}</a></li>)}</ul></div>
+    </div>
+    <div class="ftr-end"><span>© {x.year} {name}, {city}, {region}</span>{licence.map((l) => <span>{l.label} {l.number}</span>)}{site.trust.insurer && <span>Insured by {site.trust.insurer}</span>}<a class="f" href="/privacy/">Privacy</a><a class="f" href="/terms/">Terms</a></div>
+    {site.demo && <p class="muted" style="margin-top:1rem"><strong style="color:var(--on-dark)">Sample site.</strong> {name} is a made-up business. Prices, reviews and projects are examples, and the photos are stock.</p>}
+  </div></footer>
+  {bar && <><PhoneBar site={site} urgent={urgent} /><Chat site={site} /></>}
+  <QuoteDialog />
+  <script>
+    const menu = document.querySelector<HTMLDetailsElement>('.menu');
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+    addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target as Node)) menu.open = false; });
+  </script>
+</body>
+</html>

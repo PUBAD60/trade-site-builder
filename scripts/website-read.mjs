@@ -1,0 +1,24 @@
+// Reads a business's own website with plain requests: words, photos, logo, email, Facebook link and colors. A site that refuses is left alone.
+import fs from 'node:fs';
+import sharp from 'sharp';
+import { savePhoto } from './lead/photo.mjs';
+const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) SitePreview/1.0', accept: 'text/html,*/*' };
+const get = (u, ms = 9000) => fetch(u, { headers: UA, redirect: 'follow', signal: AbortSignal.timeout(ms) });
+const text = (h) => h.replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<\/(p|h\d|li|div|br|tr)>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;/g, "'").replace(/&[a-z#0-9]+;/gi, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+
+export async function readWebsite(url, out, log = () => {}) {
+  fs.mkdirSync(out, { recursive: true });
+  const home = new URL(/^https?:/.test(url) ? url : `https://${url}`), none = (why) => { log(`website skipped: ${why}`); return { url: home.href, why, text: '', photos: [] }; };
+  if (/(^|\.)(facebook|instagram|yelp|google|linktr)\./.test(home.hostname)) return none('a social page, not a website');
+  let html; try { const r = await get(home); if (!r.ok) return none(`it answered ${r.status}`); html = await r.text(); if (/captcha|cf-chl|are you a robot|enable javascript and cookies/i.test(html.slice(0, 6000))) return none('it asks visitors to prove they are human'); home.href = r.url; } catch { return none('it did not answer'); }
+  const links = [...new Set([...html.matchAll(/href="([^"#]+)"/gi)].map((m) => { try { return new URL(m[1], home).href; } catch { return ''; } }))].filter((h) => { try { return new URL(h).hostname === home.hostname && /about|service|gallery|project|work|contact|area/i.test(new URL(h).pathname) && !/\.(jpe?g|png|webp|pdf|css|js|ico)$/i.test(new URL(h).pathname); } catch { return false; } }).slice(0, 5);
+  const pages = [html, ...(await Promise.all(links.map(async (l) => { try { const r = await get(l, 7000); return r.ok ? await r.text() : ''; } catch { return ''; } })))], all = pages.join('\n');
+  const imgs = [...all.matchAll(/<img\b[^>]*>/gi)].map((m) => { const at = (n) => m[0].match(new RegExp(`\\s${n}=["']([^"']+)`, 'i'))?.[1] ?? '', set = at('srcset') || at('data-srcset'), big = set.split(',').map((s) => s.trim().split(/\s+/)).sort((a, b) => parseInt(b[1] ?? 0) - parseInt(a[1] ?? 0))[0]?.[0]; let src = big || at('data-src') || at('src'); try { src = new URL(src.replace(/&amp;/g, '&'), home).href; } catch { src = ''; } return { src, tag: `${at('alt')} ${at('class')} ${at('id')} ${src}` }; }).filter((i) => /^https?:/.test(i.src));
+  const og = all.match(/<meta[^>]+og:image["'][^>]+content=["']([^"']+)/i)?.[1]; if (og) imgs.push({ src: og, tag: 'og' });
+  const uniq = [...new Map(imgs.map((i) => [i.src, i])).values()], logos = uniq.filter((i) => /logo|brand/i.test(i.tag)).slice(0, 2), rest = uniq.filter((i) => !logos.includes(i) && !/icon|badge|avatar|sprite|pixel|\.svg|\.gif/i.test(i.tag)).slice(0, 18);
+  const load = async (i, file, min) => { try { const r = await get(i.src, 9000); if (!r.ok) return null; const buf = Buffer.from(await r.arrayBuffer()), s = sharp(buf, { density: 300 }), m = await s.metadata(); if (Math.max(m.width, m.height) < min) return null; const o = file.endsWith('.png') ? await s.resize({ width: 1000, withoutEnlargement: true }).png().toFile(`${out}/${file}`) : await savePhoto(buf, `${out}/${file}`); return { file, width: o.width, height: o.height, from: 'their website' }; } catch { return null; } };
+  const [logo, ...photos] = await Promise.all([Promise.all(logos.map((l, i) => load(l, `logo${i + 1}.png`, 60))).then((l) => l.filter(Boolean)[0] ?? null), ...rest.map((p, i) => load(p, `w${i + 1}.jpg`, 700))]);
+  const colors = Object.entries((all.match(/#[0-9a-f]{6}\b/gi) ?? []).reduce((o, c) => { c = c.toLowerCase(); const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); if (Math.max(...v) - Math.min(...v) > 60) o[c] = (o[c] ?? 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 5).map((c) => c[0]);
+  const w = { url: home.href, title: html.match(/<title[^>]*>([^<]+)/i)?.[1]?.trim() ?? '', phones: [...new Set((all.match(/\(?\b\d{3}\)?[\s.\-\u2011]{0,3}\d{3}[\s.\-\u2011]{0,3}\d{4}\b/g) ?? []).map((n) => n.replace(/\D/g, '')))], places: text(all), text: [...new Set(text(all).split('\n').filter((l) => l.length > 2))].join('\n').slice(0, 9000), email: all.match(/mailto:([^"'?\s]+@[^"'?\s]+)/i)?.[1] ?? '', facebook: all.match(/https?:\/\/(?:www\.)?facebook\.com\/(?!sharer|tr\b|plugins)[^"'?\s<]+/i)?.[0] ?? '', theme: html.match(/theme-color["'][^>]+content=["'](#[0-9a-f]{6})/i)?.[1] ?? '', colors, logo, photos: photos.filter(Boolean) };
+  log(`website read: ${w.photos.length} photos${w.logo ? ', a logo' : ''}`); return w;
+}

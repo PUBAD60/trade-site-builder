@@ -1,0 +1,77 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import AreaMap from '@core/components/AreaMap.astro';
+import { phone } from '../content/price';
+import site from '../../site.config'; import photos from '../photos.manifest.json';
+import Base from '../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Coverage from '@core/components/Coverage.astro'; import Opening from '@core/components/Opening.astro';
+import HomeView from '../components/HomeView.astro'; import Bill from '../components/Bill.astro'; import Valve from '../components/Valve.astro'; import QuotePanel from '../components/QuotePanel.astro';
+import { priceOf, tripFee, hourly, afterRate, hasFlat } from '../content/price'; import { jobs } from '../content/jobs';
+import { iconSvg } from '../content/icons';
+const x = site.extra!, c = site.contact, shot = (id: string) => ({ id, ...(photos as Record<string, any>)[id] });
+const shown = jobs.filter((j) => site.services.some((s) => s.slug === j.service) && j.photo !== 'tubtile').slice(0, 4);
+---
+<Base title={`${site.brand.name} | Plumbers in ${c.city}, ${c.region}`} description={`Leaks, drains, water heaters and sewer lines in ${c.city}. Tap the room, get the next step, and see how the bill is built before you call.`}>
+  <Opening site={site} title={x.hero.title} text={x.hero.text} second={{ label: 'See the pipes', href: '#house', icon: 'turn' }}
+    photo={shot(x.heroPhoto)} tall={shot(`${x.heroPhoto}-tall`)} focus="58% 15%" focusPhone="50% 35%"
+    picks={x.picks.map((p: any) => ({ value: p.value, label: p.label, media: iconSvg(p.icon) }))} more="Something else" facts={x.facts} />
+
+  <section class="band dark deep" id="house"><div class="wrap">
+    <div class="deep-head"><h2>Find it in the house</h2><p class="soft">Tap a fixture to see the pipes that feed it, what usually goes wrong and what it costs to fix.</p></div>
+    <HomeView />
+  </div></section>
+
+  <section class="band ice" id="bill"><div class="wrap">
+    <div class="head"><h2>See how the bill adds up</h2><p class="lead">{tripFee} to come out, {hourly} an hour in normal hours, {afterRate} after hours. Parts are priced once we have seen the job.</p></div>
+    <Bill />
+    <p style="margin-top:32px"><a class="more" href="/pricing/">Everything we charge for, and what changes it</a></p>
+  </div></section>
+
+  <section class="band"><div class="wrap svc">
+    <div class="svc-side"><h2>What we fix</h2><div class="pic"><Photo photos={photos} id="wrench" sizes="(max-width:900px) 100vw, 480px" /></div></div>
+    <ul class="svc-list">{site.services.map((s) => <li><a href={`/services/${s.slug}/`}><span><strong>{s.name}</strong><span class="soft">{s.short}</span></span><span class:list={['num', { soft: !hasFlat(s.slug) }]}>{priceOf(s.slug)}</span></a></li>)}</ul>
+  </div></section>
+
+  <section class="band ice"><div class="wrap">
+    <div class="head"><h2>The kind of work we do</h2><p class="lead">Each job page says what was wrong, what was done and how to look after it.</p>{site.demo && <p class="sample">Sample jobs with stock photos.</p>}</div>
+    <ul class="jobs">{shown.map((j, i) => <li class={`j${i}`}><a href={`/work/${j.slug}/`}><Photo photos={photos} id={j.photo} sizes={i === 0 || i === 3 ? '(max-width:700px) 100vw, 700px' : '(max-width:700px) 100vw, 500px'} /><h3>{j.title}</h3><p class="soft">{j.summary}</p></a></li>)}</ul>
+    <a class="more" href="/work/">See all jobs</a>
+  </div></section>
+
+  <section class="band dark"><div class="wrap two mid">
+    <div><h2>Know this valve before you need it</h2><p class="lead soft" style="margin:18px 0 32px">Shutting the main stops almost any leak in the house. Find yours today, while the floor is dry.</p>
+      <ol class="steps"><li><div class="t"><h3>Look where the water comes in</h3><p class="soft">Usually an outside wall near the hose tap, or the meter box by the street.</p></div></li><li><div class="t"><h3>Turn it</h3><p class="soft">A lever goes a quarter turn, until it sits across the pipe. A wheel turns clockwise until it stops.</p></div></li><li><div class="t"><h3>Open a low tap</h3><p class="soft">It drains what is left in the pipes. Then call.</p></div></li></ol>
+      <p style="margin-top:26px"><a class="more" href="/emergency/">All emergency steps: gas, water, sewage</a></p></div>
+    <Valve />
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <div><h2>What happens when you call</h2>
+      <ol class="steps" style="margin-top:32px"><li><div class="t"><h3>You hear the trip fee</h3><p class="soft">And whether it is normal hours or after hours.</p></div></li><li><div class="t"><h3>We look, and show you</h3><p class="soft">You see the problem, or a photo of it if it is behind a wall.</p></div></li><li><div class="t"><h3>You get a written price</h3><p class="soft">Parts, labor and anything we are leaving out. Say no and you owe the trip fee only.</p></div></li><li><div class="t"><h3>Then we start</h3><p class="soft">If something new turns up, we stop and write a new price.</p></div></li></ol></div>
+    <div class="check"><div class="pic"><Photo photos={photos} id="steel" sizes="(max-width:860px) 100vw, 560px" /></div><h3>Check us before you hire us</h3>
+      {site.trust.licences?.map((l) => <p><strong>{l.label}:</strong> {l.number}</p>)}{site.trust.insurer && <p><strong>Insured with:</strong> {site.trust.insurer}</p>}{site.trust.warranty && <p><strong>Warranty:</strong> {site.trust.warranty}</p>}
+      <p class="soft">Look up any contractor's license number, ours included, before you let them in.</p><a class="more" href="/about/">About and licensing</a></div>
+  </div></section>
+
+  <section class="band ice where-map"><AreaMap site={site} areaBase="/areas/"><Coverage site={site} label="Do we come to your street?" button="Check ZIP" yes="Yes, we work in {area}." no={`That ZIP is outside our usual area. Call ${phone} and we will tell you if we can come.`} /></AreaMap></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>What customers say</h2>{site.demo && <p class="sample">These are sample reviews that show the layout. A live site shows only real ones, each with its source.</p>}</div>
+    <ReviewCards site={site} items={site.reviews.slice(0, 3)} bar />
+  </div></section>
+
+  <section class="band ice"><div class="wrap two"><div><h2>Questions people ask first</h2><p style="margin-top:18px"><a class="more" href="/faq/">All questions</a></p></div><div class="faq">{site.faq.slice(1, 6).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+  <QuotePanel />
+</Base>
+<style>
+  .deep-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}.deep-head p{margin:0;font-size:1.125rem;line-height:1.55;max-width:46ch}
+  @media(max-width:1000px){.deep-head{grid-template-columns:minmax(0,1fr)}}
+  .where-card :global(.cov){margin:18px 0 22px}
+  .svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}.svc-side{display:grid;gap:28px}
+  .svc-list a{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}.svc-list li:last-child a{border-bottom:1px solid var(--line)}.svc-list strong{display:block;font:700 1.5rem/1.15 var(--font-display);letter-spacing:-.01em;margin-bottom:4px;text-decoration:underline transparent;text-underline-offset:.16em;transition:text-decoration-color .16s}.svc-list a:hover strong{text-decoration-color:var(--primary)}.svc-list .num{font-weight:600;white-space:nowrap}.svc-list .num.soft{font-weight:400}
+  .jobs{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,3.4vw,48px) clamp(18px,2.4vw,32px);margin-bottom:28px}.j0,.j3{grid-column:span 7}.j1,.j2{grid-column:span 5}.jobs a{display:grid;gap:8px;text-decoration:none}.jobs :global(picture){overflow:hidden;border-radius:var(--r-lg);height:clamp(230px,27vw,380px);margin-bottom:8px}.jobs :global(img){width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease)}.jobs a:hover :global(img){transform:scale(1.02)}.jobs a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+  .check{display:grid;gap:14px}.check h3{font-size:1.7rem;margin-top:12px}
+  .where{position:relative;display:grid;align-items:end;min-height:clamp(420px,46vw,640px);background:var(--surface)}.where>:global(picture){position:absolute;inset:0}.where>:global(picture img){width:100%;height:100%;object-fit:cover;object-position:50% 60%}.where .wrap{position:relative;padding-block:40px}.where-card{background:var(--bg);border-radius:var(--r-lg);padding:clamp(24px,3vw,40px);max-width:520px}.where-card h2{margin-bottom:14px}.where-card ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.where-card a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:1.1rem}
+  .revs{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,64px)}.revs figure{margin:0;display:grid;gap:14px;align-content:start}.revs .big{grid-row:span 2}.revs blockquote{margin:0;font-size:1.22rem;line-height:1.5}.revs .big blockquote{font:700 clamp(1.7rem,3vw,2.6rem)/1.14 var(--font-display);letter-spacing:-.015em}
+  @media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:700px){.j0,.j1,.j2,.j3{grid-column:1/-1}.revs{grid-template-columns:1fr}.svc-list a{grid-template-columns:1fr;gap:6px}.where{display:block;min-height:0}.where>:global(picture){position:static}.where>:global(picture img){height:auto}.where .wrap{padding-block:0}.where{background:var(--bg)}.where-card{padding:32px 0 0;border-radius:0}.wrong ul{gap:8px}.wrong a{padding:0 14px}}
+</style>

@@ -1,0 +1,3 @@
+import { site, x } from '../lib/site';
+const urls = ['/', '/services/', ...site.services.map((s) => `/services/${s.slug}/`), '/panel-planner/', '/emergency/', '/pricing/', '/projects/', ...x.projects.map((p: any) => `/projects/${p.slug}/`), '/reviews/', '/areas/', ...site.areas.map((a) => `/areas/${a.slug}/`), '/about/', '/faq/', '/contact/', '/quote/', '/privacy/', '/terms/'];
+export const GET = () => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`).join('\n')}\n</urlset>\n`, { headers: { 'Content-Type': 'application/xml' } });

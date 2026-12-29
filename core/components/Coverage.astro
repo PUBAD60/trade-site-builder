@@ -1,0 +1,25 @@
+---
+/** "Do we cover your street?" Answers instantly from the ZIP lists in site.config. Style the .cov-* classes per trade. */
+import type { SiteConfig } from '../lib/config';
+interface Props { site: SiteConfig; label: string; button?: string; yes?: string; no?: string; /** Link shown when we are not sure, so a ZIP off the list never ends in a dead end. */ ask?: string }
+const { site, label, ask, button = 'Check', yes = 'Yes, we cover {area}.', no = 'That ZIP is not on our list yet. Call and we will tell you straight.' } = Astro.props;
+const uk = site.contact.tel.startsWith('+44');
+const own = site.contact.postal, home = own && (uk ? own.toUpperCase().replace(/\s*\d[A-Z]{2}$/, '') : own.slice(0, 5));
+const zips = Object.fromEntries([...(home ? [[home, site.contact.city]] : []), ...(site.areas ?? []).flatMap((a) => (a.zips ?? []).map((z) => [z, a.name]))]);
+---
+<form class="cov" data-cov data-zips={JSON.stringify(zips)} data-yes={yes} data-no={uk ? no.replace('ZIP', 'postcode') : no} data-uk={uk || undefined} data-ask={ask} data-cta={site.cta.label} action={site.cta.href}>
+  <label class="cov-label" for="cov-zip">{label}</label>
+  <div class="cov-row">{uk ? <input class="cov-input" id="cov-zip" name="zip" autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="Postcode" required /> : <input class="cov-input" id="cov-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required />}<button class="cov-btn">{button}</button></div>
+  <p class="cov-msg" data-msg role="status" hidden></p><a class="cov-go" data-go hidden href={site.cta.href}>{site.cta.label}</a>
+</form>
+<style is:global>.cov [hidden]{display:none!important}.cov-input{font-size:max(16px,1rem)}.cov-input,.cov-btn,.cov-go{min-height:44px}</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-cov]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const uk = f.hasAttribute('data-uk'), zip = f.querySelector('input')!.value.trim(), msg = f.querySelector<HTMLElement>('[data-msg]')!, go = f.querySelector<HTMLAnchorElement>('[data-go]')!;
+    const area = (JSON.parse(f.dataset.zips!) as Record<string, string>)[uk ? zip.toUpperCase().replace(/\s*\d[A-Z]{2}$/, '') : zip];
+    const ok = (uk ? /^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/i : /^\d{5}$/).test(zip); msg.textContent = !ok ? (uk ? 'Enter your postcode.' : 'Enter a 5-digit ZIP code.') : area ? f.dataset.yes!.replace('{area}', area) : f.dataset.no!;
+    msg.dataset.state = area ? 'yes' : 'no'; msg.hidden = false; go.hidden = !area && !(ok && f.dataset.ask); go.textContent = area ? f.dataset.cta! : f.dataset.ask ?? '';
+    if (!go.hidden) { const u = new URL(go.href); u.searchParams.set('zip', zip); go.href = u.href; document.dispatchEvent(new CustomEvent('quote:set', { detail: { id: 'zip', value: zip } })); }
+  }));
+</script>

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro'; import site from '../../../site.config'; const b = site.brand.name, c = site.contact;
+---
+<Base title={`Privacy | ${b}`} description={`What ${b} collects through this website and what we do with it.`}>
+  <div class="wrap page-top"><h1>Privacy</h1><div class="prose" style="margin-top:28px">
+    {site.demo && <p class="note">Sample text. A lawyer should check it against how the business really works before launch.</p>}
+    <h2>What we collect</h2><p>When you send the quote form we receive what you typed or picked: the job, the property ZIP code, any photos, your name, phone number and email if you gave one.</p>
+    <h2>What we use it for</h2><p>To answer your request, price the job and arrange a visit. We do not sell it.</p>
+    <h2>Text messages</h2><p>We only text you if you tick the box on the form. Reply STOP at any time and we stop. Ticking the box is not a condition of getting a quote.</p>
+    <h2>Your yard plan</h2><p>The 3D yard and the upkeep estimate are kept in your browser tab until you close it or send the form. They reach us only if you send the form.</p>
+    <h2>Who else sees it</h2><p>The company that delivers our form messages, and suppliers or subcontractors who need it to do your job.</p>
+    <h2>Ask us to change or delete it</h2><p>Email <a href={`mailto:${c.email}`}>{c.email}</a> or call <a href={`tel:${c.tel}`}>{c.phone}</a>.</p>
+  </div></div><div class="sec-tight"></div>
+</Base>

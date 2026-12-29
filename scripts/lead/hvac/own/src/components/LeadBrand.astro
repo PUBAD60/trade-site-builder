@@ -1,0 +1,15 @@
+---
+/** Header and footer brand: the mark, then the name as live text. scripts/lead/hvac/src/components/LeadBrand.astro replaces this when it exists. */
+import site from '../../site.config';
+interface Props { onDark?: boolean }
+const { onDark } = Astro.props, mark = site.extra?.lead?.mark;
+---
+<a href="/" class:list={['brand', 'lb', onDark && 'lb-dark']} aria-label={`${site.brand.name}, home`}>{mark && <span class="lb-mark"><img src={mark} alt="" height="44" /></span>}<span class="lb-name">{site.brand.name}</span></a>
+<style>
+  .lb{display:inline-flex;align-items:center;gap:12px;min-width:0}
+  .lb-mark{display:inline-flex;flex:none;border-radius:var(--r-sm)}
+  .lb-dark .lb-mark{background:var(--surface);padding:5px}
+  .lb :global(img){height:44px;width:auto;max-width:none}
+  .lb-name{font-size:1.25rem;line-height:1.1;white-space:normal}
+  @media (max-width:720px){.lb-name{font-size:1.05rem}.lb :global(img){height:38px}}
+</style>

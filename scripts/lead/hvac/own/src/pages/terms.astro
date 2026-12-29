@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; const n = site.brand.name, t = site.trust;
+---
+<Base title={`Terms | ${n}`} description={`Terms for using this website and booking work with ${n}.`} trail={[['Terms', '/terms/']]}>
+  <section class="wrap pagehead"><h1>Terms</h1><p class="lead">Draft wording for the owner’s lawyer to check before launch.</p>
+  <div class="prose" style="margin-top:40px"><h2>Prices</h2><p>Nothing on this site is an offer. The price you pay is the one on the written quote or invoice you agree to with {n}.</p><h2>The 3D house</h2><p>It explains how systems work in a general way. It is not a diagnosis, a load calculation or an offer.</p>{t.warranty && <><h2>Warranty</h2><p>{t.warranty} The full terms are on your invoice.</p></>}<h2>Safety</h2><p>This website is not an emergency service. If you smell gas or a carbon monoxide alarm sounds, leave the house and call 911 or your gas company.</p><h2>Using this site</h2><p>Use the information here as a guide. Check the details with {n} before you rely on them.</p></div></section>
+</Base>

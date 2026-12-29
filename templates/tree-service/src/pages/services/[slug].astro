@@ -1,0 +1,38 @@
+---
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import Pic from '../../components/Pic.astro'; import TreeTool from '../../components/TreeTool.astro'; import Faq from '../../components/Faq.astro'; import Closing from '../../components/Closing.astro'; import Jobs from '../../components/Jobs.astro';
+import { serviceSchema } from '@core/lib/schema';
+export const getStaticPaths = () => site.services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: any }; const href = `/quote/?job=${s.job}`, c = site.contact;
+const jobs = site.extra!.work.filter((j: any) => j.service === s.slug && j.photo !== s.image).slice(0, 3);
+const signs = [['split', 'A crack you can see into', 'Especially where two trunks join, or down the main stem.'], ['torn', 'A torn wound that is spreading', 'Bark lifting around an old break, or soft wood underneath.'], ['uproot', 'Soil lifting at the base', 'Mounded or cracked ground on one side, often after rain.']];
+const more = ['Mushrooms or shelf fungus on the trunk or roots', 'A lean that was not there last year', 'Bare branches in the top while the rest is in leaf', 'Leaves smaller or thinner than the same tree next door', 'Digging or paving over the roots in the last few years'];
+const pic = (id: string) => ({ avif: [900, 1500].map((w) => `/tree/${id}-wide-${w}.avif ${w}w`).join(', '), webp: [900, 1500].map((w) => `/tree/${id}-wide-${w}.webp ${w}w`).join(', '), src: `/tree/${id}-wide-900.webp` });
+---
+<Layout title={`${s.name} in ${c.city}, ${c.region}`} description={s.short + ` ${s.price}. Serving ${site.areas.slice(0, 3).map((a) => a.name).join(', ')} and nearby.`} crumbs={[['Services', '/services/'], [s.name, `/services/${s.slug}/`]]} schema={[serviceSchema(site, s.name, s.short)]}>
+  <section class="wrap split intro"><div class="stack"><h1>{s.name}</h1><p class="lead">{s.intro}</p><p><span class="tag">{s.price}</span></p><div class="btns"><a class="btn" href={href}>Get a quote</a><a class="btn line" href={`tel:${c.tel}`}>Call {c.phone}</a></div></div><Pic id={s.image} sizes="(max-width:860px) 100vw, 580px" priority class="intro-pic" /></section>
+
+  {s.slug === 'pruning' && <section class="sec tight" id="tree"><div class="wrap"><TreeTool only={['now', 'deadwood', 'thin', 'raise', 'reduce', 'top']} title="See what each cut does" /></div></section>}
+
+  <section class="sec white"><div class="wrap inc"><div class="stack"><h2>What the price includes</h2><ul class="ticks">{s.includes.map((x: string) => <li>{x}</li>)}</ul></div><div class="stack"><h2>What is extra, or not ours</h2><ul class="ticks plus">{s.extra.map((x: string) => <li>{x}</li>)}</ul></div></div></section>
+
+  {s.slug === 'tree-removal' && <section class="sec"><div class="wrap"><div class="head"><h2>Before and after, stump ground</h2><p class="lead">A 3D model of a typical yard. The chips settle over a few weeks and then you can seed.</p></div><div class="two">{[['now', 'Oak about 40 feet tall with limbs over the roof'], ['remove', 'The same yard with the tree gone and wood chips where it stood']].map(([id, alt]) => <picture><source type="image/avif" srcset={pic(id).avif} sizes="(max-width:760px) 100vw, 600px" /><img src={pic(id).src} srcset={pic(id).webp} sizes="(max-width:760px) 100vw, 600px" width="1500" height="1000" alt={alt} loading="lazy" /></picture>)}</div></div></section>}
+
+  <section class:list={['sec', s.slug === 'tree-removal' && 'white']}><div class="wrap">
+    {s.signs ? <><div class="head"><h2>{s.blockTitle}</h2><p class="lead">{s.block[0]}</p></div><div class="signs">{signs.map(([id, a, b]) => <figure><Pic id={id} sizes="(max-width:760px) 100vw, 390px" /><figcaption><h3>{a}</h3><p class="muted">{b}</p></figcaption></figure>)}</div><ul class="ticks signs-more">{more.map((x) => <li>{x}</li>)}</ul></>
+    : <div class:list={['block', s.blockImage && 'pic']}>{s.blockImage && <Pic id={s.blockImage} sizes="(max-width:760px) 100vw, 520px" />}<div class="stack"><h2>{s.blockTitle}</h2>{s.block.map((p: string) => <p class="lead">{p}</p>)}</div></div>}
+  </div></section>
+
+  {jobs.length > 0 && <section class:list={['sec', s.slug !== 'tree-removal' && 'white']}><div class="wrap"><div class="head"><h2>{jobs.length > 1 ? 'Jobs like this' : 'A job like this'}</h2></div><Jobs jobs={jobs} /></div></section>}
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>Questions about {s.name.toLowerCase()}</h2></div><Faq items={s.faq.map(([q, a]: string[]) => ({ q, a }))} /></div></section>
+  <Closing title="Ready for a price?" text="Answer a few questions, add a photo if you have one, and we will call within one working day." href={href} />
+</Layout>
+<style>
+  .intro{padding-block:28px clamp(48px,6vw,88px)}.intro :global(.intro-pic img){aspect-ratio:5/4;object-fit:cover}
+  .inc{display:grid;grid-template-columns:1fr 1fr;gap:48px 80px}.inc h2{font-size:1.625rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two img{border-radius:var(--r-lg);width:100%}
+  .block.pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 72px;align-items:center}.block :global(img){width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg)}
+  .signs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.signs figure{margin:0;display:grid;gap:16px;align-content:start}.signs :global(img){width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg)}.signs h3{margin-bottom:4px}
+  .signs-more{margin-top:44px;grid-template-columns:1fr 1fr;gap:14px 48px}
+  @media(max-width:760px){.inc,.two,.block.pic,.signs,.signs-more{grid-template-columns:1fr}}
+</style>

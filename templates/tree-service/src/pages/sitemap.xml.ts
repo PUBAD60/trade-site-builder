@@ -1,0 +1,3 @@
+import site from '../../site.config';
+const urls = ['/', '/services/', ...site.services.map((s) => `/services/${s.slug}/`), '/storm-damage/', '/cost-guide/', '/our-work/', ...site.extra!.work.map((j: any) => `/our-work/${j.slug}/`), '/areas/', ...site.areas.map((a) => `/areas/${a.slug}/`), '/about/', '/credentials/', '/reviews/', '/faq/', '/contact/', '/quote/', '/privacy/', '/terms/'];
+export const GET = () => new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml' } });

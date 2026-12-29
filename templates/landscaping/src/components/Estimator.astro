@@ -1,0 +1,30 @@
+---
+import site from '../../site.config';
+import { estimate, usd } from '@core/lib/estimate';
+const cfg = site.estimator!, j = cfg.jobs[0], u = j.unit!;
+const first = estimate(cfg, j.id, u.start, {});
+---
+<form class="est" data-est data-cfg={JSON.stringify(cfg)} data-href={site.cta.href}>
+  <div class="est-ask">
+    <fieldset><legend>How often?</legend><div class="chips">{cfg.jobs.map((x, i) => <label class="chip"><input type="radio" name="est-job" value={x.id} checked={i === 0} /><span>{x.label}</span></label>)}</div></fieldset>
+    <div class="est-size"><label for="est-size">{u.label}</label><output for="est-size" data-size>{(u.start * 1000).toLocaleString('en-US')} sq ft</output>
+      <input id="est-size" type="range" min={u.min} max={u.max} step={u.step} value={u.start} aria-valuetext={`${u.start * 1000} square feet`} /><p class="small">A typical city back lawn is 1,500 to 3,000. A tennis court is about 2,800.</p></div>
+    {cfg.factors.map((f) => <fieldset><legend>{f.label}</legend><div class="chips">{f.options.map((o, i) => <label class="chip"><input type={f.id === 'extras' ? 'checkbox' : 'radio'} name={`est-${f.id}`} value={o.value} checked={f.id !== 'extras' && i === 0} /><span>{o.label}</span></label>)}</div></fieldset>)}
+  </div>
+  <div class="est-out"><p class="est-label">Likely monthly price</p><p class="est-range" data-range role="status">{usd(first.low)} to {usd(first.high)}</p><p class="small">{cfg.disclaimer}{site.demo && ' Sample rates.'}</p><a class="btn" data-go href={`${site.cta.href}?job=upkeep`}>Quote this upkeep</a></div>
+</form>
+<script>
+  import { estimate, usd } from '@core/lib/estimate';
+  document.querySelectorAll<HTMLFormElement>('[data-est]').forEach((f) => {
+    const cfg = JSON.parse(f.dataset.cfg!), size = f.querySelector<HTMLInputElement>('#est-size')!, out = f.querySelector('[data-range]')!, lab = f.querySelector('[data-size]')!;
+    const vals = (n: string) => [...f.querySelectorAll<HTMLInputElement>(`[name="${n}"]:checked`)].map((i) => i.value);
+    const text = (n: string) => [...f.querySelectorAll<HTMLInputElement>(`[name="${n}"]:checked`)].map((i) => i.nextElementSibling!.textContent!.trim());
+    const calc = () => { const k = Number(size.value), r = estimate(cfg, vals('est-job')[0], k, Object.fromEntries(cfg.factors.map((x: any) => [x.id, vals(`est-${x.id}`)]))); return { k, range: `${usd(r.low)} to ${usd(r.high)}`, ft: `${(k * 1000).toLocaleString('en-US')} sq ft` }; };
+    const draw = () => { const c = calc(); out.textContent = c.range; lab.textContent = c.ft; size.setAttribute('aria-valuetext', c.ft); size.style.setProperty('--fill', `${((c.k - Number(size.min)) / (Number(size.max) - Number(size.min))) * 100}%`); };
+    f.addEventListener('input', draw); f.addEventListener('submit', (e) => e.preventDefault()); draw();
+    f.querySelector<HTMLAnchorElement>('[data-go]')!.addEventListener('click', (e) => {
+      const c = calc(), lines = [`Upkeep: ${text('est-job')[0].toLowerCase()}`, `Lawn: about ${c.ft}, ${text('est-slope')[0].toLowerCase()}`, ...text('est-extras').map((x) => `Add: ${x.toLowerCase()}`), `Range shown online: ${c.range} a month`];
+      try { sessionStorage.setItem('plan', JSON.stringify({ kind: 'upkeep', title: 'Your upkeep estimate', lines, set: { job: ['upkeep'], often: vals('est-job')[0], size: c.k < 5 ? 'small' : c.k <= 10 ? 'medium' : 'large' } })); e.preventDefault(); location.href = `${f.dataset.href}?plan=upkeep`; } catch { /* plain link still works */ }
+    });
+  });
+</script>

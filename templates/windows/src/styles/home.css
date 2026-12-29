@@ -1,0 +1,41 @@
+/* Windows home: the first screen is a window. Black frame, three panes. */
+:root{--h-w:500;--h-ls:-.035em}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(10px,1vw,14px)}.ws .ph{aspect-ratio:4/3}
+.wf{display:grid;grid-template-columns:1fr 1fr;background:var(--accent);color:#111}.wf>picture,.wf>picture img{display:block;width:100%;height:100%;min-height:clamp(320px,44vw,680px);object-fit:cover;border-radius:0}.wf .hstack{padding:clamp(32px,6vw,110px);align-content:center}.wf .hp{color:#2b2614}.wf .hbtn{margin-top:10px}
+.ww{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,14px)}.ww .ph{aspect-ratio:4/5}
+.wr{background:var(--surface)}.wr .hw{display:grid;gap:26px}.wr blockquote{margin:0;max-width:20em;line-height:1.1}.wr p{margin:0;font-size:1.125rem}.wr .hfoot{font-size:1rem}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px clamp(32px,6vw,96px)}
+.wc{background:var(--ink);color:#fff}.wc .hw{display:grid;gap:40px}.wc .h1{max-width:11em}.wc-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+@media(max-width:1000px){.wf,.wa{grid-template-columns:minmax(0,1fr)}.wf>picture,.wf>picture img{min-height:0;height:58vw}}.hrev{background:var(--surface);--star:#111}
+.hero.hero{--cr:0px;--answer:#f3ebe1}
+/* Hero: three windows on a real wall. */
+.planner.st.st{background:#fff;border-radius:0;overflow:visible}.planner.st .pl-stage.st-view{height:auto;background:#dfe9ee;overflow:hidden}.planner.st .pl-draw{height:100%;display:grid;place-items:center}.planner.st .pl-draw svg{width:auto;max-width:none;height:100%;max-height:none}.planner.st .pl-three{position:absolute;inset:0}
+.planner.st .pl-bar{grid-area:view;align-self:end;justify-self:center;position:relative;z-index:2;padding:0 16px var(--st-b)}
+.planner.st .pl-controls{--card:#f4f1ec;--card-p:12px 14px 14px;display:grid;gap:14px;max-width:580px}.planner.st .htabs button{padding:0 14px}.planner.st .pl-sets{min-height:140px}.planner.st .pl-two{gap:10px}.planner.st .pl-two legend{position:absolute;clip-path:inset(50%)}.planner.st .chips{gap:6px;display:flex;flex-wrap:wrap}.planner.st .chip span{background:#fff;min-height:46px;padding:0 14px}.planner.st .chip input:checked+span{background:var(--ink)}.planner.st .swatches{gap:12px 22px}
+.planner.st .pl-sum{background:none;padding:0;flex-wrap:nowrap;gap:16px}.planner.st .pl-price{font-size:1.0625rem;line-height:1.4;letter-spacing:0;font-weight:600}.planner.st .pl-sum [data-sum]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.planner.st .pl-sum .btn{flex:none}
+.w-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,32px)}.w-row a{display:grid;gap:6px;color:inherit;text-decoration:none}.w-row .w-draw{display:grid;align-items:end;height:clamp(130px,13vw,200px);margin-bottom:14px}.w-row .w-draw svg{display:block;width:100%;height:100%}.w-row a>span:last-child{color:var(--muted)}.w-row a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.w-price{margin:0;display:grid;gap:2px}.w-price>div{display:flex;justify-content:space-between;gap:20px;padding:18px 24px;background:var(--surface);font-size:1.125rem}.w-price dt{font-weight:600}.w-price dd{margin:0}
+@media(max-width:1000px){.planner.st .pl-stage.st-view{height:78vw}.planner.st .pl-bar{align-self:end;padding-bottom:10px}.w-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.planner.st .pl-sum{flex-wrap:wrap}.w-row{grid-template-columns:1fr 1fr}.w-price>div{padding:16px;font-size:1rem}}
+.planner.st [data-3d]{display:none}.planner.st .pl-bar{display:flex;flex-wrap:nowrap;justify-self:stretch;justify-content:center}.planner.st .chip span{padding:0 12px}
+.planner.st .pl-bar :is(.btn,button,span){white-space:nowrap}
+.planner.st .pl-bar>*{flex:none}@media(max-width:520px){.planner.st .pl-bar{gap:6px;padding-inline:12px}.planner.st .pl-bar :is(.btn,button,span){padding-inline:12px}}
+
+/* Modern pass: soft corners, sky instead of yellow, the wall in one rounded frame. */
+.hero.hero{--cr:28px;--answer:#e9f1f5}
+.w-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:4px}
+@media(min-width:1001px){.planner.st .pl-stage.st-view{margin:12px 12px 20px 0;border-radius:28px}.planner.st .pl-bar{padding-bottom:44px}.is-studio.hero-row{--cut:0px}.is-studio .hero-cut{position:relative;margin-top:0}}
+.planner.st .pl-controls{--card:#f3f5f6;--card-r:24px;--card-p:16px}.planner.st .htabs button,.planner.st .chip span{border-radius:12px}
+.wf{background:none;max-width:1440px;margin-inline:auto;padding-inline:var(--gut,24px);gap:16px}.wf>picture,.wf>picture img,.wf .hstack{border-radius:28px;overflow:hidden}.wf .hstack{background:var(--accent)}.wf .hp{color:#26343d}
+.w-price{gap:6px}.w-price>div{border-radius:16px}.hfacts{padding-top:0}.hstars svg.on{fill:#f2a100}
+@media(max-width:600px){.w-act .hcall{width:100%}}
+.hfs.wr{background:none}.hfs.wr p{font-size:inherit}
+@media(min-width:1001px){.planner.st.st{min-height:clamp(600px,calc(100svh - 190px),820px)}.planner.st .st-say{padding-top:clamp(28px,3vw,48px)}.planner.st .pl-controls{margin-bottom:20px}.planner.st .pl-sets{min-height:104px}}
+
+@media(max-width:1000px){.planner.st .pl-bar{flex-wrap:wrap}}
+
+/* The opening form spans the photo card; the site-wide form width cap is for the quote page. */
+.op-form .qf.qf{max-width:none}
+
+/* The opening lines up with the header logo and the sections below (same side padding as the site-wide .wrap rule). */
+.op,.op-facts{--op-pad:max(var(--gut),calc((100% - 1488px)/2 + var(--gut)))}

@@ -1,0 +1,11 @@
+---
+/** State notice for storm and claim pages. Text lives in site.config extra.stormDisclosure, chosen by contact.region. */
+import site from '../../site.config';
+const all = site.extra!.stormDisclosure, d = all[site.contact.region] ?? all.default;
+---
+<aside class:list={['notice', d.large && 'notice-large']} aria-label="State notice"><h2>{d.title}</h2><ul class="ticks">{d.points.map((p: string) => <li>{p}</li>)}</ul>{d.link && <p class="small"><a href={d.link.href} rel="noopener">{d.link.label}</a></p>}</aside>
+<style>
+  .notice{border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);padding:clamp(20px,3vw,40px)}
+  .notice h2{font-size:var(--h3);margin-bottom:10px}.notice .small{margin-top:16px}.notice li:last-child{border:0}
+  .notice-large li{font-size:max(12pt,calc(var(--h1)/2));line-height:1.2}
+</style>

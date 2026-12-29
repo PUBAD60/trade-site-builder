@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { site, name, tel, phone } from '../lib/site';
+const g = [{ t: 'When something is wrong', q: [0, 1, 4, 9] }, { t: 'Panels and adding power', q: [2, 3, 5, 7] }, { t: 'Visits, prices and permits', q: [8, 6] }].map((s) => ({ t: s.t, items: s.q.map((i) => site.faq[i]).filter(Boolean) }));
+const rest = site.faq.slice(10);
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`Electrical questions, answered | ${name}`} description="Why breakers trip, when a burning smell is an emergency, whether you need a new panel for an EV charger, permits, prices and power-off times." schema={[schema]}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Questions" /><div class="stack"><h1>Questions we get asked</h1><p class="lead">Not here? Call <a href={tel}>{phone}</a> and ask. It costs nothing.</p></div></div></section>
+  {g.map((s) => <section class="wrap two wide-r" style="padding-bottom:4rem"><h2>{s.t}</h2><Faq items={s.items} /></section>)}
+  {rest.length > 0 && <section class="wrap two wide-r" style="padding-bottom:4rem"><h2>Other questions</h2><Faq items={rest} /></section>}
+  <Cta title="Still not sure?" body="Describe it in your own words. We will work it out." />
+</Base>

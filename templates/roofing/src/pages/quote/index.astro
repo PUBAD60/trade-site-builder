@@ -1,0 +1,20 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Quote from '../../components/Quote.astro'; const c = site.contact;
+---
+<Base title="Get a roof quote" description={`Tell ${site.brand.name} about your roof in a couple of minutes. Leaking now? Call ${c.phone}.`} crumbs={[['Quote', '/quote/']]}>
+  <section class="title"><div class="wrap two two-75 q">
+    <div class="q-form"><h1>Tell us about the roof</h1><Quote /></div>
+    <aside><div class="now"><h2>Leaking right now?</h2><p>Stay off the roof and call. It is faster than any form.</p><a class="btn" href={`tel:${c.tel}`}>Call {c.phone}</a></div>
+      <h2>What happens next</h2><ol class="rows"><li>We call back the same working day.</li><li>We agree a time to look at the roof. You do not have to be home for the outside part.</li><li>You get photos and a quote with every line on it. Nobody waits at your table for an answer.</li></ol>
+      <p class="small muted">{c.hours.map((h) => `${h.days}, ${h.time}`).join('. ')}. {c.emergency}</p></aside>
+  </div></section>
+</Base>
+<style>
+  h1{font-size:clamp(2.2rem,1.6rem + 2.6vw,3.75rem);margin-bottom:28px}
+  
+  aside{align-self:start}aside h2{font-size:var(--h3)}
+  .now{padding:22px;border-radius:var(--r-lg);background:var(--surface);margin-bottom:36px}.now p{margin:6px 0 16px}
+  li{padding:14px 0}ol{margin:12px 0 18px}
+  @media (min-width:900px){.q-form{min-height:640px}aside{margin-top:12px}}
+</style>

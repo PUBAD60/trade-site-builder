@@ -1,0 +1,6 @@
+---
+import site from '../../site.config'; import ReviewCards from '@core/components/ReviewCards.astro';
+interface Props { list?: typeof site.reviews; bar?: boolean }
+const { list = site.reviews, bar } = Astro.props;
+---
+<ReviewCards site={site} items={list} bar={bar} />

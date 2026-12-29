@@ -1,0 +1,6 @@
+---
+import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json';
+interface Props { id: string; sizes?: string; priority?: boolean; casing?: boolean; alt?: string }
+const { id, sizes = '(min-width: 900px) 50vw, 100vw', priority, casing, alt } = Astro.props;
+---
+{casing ? <div class="casing"><Photo photos={photos as any} id={id} sizes={sizes} priority={priority} alt={alt} /></div> : <Photo photos={photos as any} id={id} sizes={sizes} priority={priority} alt={alt} />}

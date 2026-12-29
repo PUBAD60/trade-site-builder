@@ -1,0 +1,164 @@
+{
+ "technician": {
+  "src": "https://images.unsplash.com/photo-1670989292166-8b20b9530438",
+  "page": "https://unsplash.com/photos/UjGSnzfDUl8",
+  "author": "Pro Pest Control Canberra",
+  "alt": "Technician with a backpack sprayer treating along the foundation of a house",
+  "ratio": "16:9",
+  "focus": "centre",
+  "max": 2000
+ },
+ "porch": {
+  "src": "https://images.unsplash.com/photo-1581578731567-c884e2816aaa",
+  "page": "https://unsplash.com/photos/RzrHjcahxgY",
+  "author": "CDC",
+  "alt": "Man taking notes on the porch of a white wooden house",
+  "ratio": "4:3",
+  "focus": "right",
+  "max": 1400
+ },
+ "sprayer": {
+  "src": "https://images.unsplash.com/photo-1747659629851-a92bd71149f6",
+  "page": "https://unsplash.com/photos/KtU82_xkOJs",
+  "author": "MESTO Sprayers",
+  "alt": "Gloved hand holding a small sprayer",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "nest": {
+  "src": "https://images.unsplash.com/photo-1591735115730-4bf3a351cfe8",
+  "page": "https://unsplash.com/photos/Ru3IMko0KNg",
+  "author": "Ante Hamersmit",
+  "alt": "Paper wasp nest under a wooden eave",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1200
+ },
+ "eaves": {
+  "src": "https://images.unsplash.com/photo-1583430044280-d5ac3cd4f91e",
+  "page": "https://unsplash.com/photos/K56TzFPAmUc",
+  "author": "Keagan Henman",
+  "alt": "Gable end of a house with an attic vent",
+  "ratio": "4:3",
+  "focus": "south",
+  "max": 1400
+ },
+ "atticroom": {
+  "src": "https://images.unsplash.com/photo-1657664913874-2ad647e345a3",
+  "page": "https://unsplash.com/photos/zuCljfjtiDc",
+  "author": "hayleigh b",
+  "alt": "Squirrel on the edge of a shingle roof under a branch",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "wood": {
+  "src": "https://images.unsplash.com/photo-1660243206933-570ba53c698b",
+  "page": "https://unsplash.com/photos/IaKSFXFqORg",
+  "author": "Magnus Jonasson",
+  "alt": "Old painted window frame with split and damaged wood",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "kitchen": {
+  "src": "https://images.unsplash.com/photo-1651765895131-1ae059a5f9ed",
+  "page": "https://unsplash.com/photos/bJOluIUkFzQ",
+  "author": "Zac Gudakov",
+  "alt": "White kitchen with wooden counters and a sink under the window",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "cabinets": {
+  "src": "https://images.unsplash.com/photo-1722888799634-c5093906feae",
+  "page": "https://unsplash.com/photos/ItgAORdu9M8",
+  "author": "Clay Banks",
+  "alt": "Older kitchen with wooden cabinets around the sink",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "bedroom": {
+  "src": "https://images.unsplash.com/photo-1787706882637-6bbef41c3709",
+  "page": "https://unsplash.com/photos/-Fe_er8ZTuU",
+  "author": "MChe Lee",
+  "alt": "Unmade bed with white sheets in morning light",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "patio": {
+  "src": "https://images.unsplash.com/photo-1684704182972-99ffeb87bcae",
+  "page": "https://unsplash.com/photos/Ka2TN1k7kyY",
+  "author": "K F",
+  "alt": "Back deck with two red chairs and an umbrella",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "garage": {
+  "src": "https://images.unsplash.com/photo-1763798816055-9a03df62bd65",
+  "page": "https://unsplash.com/photos/4Zv0IW3aMbg",
+  "author": "あま あわれ",
+  "alt": "Garage workbench with shelves and tools",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "dog": {
+  "src": "https://images.unsplash.com/photo-1696348376224-6292862137ad",
+  "page": "https://unsplash.com/photos/9UpbeoI0RC0",
+  "author": "Greg Johnson",
+  "alt": "White dog resting on a bed in a living room",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "bungalow": {
+  "src": "https://images.unsplash.com/photo-1626222628055-fb92dd194160",
+  "page": "https://unsplash.com/photos/Mq0_1GEKxUc",
+  "author": "Julien Maculan",
+  "alt": "Yellow wooden bungalow with a red door under large oaks",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "southtampa": {
+  "src": "https://images.unsplash.com/photo-1647157825867-dde35935639a",
+  "page": "https://unsplash.com/photos/NIgOBV07nXs",
+  "author": "Sean Foster",
+  "alt": "Two-story wooden house with a deep porch and small palms",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "brandon": {
+  "src": "https://images.unsplash.com/photo-1781578724586-55ed76e1757f",
+  "page": "https://unsplash.com/photos/i1ZyJN2ft7s",
+  "author": "Sartori Holdings",
+  "alt": "Single-story house with an attached garage and a concrete drive",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "riverview": {
+  "src": "https://images.unsplash.com/photo-1721835323466-f9ed937194cd",
+  "page": "https://unsplash.com/photos/SHb20XQreeg",
+  "author": "Brian Zajac",
+  "alt": "Newer single-story homes with palms along a wide street",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1400
+ },
+ "technician-tall": {
+  "src": "https://images.unsplash.com/photo-1670989292166-8b20b9530438",
+  "page": "https://unsplash.com/photos/UjGSnzfDUl8",
+  "author": "Pro Pest Control Canberra",
+  "alt": "Technician with a backpack sprayer treating along the foundation of a house",
+  "ratio": "4:5",
+  "focus": "west",
+  "max": 1000
+ }
+}

@@ -1,0 +1,33 @@
+---
+/** The top of a trade home page: heading, call buttons, photo with the quote form set into it, then four short proofs.
+ *  The 3D section comes right after it. Same structure on every site; photo, words, question, icons and colours are the trade's own.
+ *  Facts must be true for the business. Google figures come from trust.proof. */
+import type { SiteConfig } from '../lib/config'; import { onColor } from '../lib/config';
+import GoogleRating from './GoogleRating.astro'; import QuoteForm from './QuoteForm.astro'; import Sign from './Sign.astro';
+import '../styles/opening.css';
+interface Shot { id: string; widths: number[]; width: number; height: number; alt: string }
+interface Props {
+  site: SiteConfig; title: string; text: string;
+  /** second button next to Call */ second?: { label: string; href: string; icon?: string };
+  photo: Shot; /** upright crop for phones */ tall?: Shot; /** object-position on wide screens and on phones */ focus?: string; focusPhone?: string;
+  /** form: job values to show, short labels, and a small picture or icon (HTML) for each */
+  picks: { value: string; label: string; media?: string }[]; ask?: string; more?: string; order?: string[];
+  facts: { icon: string; title: string; text: string; href?: string }[];
+}
+const { site, title, text, second, photo, tall, focus = '50% 50%', focusPhone = '50% 50%', picks, ask, more = 'Something else', order, facts } = Astro.props;
+const c = site.contact, set = (p: Shot, e: string) => p.widths.map((w) => `/photos/${p.id}-${w}.${e} ${w}w`).join(', '), mid = photo.widths.find((w) => w >= 1100) ?? photo.widths.at(-1);
+// Tiles must stand out from the card they sit on: white on a tinted card, tinted on a white one.
+const tile = /^#f{3}(f{3})?$/i.test(site.theme.colors.surface) ? 'var(--bg)' : '#fff';
+const by = (k: 'label' | 'media') => Object.fromEntries(picks.filter((p) => p[k]).map((p) => [p.value, p[k]!]));
+---
+<section class="op" style={`--op-on:${onColor(site.theme.colors.primary)};--op-focus:${focus};--op-focus-ph:${focusPhone};--op-tile:${tile}`}>
+  <div class="op-top"><div><GoogleRating site={site} /><h1>{title}</h1></div>
+    <div class="op-side"><p>{text}</p><div class="op-act"><a class="op-btn" href={`tel:${c.tel}`}><Sign name="phone" size={20} />Call {c.phone}</a>{second && <a class="op-btn op-soft" href={second.href}>{second.icon && <Sign name={second.icon} size={20} />}{second.label}</a>}</div></div></div>
+  <div class="op-pic"><picture>
+    {tall && <><source media="(max-width:700px)" type="image/avif" srcset={set(tall, 'avif')} sizes="100vw" /><source media="(max-width:700px)" type="image/webp" srcset={set(tall, 'webp')} sizes="100vw" /></>}
+    <source type="image/avif" srcset={set(photo, 'avif')} sizes="100vw" />
+    <img src={`/photos/${photo.id}-${mid}.webp`} srcset={set(photo, 'webp')} sizes="100vw" width={photo.width} height={photo.height} alt={photo.alt} fetchpriority="high" />
+  </picture></div>
+  <div class="op-cut"><div class="op-form"><QuoteForm site={site} id="hero-quote" hero order={order} show={picks.map((p) => p.value)} labels={by('label')} media={by('media')} ask={ask} more={more} /></div></div>
+</section>
+<section class="op-facts" aria-label="About us in short"><dl>{facts.map((f) => <div><dt><Sign name={f.icon} size={26} /><span class:list={[/^\(?\d{3}\)?[ -]/.test(f.title) && 'op-tel']}>{f.title}</span></dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd></div>)}</dl></section>

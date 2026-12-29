@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config'; import { fill } from '../../lib';
+const a = site.extra!.about, t = site.trust, proof = [...(t.licences ?? []).filter((l) => l.number).map((l) => `${l.label}: ${l.number}`), t.insurer && `Insured by ${t.insurer}`, t.warranty, ...(t.memberships ?? [])].filter(Boolean);
+---
+<Base title={`About ${site.brand.name}`} description={fill(a.story[0])}>
+  <section class="wrap page-top split"><div><h1>{a.title}</h1><div class="lede" style="margin-top:22px">{a.story.map((p: string) => <p>{fill(p)}</p>)}</div>{a.owner && <p class="price-tag">{a.owner}</p>}</div><div class="split-pic"><Pic id="barrow" priority /></div></section>
+  <section class="sec stone"><div class="wrap two top-align"><div><h2>How we like to work</h2></div><div class="drv"><div><h3>Draw it before digging it</h3><p>Moving a patio on paper takes a minute. Moving it in stone takes a week.</p></div><div><h3>Say what is under the surface</h3><p>The base, the drain and the pipe are on the scope, with depths. You should not have to trust what you cannot see.</p></div><div><h3>Plant for the second summer</h3><p>A new bed should look a little open on the first day. If it looks full, it was planted too tight.</p></div></div></div></section>
+  {proof.length > 0 && <section class="sec"><div class="wrap two top-align"><h2>License and insurance</h2><ul class="inc">{proof.map((p) => <li>{p}</li>)}</ul></div></section>}
+  <section class="sec"><div class="wrap split"><div class="split-pic"><Pic id="shovel" /></div><div><h2>Hours</h2><ul style="margin-top:18px">{site.contact.hours.map((h) => <li style="padding:10px 0;border-bottom:1px solid var(--line)">{h.days}, {h.time}</li>)}</ul><p style="margin-top:22px"><a class="more" href={`tel:${site.contact.tel}`}>{site.contact.phone}</a><br /><a class="more" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>{site.demo && <p class="small" style="margin-top:14px">Photos on this page are stock and do not show the crew.</p>}</div></div></section>
+  <Closing />
+</Base>

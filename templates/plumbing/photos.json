@@ -1,0 +1,163 @@
+{
+ "top": {
+  "src": "https://images.unsplash.com/photo-1749532125405-70950966b0e5",
+  "page": "https://unsplash.com/photos/jaP5ClBdIyU",
+  "author": "bhagya laxmi",
+  "alt": "Plumber in overalls working on the pipes behind an opened bathroom wall, toolbox on the toilet",
+  "ratio": "16:9",
+  "max": 2000,
+  "focus": "north",
+  "note": "same photo as 'plumber' (commit 6a1a001); raw lifted 12% brighter"
+ },
+ "top-tall": {
+  "src": "https://images.unsplash.com/photo-1749532125405-70950966b0e5",
+  "page": "https://unsplash.com/photos/jaP5ClBdIyU",
+  "author": "bhagya laxmi",
+  "alt": "Plumber in overalls working on the pipes behind an opened bathroom wall, toolbox on the toilet",
+  "ratio": "4:5",
+  "max": 1000,
+  "focus": "centre",
+  "note": "phone crop of 'top'"
+ },
+ "kitchen": {
+  "src": "https://images.pexels.com/photos/37468213/pexels-photo-37468213.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/37468213/",
+  "alt": "Bright kitchen with a pull-down faucet over a white sink",
+  "ratio": "3:2"
+ },
+ "sinkhands": {
+  "src": "https://images.pexels.com/photos/5495066/pexels-photo-5495066.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/5495066/",
+  "alt": "Hands under a running black kitchen faucet",
+  "ratio": "3:2"
+ },
+ "heater": {
+  "src": "https://images.pexels.com/photos/41329784/pexels-photo-41329784.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/41329784/",
+  "alt": "Tank water heater standing beside a furnace in a clean basement",
+  "ratio": "1:1",
+  "focus": "right"
+ },
+ "boiler": {
+  "src": "https://images.pexels.com/photos/7859953/pexels-photo-7859953.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/7859953/",
+  "alt": "Gloved hands working on the controls of a wall-hung boiler",
+  "ratio": "3:2"
+ },
+ "tankless": {
+  "src": "https://images.pexels.com/photos/9551366/pexels-photo-9551366.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/9551366/",
+  "alt": "Wall-hung water heater fitted inside a narrow cabinet",
+  "ratio": "4:3"
+ },
+ "bathgray": {
+  "src": "https://images.pexels.com/photos/41511234/pexels-photo-41511234.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/41511234/",
+  "alt": "Finished bathroom with a gray double vanity and white tiled tub",
+  "ratio": "3:2"
+ },
+ "tubtile": {
+  "src": "https://images.pexels.com/photos/40701259/pexels-photo-40701259.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/40701259/",
+  "alt": "Tub and shower with marble-look tile and black fixtures",
+  "ratio": "3:2"
+ },
+ "shower": {
+  "src": "https://images.pexels.com/photos/4194862/pexels-photo-4194862.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/4194862/",
+  "alt": "Chrome shower valve on a white tiled wall",
+  "ratio": "3:2"
+ },
+ "tubtap": {
+  "src": "https://images.pexels.com/photos/3609956/pexels-photo-3609956.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/3609956/",
+  "alt": "Chrome tub filler against white tile",
+  "ratio": "3:2"
+ },
+ "bathwhite": {
+  "src": "https://images.pexels.com/photos/35505514/pexels-photo-35505514.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/35505514/",
+  "alt": "White bathroom with a black shower head and trim",
+  "ratio": "4:3"
+ },
+ "toilet": {
+  "src": "https://images.pexels.com/photos/18559644/pexels-photo-18559644.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/18559644/",
+  "alt": "White toilet in a bright room with tile floor",
+  "ratio": "3:2"
+ },
+ "trench": {
+  "src": "https://images.pexels.com/photos/37627672/pexels-photo-37627672.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/37627672/",
+  "alt": "Open trench with pipe bedding ready for a new line",
+  "ratio": "16:9"
+ },
+ "bend": {
+  "src": "https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/39885416/",
+  "alt": "Hands bending copper pipe in a vise",
+  "ratio": "4:5"
+ },
+ "copper": {
+  "src": "https://images.pexels.com/photos/28169591/pexels-photo-28169591.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/28169591/",
+  "alt": "Row of new copper pipe fittings",
+  "ratio": "3:2"
+ },
+ "steel": {
+  "src": "https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/6419128/",
+  "alt": "Hands tightening a fitting on a steel pipe",
+  "ratio": "3:2"
+ },
+ "wrench": {
+  "src": "https://images.pexels.com/photos/16509869/pexels-photo-16509869.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/16509869/",
+  "alt": "Gloved hand tightening a pipe with a wrench",
+  "ratio": "3:2"
+ },
+ "homes": {
+  "src": "https://images.pexels.com/photos/15504477/pexels-photo-15504477.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/15504477/",
+  "alt": "Stucco houses on an Arizona street under a blue sky",
+  "ratio": "3:2",
+  "max": 2000
+ },
+ "valley": {
+  "src": "https://images.pexels.com/photos/34873752/pexels-photo-34873752.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/34873752/",
+  "alt": "Aerial view of an Arizona neighborhood with mountains behind",
+  "ratio": "16:9",
+  "max": 2000
+ },
+ "sunset": {
+  "src": "https://images.pexels.com/photos/32371656/pexels-photo-32371656.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/32371656/",
+  "alt": "Phoenix at sunset seen from the foothills",
+  "ratio": "3:2"
+ },
+ "faucet": {
+  "src": "https://images.pexels.com/photos/6253786/pexels-photo-6253786.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/6253786/",
+  "alt": "Black spring faucet over a stainless sink",
+  "ratio": "3:2"
+ },
+ "tap": {
+  "src": "https://images.pexels.com/photos/5710332/pexels-photo-5710332.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/5710332/",
+  "alt": "Hand turning on a chrome bathroom faucet",
+  "ratio": "4:5"
+ },
+ "valves": {
+  "src": "https://images.pexels.com/photos/40786140/pexels-photo-40786140.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/40786140/",
+  "alt": "Two red valve wheels on a red pipe",
+  "ratio": "4:5"
+ },
+ "bathstone": {
+  "src": "https://images.pexels.com/photos/35493890/pexels-photo-35493890.jpeg?w=2400",
+  "page": "https://www.pexels.com/photo/35493890/",
+  "alt": "Bathroom with stone tile around the tub and a white vanity",
+  "ratio": "3:2"
+ }
+}

@@ -1,0 +1,13 @@
+---
+/** Responsive AVIF/WebP photo made by `npm run photos`. Usage: <Photo site photos={manifest} id="hero" sizes="100vw" priority /> */
+interface P { alt: string; width: number; height: number; color: string; widths: number[] }
+interface Props { photos: Record<string, P>; id: string; sizes: string; priority?: boolean; class?: string; alt?: string }
+const { photos, id, sizes, priority, class: cls, alt } = Astro.props;
+const p = photos[id];
+if (!p) throw new Error(`Photo "${id}" is not in photos.manifest.json. Add it to photos.json and run: npm run photos <trade>`);
+const set = (ext: string) => p.widths.map((w) => `/photos/${id}-${w}.${ext} ${w}w`).join(', ');
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <img src={`/photos/${id}-${p.widths[Math.min(1, p.widths.length - 1)]}.webp`} srcset={set('webp')} sizes={sizes} width={p.width} height={p.height} alt={alt ?? p.alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding={priority ? 'auto' : 'async'} style={`background:${p.color}`} />
+</picture>

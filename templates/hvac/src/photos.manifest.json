@@ -1,0 +1,340 @@
+{
+ "top-tall": {
+  "alt": "Technician checking an outdoor AC unit beside a white house",
+  "width": 1200,
+  "height": 831,
+  "color": "rgb(216 216 232)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "page": "https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/",
+  "author": "Kathleen Austin Kuhn"
+ },
+ "tech": {
+  "alt": "Technician shining a flashlight into the top of an outdoor AC unit beside a white house",
+  "width": 1600,
+  "height": 900,
+  "color": "rgb(216 216 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/",
+  "author": ""
+ },
+ "hero": {
+  "alt": "Bright living room with a vaulted ceiling, an air register high on the wall and sun coming through tall windows",
+  "width": 2000,
+  "height": 1125,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ],
+  "page": "https://www.pexels.com/photo/bright-and-spacious-modern-living-room-interior-37184168/",
+  "author": ""
+ },
+ "top": {
+  "alt": "Heat pump beside a white house, with small evergreens on each side",
+  "width": 2400,
+  "height": 1600,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2400
+  ],
+  "page": "https://www.pexels.com/photo/plants-near-air-conditioner-and-building-wall-20046693/",
+  "author": "alpha innotec"
+ },
+ "open-unit": {
+  "alt": "Technician working on an outdoor unit with its side panel removed",
+  "width": 1600,
+  "height": 1200,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/man-drilling-an-aircon-casing-5463581/",
+  "author": "José Andrés Pacheco Cortes"
+ },
+ "meter": {
+  "alt": "Hands holding meter probes against the wiring of a motor",
+  "width": 1600,
+  "height": 2000,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/technician-testing-electrical-motor-wires-33531832/",
+  "author": ""
+ },
+ "gauges": {
+  "alt": "Technician reading refrigerant gauges connected to an outdoor unit",
+  "width": 1600,
+  "height": 1200,
+  "color": "rgb(24 24 24)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/man-checking-an-air-conditioner-5463575/",
+  "author": "José Andrés Pacheco Cortes"
+ },
+ "basement": {
+  "alt": "Clean white basement with a gas furnace, trunk duct and water heater",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/unfinished-basement-with-hvac-and-water-heater-41329784/",
+  "author": ""
+ },
+ "ductless-out": {
+  "alt": "Slim ductless outdoor unit on brackets against white vinyl siding",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/air-conditioning-unit-on-residential-wall-41253532/",
+  "author": ""
+ },
+ "heatpump": {
+  "alt": "Heat pump on a low plinth beside a house, with small evergreens on each side",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/plants-near-air-conditioner-and-building-wall-20046693/",
+  "author": "alpha innotec"
+ },
+ "head": {
+  "alt": "Living room with a ductless indoor unit high on the wall above a sofa",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/a-cozy-couch-near-the-window-and-plants-6914713/",
+  "author": ""
+ },
+ "furnace": {
+  "alt": "Furnace with sheet metal ducts and flue pipe under open basement joists",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(152 152 152)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/modern-unfinished-basement-with-utility-setup-41329783/",
+  "author": ""
+ },
+ "thermostat": {
+  "alt": "White thermostat on a plain wall",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/white-thermostat-hanging-on-the-wall-7616651/",
+  "author": "Erik Mclean"
+ },
+ "family": {
+  "alt": "Family at home on a bright winter day with bare trees outside the window",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/family-on-a-living-room-7641479/",
+  "author": ""
+ },
+ "register": {
+  "alt": "Living room with an air register low on the wall under a wide window",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 184 168)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/sofas-in-a-living-room-10847172/",
+  "author": ""
+ },
+ "snow": {
+  "alt": "Snow-covered houses and cars on a residential street",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 216 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/houses-with-parked-cars-covered-in-snow-6220207/",
+  "author": "Lalada"
+ },
+ "skyline": {
+  "alt": "Kansas City skyline seen across the river at dusk",
+  "width": 1600,
+  "height": 900,
+  "color": "rgb(104 104 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/city-skyline-under-blue-sky-5660080/",
+  "author": ""
+ },
+ "house-porch": {
+  "alt": "Bungalow with a deep front porch and a brick walkway",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(120 184 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/walkway-of-a-bungalow-house-5353946/",
+  "author": ""
+ },
+ "house-ranch": {
+  "alt": "Long ranch house with an attached garage and yellow fall trees",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(104 104 104)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/house-in-autumn-10847173/",
+  "author": ""
+ },
+ "house-bungalow": {
+  "alt": "Raised bungalow with a porch and a dormer in late fall",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/yellow-and-white-wooden-house-near-bare-trees-4061970/",
+  "author": ""
+ },
+ "house-two": {
+  "alt": "Two-story house with cream siding and dark shutters",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(56 56 56)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/photo-of-house-under-blue-sky-10628388/",
+  "author": ""
+ },
+ "house-brick": {
+  "alt": "Brick ranch house with a two-car garage and a wide lawn",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(88 104 168)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/green-grass-lawn-near-white-and-brown-house-under-blue-sky-6267516/",
+  "author": ""
+ },
+ "house-split": {
+  "alt": "Split-level house with brick and siding and a small stone patio",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/a-beautiful-white-house-5661021/",
+  "author": ""
+ },
+ "house-new": {
+  "alt": "Two-story house with grey siding on a newer suburban street",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(232 232 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/american-suburban-neighborhood-houses-8504300/",
+  "author": ""
+ }
+}

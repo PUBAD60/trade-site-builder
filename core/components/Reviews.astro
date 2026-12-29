@@ -1,0 +1,13 @@
+---
+/** Reviews with the record beside them: rating, years, jobs done. Colours come from the site's own .hrev rule. */
+import type { SiteConfig } from '../lib/config';
+import ReviewCards from './ReviewCards.astro';
+interface Props { site: SiteConfig; title?: string; pick?: number[] }
+const { site, title = 'What customers say', pick = [0, 1, 2] } = Astro.props;
+const list = pick.map((i) => site.reviews[i]).filter(Boolean);
+---
+<section class="hrev"><div class="hw hs">
+  <div class="hhead"><h2 class="h2">{title}</h2><a class="hbtn soft" href="/reviews/">Read all reviews</a></div>
+  <ReviewCards site={site} items={list} bar />
+  {site.demo && <p class="hfoot">Sample reviews and figures. Put your own in site.config.ts.</p>}
+</div></section>

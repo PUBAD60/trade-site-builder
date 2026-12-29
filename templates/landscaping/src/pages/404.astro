@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import site from '../../site.config';
+---
+<Base title={`Page not found | ${site.brand.name}`} description="That page is not here." noindex>
+  <section class="wrap page-top split" style="padding-bottom:clamp(64px,8vw,112px)"><div><h1>This path does not go anywhere</h1><p class="lede">The page has moved or never existed. These do:</p><div class="area-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/our-work/">Our work</a><a href="/pricing/">Prices</a><a href={site.cta.href}>{site.cta.label}</a></div></div><div class="split-pic"><Pic id="steps" priority /></div></section>
+</Base>

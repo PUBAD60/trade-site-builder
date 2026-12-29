@@ -1,0 +1,16 @@
+---
+/** Trust strip: customers served, years, then client logos. trust.clients in site.config.ts takes a name plus either `logo` (image path) or `mark` (24px svg path). */
+import type { SiteConfig } from '../lib/config';
+const { site, title } = Astro.props as { site: SiteConfig; title: string }; const p = site.trust?.proof, cl = site.trust?.clients ?? [];
+const years = p?.since ? new Date().getFullYear() - p.since : 0;
+---
+{(p || cl.length > 0) && <section class="clients" aria-label="Who we work for"><div class="wrap clients-in">
+  <dl>{p?.jobs && <div><dt>{p.jobsLabel}</dt><dd>{p.jobs.toLocaleString('en-US')}+</dd></div>}{years > 0 && <div><dt>Years in {site.contact.city}</dt><dd>{years}</dd></div>}</dl>
+  {cl.length > 0 && <div class="clients-by"><p>{title}{site.demo && ' (sample names)'}</p><ul>{cl.map((c) => <li>{c.logo ? <img src={c.logo} alt={c.name} height="32" loading="lazy" /> : <><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={c.mark} /></svg><span>{c.name}</span></>}</li>)}</ul></div>}
+</div></section>}
+<style>
+  .clients-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px clamp(40px,6vw,100px);align-items:center;padding-block:clamp(40px,4.5vw,64px)}
+  dl{display:flex;gap:clamp(28px,3vw,48px);margin:0}dl div{display:flex;flex-direction:column-reverse}dd{margin:0;font:500 clamp(2rem,1.6rem + 1vw,2.625rem)/1.05 var(--font-display);letter-spacing:-.03em}dt{margin-top:6px;color:var(--muted)}
+  p{margin:0 0 14px;color:var(--muted)}ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px clamp(24px,2.6vw,44px)}li{display:flex;align-items:center;gap:10px;font:600 1.125rem/1.1 var(--font-display);letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 78%,#fff)}
+  @media(max-width:900px){.clients-in{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,13 @@
+---
+import site from '../../site.config';
+import Base from '../layouts/Base.astro'; import HouseCheck from '../components/HouseCheck.astro'; import Quote from '../components/Quote.astro';
+import { rooms } from '../../content/rooms'; import { signs, signsFor, find } from '../../content/finder';
+---
+<Base title="House check: what is it, and how urgent?" description="Pick the room and the sign, and see the two or three pests it most likely is, how soon to act and what to do until we arrive.">
+  <HouseCheck title="House check" intro="Pick the room and the sign. The picture and the list do the same job, so use whichever is easier." />
+  <section class="sec"><div class="wrap">
+    <div class="sec-head" id="list"><h2>The whole list, room by room</h2><p>Everything the house check knows, in plain text.</p></div>
+    <div class="faq">{rooms.map((r) => <details><summary>{r.name}</summary><dl class="rows list-room">{signsFor(r.id).map((s) => <div><dt>{s.name}</dt><dd>{find(r.id, s.id).list.map((c, i, a) => <><a href={c.href}>{c.name}</a>{i < a.length - 1 && ', '}</>)}</dd></div>)}</dl></details>)}</div>
+  </div></section>
+  <Quote title="Want us to take a look?" intro="Your answers above are carried into the form." />
+</Base>

@@ -1,0 +1,10 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Band from '../../components/Band.astro'; import Reviews from '../../components/Reviews.astro';
+---
+<Base title="Reviews" description={`What homeowners say about working with ${site.brand.name}.`} crumbs={[['Reviews', '/reviews/']]}>
+  <Title title="Reviews, good and less good" lede={site.demo ? 'Written samples, to show the layout. Real reviews go here with a link to where each was posted.' : 'We show them as they were written, with a link to where each was posted.'} />
+  <section class="wrap end">{site.reviews.length ? <Reviews /> : <p class="lede">We are collecting our first reviews. Ask us for the addresses of recent roofs and go and look at them.</p>}</section>
+  <Band />
+</Base>
+<style>.end{padding-bottom:var(--sec)}</style>

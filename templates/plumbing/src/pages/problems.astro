@@ -1,0 +1,21 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Answer from '../components/Answer.astro'; import QuotePanel from '../components/QuotePanel.astro';
+import { rooms, urgency } from '../content/finder'; import { crumbs } from '@core/lib/schema';
+---
+<Base title={`Common plumbing problems, room by room | ${site.brand.name}`} description="Pick the room and what you see. Get the likely cause, how urgent it is, what to do now and how it is priced." schema={[crumbs(site, [['Home', '/'], ['Common problems', '/problems/']])]}>
+  <PageHead title="Common problems" lead="The same answers as the house plan, as a list. Water or sewage on the floor? Start with the emergency steps."><div class="btns"><a class="btn" href="/emergency/">Emergency steps</a></div></PageHead>
+  <div class="wrap pr"><nav aria-label="Rooms"><ul>{rooms.map((r) => <li><a href={`#room-${r.id}`}>{r.name}</a></li>)}</ul></nav>
+    <div>{rooms.map((r) => <section id={`room-${r.id}`}><h2>{r.name}</h2><div class="faq">{r.symptoms.map((s) => <details id={s.id}><summary><span>{s.label}<small class="soft">{urgency[s.urgency].label}</small></span></summary><div class="in"><Answer room={r} s={s} /></div></details>)}</div></section>)}</div></div>
+  <QuotePanel title="Still not sure?" />
+</Base>
+<style>
+  .pr{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,6vw,96px);padding-block:var(--band)}nav{position:sticky;top:110px;align-self:start}nav a{display:flex;align-items:center;min-height:46px;font-weight:600}section{scroll-margin-top:96px}section+section{margin-top:clamp(48px,6vw,80px)}h2{margin-bottom:20px}
+  small{display:block;font-weight:400;font-size:1rem;margin-top:2px}.in{padding:10px 0 36px;max-width:640px}details{scroll-margin-top:96px}
+  @media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr)}nav{position:static}nav ul{display:flex;flex-wrap:wrap;gap:0 20px}}
+</style>
+<script>
+  import { prefill } from '../client/quote-extra';
+  const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView({ block: 'start' }); } };
+  addEventListener('hashchange', open); open();
+  document.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('[data-prefill]'); if (!a) return; e.preventDefault(); prefill(JSON.parse(a.dataset.prefill!)); document.getElementById('quote-form')!.scrollIntoView({ block: 'start' }); });
+</script>

@@ -1,0 +1,14 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+const p = site.extra!.plans;
+---
+<Base title="Terms" description={`The terms for quotes, visits, plans and canceling with ${site.brand.name}`}>
+  <div class="wrap"><Crumbs items={[]} here="Terms" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>Terms</h1><p class="lead">The written agreement you sign for a job comes first. This page covers everything else.</p>{site.demo && <p class="fine">Sample text. A lawyer should review it before use.</p>}</div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><div class="prose">
+    <h2>Prices</h2><p>Plan prices on this site apply to homes in our area up to the size shown. Ranges are a guide. The price that counts is the one we give you in writing before work starts.</p>
+    <h2>Plans and canceling</h2><p>Minimum term: {p.minimumTerm.toLowerCase()}. Fee to cancel: {p.cancelFee}. {p.notice}. If a visit is already under way, it is charged.</p>
+    <h2>Your part</h2><ul><li>Give us access and prepare the rooms we list</li><li>Tell us about pets, health conditions, wells, ponds and hives</li><li>Stay out of treated areas for the time on your visit note</li></ul>
+    <h2>The house check</h2><p>The house check on this site suggests likely causes from two answers. It is not a diagnosis, an inspection or medical advice.</p>
+    <h2>Guarantee</h2><p>The <a href="/guarantee/">guarantee page</a> says what we do if pests come back, and what is left out.</p></div></div></section>
+</Base>

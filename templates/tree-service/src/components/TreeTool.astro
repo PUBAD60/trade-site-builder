@@ -1,0 +1,94 @@
+---
+/** "What will the tree look like after?" Stills first; the 3D scene loads near the screen on desktops. Phones and tablets never start WebGL:
+ *  they swap ready-made pictures, three angles per view (tree-tool/pictures.mjs), so every tap, arrow and swipe answers at once. */
+import { modes as all } from '../lib/modes'; import site from '../../site.config';
+interface Props { only?: string[]; start?: string; level?: 'h2' | 'h3'; title?: string; /** start with the orange "what comes off" layer on */ cuts?: boolean }
+const { only, start = 'now', title = 'What will the tree look like after?', cuts: cutsOn = false } = Astro.props;
+const modes = only ? all.filter((m) => only.includes(m.id)) : all, first = modes.find((m) => m.id === start)!, sid = first.id + (cutsOn && first.cuts ? '-cuts' : '');
+const set = (id: string, size: string, ext: string) => (size === 'wide' ? [900, 1500] : [480, 800]).map((w) => `/tree/${id}-${size}-${w}.${ext} ${w}w`).join(', ');
+---
+<div class="tt" data-tt data-viewer data-href={site.cta.href} data-modes={JSON.stringify(modes)}>
+  <div class="tt-view" data-scene>
+    <picture data-pic>
+      <source media="(max-width:760px)" type="image/avif" srcset={set(sid, 'tall', 'avif')} sizes="100vw" />
+      <source media="(max-width:760px)" type="image/webp" srcset={set(sid, 'tall', 'webp')} sizes="100vw" />
+      <source type="image/avif" srcset={set(sid, 'wide', 'avif')} sizes="(max-width:1100px) 100vw, 860px" />
+      <img src={`/tree/${sid}-wide-900.webp`} srcset={set(sid, 'wide', 'webp')} sizes="(max-width:1100px) 100vw, 860px" width="1500" height="1000" alt={first.alt} loading="lazy" decoding="async" data-img />
+    </picture>
+    <div class="tt-turn"><button type="button" data-turn="-1" aria-label="Turn the view left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button><button type="button" data-turn="1" aria-label="Turn the view right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></button></div>
+  </div>
+  <div class="tt-side">
+    <h2 class="tt-title">{title}</h2>
+    <fieldset class="tt-modes"><legend>Pick a cut</legend>{modes.map((m) => <label class:list={[m.id === 'top' && 'no']}><input type="radio" name="tt-mode" value={m.id} checked={m.id === first.id} /><span>{m.name}</span></label>)}</fieldset>
+    <div class="tt-out" aria-live="polite"><p data-text>{first.text}</p><p class="tt-price" data-price-row hidden={!first.price}><span class="tag" data-price>{first.price}</span> <span class="small muted">Typical for a tree like this one. Not a quote.</span></p></div>
+    <label class="tt-cuts" data-cuts-row><input type="checkbox" data-cuts checked={cutsOn} /><span>Show what comes off, in orange</span></label>
+    <a class="btn" data-go href={site.cta.href}>Get a quote</a>
+    <p class="small muted">A 3D model of one oak. Your tree will differ.</p>
+  </div>
+</div>
+<style>
+  .tt{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);background:var(--surface);border-radius:var(--r-lg);overflow:hidden}
+  .tt-view{position:relative;min-height:600px;background:var(--line);overflow:hidden}
+  .tt-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
+  .tt-turn{display:none;position:absolute;left:16px;bottom:16px;gap:8px;z-index:2}.tt-view[data-state=live] .tt-turn,.tt-view[data-state=pictures] .tt-turn{display:flex}
+  .tt-turn button{min-width:48px;min-height:48px;display:grid;place-items:center;background:var(--surface);color:var(--ink);border:0;border-radius:var(--r-md);cursor:pointer;font-weight:600;transition:background-color .16s}.tt-turn button:hover{background:var(--accent);color:var(--on-accent)}
+  .tt-side{padding:clamp(20px,2.4vw,36px);display:grid;gap:18px;align-content:start}
+  .tt-title{font-size:clamp(1.5rem,1.2rem + 1vw,1.9rem)}
+  .tt-modes{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}.tt-modes legend{padding:0;margin-bottom:8px;font-weight:600}
+  .tt-modes label{position:relative;cursor:pointer}.tt-modes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .tt-modes span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:1rem;transition:background-color .16s,box-shadow .16s}
+  .tt-modes label:hover span{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .tt-modes input:checked+span{background:var(--primary);color:var(--on-primary);box-shadow:none}.tt-modes .no span{text-decoration:line-through;text-decoration-thickness:2px}
+  .tt-modes input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+  .tt-out{min-height:11rem;display:grid;gap:14px;align-content:start}.tt-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.tt-price[hidden]{display:none}
+  .tt-cuts{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}.tt-cuts input{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}.tt-cuts:has(:disabled){color:var(--muted);cursor:default}
+  @media(max-width:1000px){.tt{grid-template-columns:1fr}.tt-view{min-height:0;aspect-ratio:3/2}.tt-out{min-height:0}}
+  /* Phones: the picture fills the width, a sheet overlaps its lower edge with one swipeable row of cuts, then the orange switch, then the text. */
+  @media(max-width:760px){
+    .tt{margin-inline:-16px;border-radius:0;background:none;overflow:visible}
+    .tt-view{aspect-ratio:auto;height:clamp(300px,calc(100svh - 330px),480px);max-height:none}.tt-view img{object-position:50% 60%}
+    .tt-turn{bottom:36px}
+    .tt-side{position:relative;z-index:3;margin-top:-24px;padding:8px 0 24px;gap:12px;background:var(--surface);border-radius:24px 24px 0 0}
+    .tt-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .tt-modes{order:1;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:10px 16px 4px;scroll-padding-inline:16px}.tt-modes::-webkit-scrollbar{display:none}
+    .tt-modes legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tt-modes label{flex:none;scroll-snap-align:start}.tt-modes span{white-space:nowrap}
+    .tt-cuts{order:2;padding-inline:16px}.tt-out{order:3;min-height:0;padding-inline:16px}.tt-side>.btn{order:4;margin-inline:16px}.tt-side>.small{order:5;padding-inline:16px}
+  }
+</style>
+<script>
+  type MountScene = typeof import('@core/client/scene').mountScene;
+  import type { TreeApi, Mode } from '../client/tree';
+  document.querySelectorAll<HTMLElement>('[data-tt]').forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const modes = JSON.parse(root.dataset.modes!) as { id: Mode; name: string; cut: string; job: string; price: string; cuts: boolean; text: string; alt: string }[];
+    const view = $('[data-scene]'), img = $<HTMLImageElement>('[data-img]'), cuts = $<HTMLInputElement>('[data-cuts]'), go = $<HTMLAnchorElement>('[data-go]');
+    let api: TreeApi | null = null, asked = false, angle = 1, job = 0, near = false;
+    const auto = matchMedia('(min-width:1000px) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const key = () => { const m = picked(); return m.id + (cuts.checked && m.cuts ? '-cuts' : ''); };
+    async function pic() { if (!near) return; const id = ++job, src = `/tree/p/${key()}-${view.clientWidth < view.clientHeight * 1.25 ? 'tall' : 'wide'}-${angle}.webp`, i = new Image(); i.src = src; try { await i.decode(); } catch { if (id === job) view.dataset.missing = src; return; } if (id !== job) return; root.querySelectorAll('source').forEach((s) => s.remove()); img.removeAttribute('srcset'); img.src = src; view.dataset.shown = src; }
+    const picked = () => modes.find((m) => m.id === $<HTMLInputElement>('input[name=tt-mode]:checked').value)!;
+    const still = (id: string) => { root.querySelectorAll<HTMLSourceElement>('source').forEach((s) => { s.srcset = s.srcset.replace(/\/tree\/[a-z]+(-cuts)?-(wide|tall)/g, `/tree/${id}-$2`); }); img.srcset = img.srcset.replace(/\/tree\/[a-z]+(-cuts)?-(wide|tall)/g, `/tree/${id}-$2`); };
+    const update = () => {
+      const m = picked(); cuts.disabled = !m.cuts; const on = cuts.checked && m.cuts;
+      $('[data-text]').textContent = m.text; $('[data-price]').textContent = m.price; $('[data-price-row]').hidden = !m.price; img.alt = m.alt;
+      const q = new URLSearchParams(); if (m.job) q.set('job', m.job); if (m.cut) q.set('cut', m.cut); if (m.job === 'remove') q.set('grind', 'yes');
+      if (m.id === 'top') { go.textContent = 'See reduction instead'; go.setAttribute('href', '#tree'); } else { go.textContent = m.job ? 'Quote this' : 'Get a quote'; go.setAttribute('href', root.dataset.href! + (q.size ? `?${q}` : '')); }
+      if (api) api.set(m.id, on); if (auto) still(m.id + (on ? '-cuts' : '')); else pic();
+    };
+    root.addEventListener('change', update);
+    go.addEventListener('click', (e) => { const m = picked(); if (m.id === 'top') { e.preventDefault(); const r = root.querySelector<HTMLInputElement>('input[value=reduce]')!; r.checked = true; r.focus({ preventScroll: true }); update(); return; } if (m.job) for (const [id, value] of [['job', m.job], ['cut', m.cut], ['grind', m.job === 'remove' ? 'yes' : '']]) if (value) document.dispatchEvent(new CustomEvent('quote:set', { detail: { id, value } })); });
+    const mount = async () => { if (asked) return; asked = true; try { const [{ buildTree, FRAME }, { mountScene }] = await Promise.all([import('../client/tree'), import('@core/client/scene')]) as [typeof import('../client/tree'), { mountScene: MountScene }]; api = await mountScene(view, FRAME[view.clientWidth < view.clientHeight * 1.25 ? 'tall' : 'wide'], buildTree); } catch { api = null; } (view as any).tree = api; /* used by tree-tool/pictures.mjs */ if (api) { const m = picked(); if (m.id !== 'now') api.set(m.id, cuts.checked && m.cuts, true); } };
+    if (auto) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); mount(); } }, { rootMargin: '200px' }); io.observe(view); }
+    else {
+      view.dataset.state = 'pictures'; img.draggable = false;
+      const turn = (d: number) => { const n = Math.max(0, Math.min(2, angle + Math.sign(d))); if (n !== angle) { angle = n; pic(); } };
+      root.querySelectorAll<HTMLElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
+      // Swipe sideways to turn; up and down still scrolls the page.
+      let x = 0, on = false; view.style.touchAction = 'pan-y';
+      view.addEventListener('pointerdown', (e) => { on = true; x = e.clientX; }); view.addEventListener('pointercancel', () => { on = false; }); view.addEventListener('pointerup', () => { on = false; });
+      view.addEventListener('pointermove', (e) => { if (on && Math.abs(e.clientX - x) > 36) { turn(e.clientX > x ? -1 : 1); x = e.clientX; on = false; } });
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); near = true; pic(); } }, { rootMargin: '400px' }); io.observe(view);
+    }
+    update();
+  });
+</script>

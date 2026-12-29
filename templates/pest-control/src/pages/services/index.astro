@@ -1,0 +1,9 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+---
+<Base title={`Pest control services in ${site.contact.city}`} description="General plans, one-time visits, termites, rodents, bed bugs, mosquitoes and wildlife. What each includes and what it costs." schema={[crumbs(site, [['Home', '/'], ['Services', '/services/']])]}>
+  <div class="wrap"><Crumbs items={[]} here="Services" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>Services and what they cost</h1><p class="lead">Plans have a set price by home size. One-time visits depend on home size too, and we confirm those by phone. The other ranges need an inspection. {site.extra!.inspection}</p></div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><ul class="svc">{site.services.map((s) => <li><a href={`/services/${s.slug}/`}><Photo photos={photos} id={s.image!} sizes="200px" alt="" /><h2>{s.name}</h2><p>{s.short}</p><b>{s.price}</b></a></li>)}</ul></div></section>
+  <Cta title="Not sure which one you need?" body="Tell us the room and the sign. We will match it to the right job." href="/find/" label="Start the house check" />
+</Base>

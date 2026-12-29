@@ -1,0 +1,12 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro'; import Coverage from '@core/components/Coverage.astro';
+import site from '../../../site.config';
+---
+<Base title={`Areas we cover around ${site.contact.city} | ${site.brand.name}`} description={`Check your ZIP code. We work in ${site.areas.map((a) => a.name).join(', ')}.`}>
+  <div class="wrap page-top two"><div><h1>Where we work</h1><p class="lede">Close enough to come back when something needs a second look.</p></div><Coverage site={site} label="Check your ZIP code" /></div>
+  <div class="wrap wide-pic"><Pic id="denver-wide" sizes="(min-width: 1384px) 1272px, 100vw" priority /></div>
+  <section class="sec"><div class="wrap places">{site.areas.map((a) => <a href={`/areas/${a.slug}/`}><h2>{a.name}</h2><p>{a.note!.split('. ')[0]}.</p></a>)}</div></section>
+  <Closing title="Just outside the list?" text="Call and ask. If the job makes sense for both of us, we will say yes." />
+  <section class="sec"><AreaMap site={site} title="On the map" towns={false} /></section>
+</Base>

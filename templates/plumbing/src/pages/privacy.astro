@@ -1,0 +1,16 @@
+---
+import { phone } from '../content/price';
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; const c = site.contact;
+---
+<Base title={`Privacy | ${site.brand.name}`} description={`What ${site.brand.name} collects through this website, why, and how to have it deleted.`}>
+  <PageHead title="Privacy" lead="What we collect, why, and how to have it deleted.">{site.demo && <p class="sample">Draft text for a sample site. Have a lawyer check it before launch.</p>}</PageHead>
+  <section class="band"><div class="wrap prose">
+    <h2 style="margin-top:0">What you send us</h2><p>The quote form asks for the problem, your ZIP code, your name and phone number. Email, notes and photos are optional.</p>
+    <h2>What we use it for</h2><p>To call you back, price the job and do the work. We do not sell your details or pass them to other companies for their marketing.</p>
+    <h2>Text messages</h2><p>We text you only if you tick the box on the form. The box is empty until you tick it, and you can send the form without it. Reply STOP to any message to end them. We do not share mobile numbers or text consent with third parties for marketing.</p>
+    <h2>Who else sees it</h2><p>The companies that run our website, email and scheduling handle your details for us. We may also share them when the law requires it.</p>
+    <h2>How long we keep it</h2><p>As long as we need it for the job, for warranty and for tax records. Requests that do not become a job are deleted when we no longer need them.</p>
+    <h2>Your choices</h2><p>Ask us to show, correct or delete what we hold. Email <a href={`mailto:${c.email}`}>{c.email}</a> or call {phone}.</p>
+    <h2>Cookies</h2><p>This site sets no advertising or tracking cookies. If that changes, this page will say so first.</p>
+  </div></section>
+</Base>

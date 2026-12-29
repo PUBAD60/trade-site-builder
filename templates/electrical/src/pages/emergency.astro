@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, tel, phone, name, city } from '../lib/site';
+const now = [
+  ['Smoke, flames or sparks', 'Get everyone out. Call 911 from outside. Do not go back for the panel.'],
+  ['Burning smell, nothing visible', 'Leave the house and call 911. The fire department can check inside the wall with a thermal camera.'],
+  ['Someone has had a shock', 'Do not touch them while they are in contact with the power. Call 911. Switch off the main breaker only if you can reach it without going near them.'],
+  ['Power line down', 'Stay at least 35 feet away and treat it as live. Call 911, then your electric utility.'],
+  ['Water near the panel or outlets', 'Do not step into the water. Call us, and call your utility to cut the power from outside.'],
+  ['Hot or buzzing outlet that has stopped', 'Do not use it. Switch off that breaker if the panel is dry and cool. Then call us.'],
+  ['Whole house is dark', 'Look at the neighbors\' windows and your utility\'s outage map. If only your house is out, call us.'],
+];
+---
+<Base urgent title={`Electrical emergency in ${city} | ${name}`} description="What to do right now about a burning smell, sparks, a shock, a downed line or water near your panel, and who to call first.">
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Emergency" /><div class="callnow two wide-l" style="align-items:end"><div class="stack"><h1>Smoke, sparks or a burning smell?</h1><p class="lead" style="color:var(--ink)">Get everyone out and call 911 first. Call us once the fire department says it is clear.</p></div><div class="stack" style="justify-items:stretch"><a class="btn btn-main" href="tel:911">Call 911</a><a class="btn btn-line" href={tel}>Call {site.brand.short ?? name}: <span style="white-space:nowrap">{phone}</span></a></div></div></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap two wide-r"><div class="stack"><h2>What to do right now</h2><p class="lead">Find the line that fits. If you are not sure, treat it as the worst one.</p></div><dl class="dl">{now.map(([t, d]) => <div><dt style="color:var(--ink);font-weight:600">{t}</dt><dd style="font-weight:400">{d}</dd></div>)}</dl></div></section>
+  <section class="sec-tight grey"><div class="wrap two"><div class="stack"><h2>When we arrive</h2><p>We make it safe first, even if that means leaving one circuit off overnight. Then we find the cause, show you, and give you a price for the repair.</p><p>If the full fix needs parts or a permit, we leave you with as much of the house working as we can.</p></div>
+    <div><h2 style="margin-bottom:1rem">When to call</h2><dl class="dl">{site.contact.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>{site.contact.emergency && <p style="margin-top:1rem">{site.contact.emergency}</p>}</div></div></section>
+</Base>

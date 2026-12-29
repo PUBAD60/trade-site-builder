@@ -1,0 +1,11 @@
+---
+/** Client logo from the config when there is one, otherwise a small mark (three shingle courses) plus the name. */
+import site from '../../site.config';
+import Brand from '@core/components/Brand.astro';
+const { onDark } = Astro.props;
+const own = onDark ? site.brand.logoOnDark : site.brand.logo;
+---
+<span class="logo">
+  {!own && <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M1 1h13v8H1zM16 1h13v8H16zM1 11h6v8H1zM9 11h13v8H9zM24 11h5v8h-5zM1 21h13v8H1z"/><path class="logo-hot" d="M16 21h13v8H16z"/></svg>}
+  <Brand site={site} onDark={onDark} />
+</span>

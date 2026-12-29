@@ -1,0 +1,22 @@
+---
+/** Real hail-hit shingles with inspector-style marks. Positions are percentages of the photo. */
+import Pic from './Pic.astro';
+const marks = [
+  { x: 53, y: 66, w: 21, h: 17, t: 'A bruise', d: 'The hit knocked the granules off. The black you see is bare asphalt, and sun will now age it faster.' },
+  { x: 91, y: 56, w: 13, h: 11, t: 'A hit with a soft center', d: 'Press it and it gives, like a bruised apple. That means the mat below may be cracked.' },
+  { x: 47.5, y: 46, w: 13, h: 11, t: 'A broken edge', d: 'Hail chips corners and edges first. Water follows the break.' },
+];
+---
+<figure class="hail"><div class="hail-pic"><Pic id="hail" sizes="(min-width:900px) 58vw, 100vw" />{marks.map((m, i) => <span class="ring" style={`left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%`}><b>{i + 1}</b></span>)}</div>
+<figcaption><ol class="rows">{marks.map((m, i) => <li><i class="num">{i + 1}</i><div><h3>{m.t}</h3><p class="muted">{m.d}</p></div></li>)}</ol></figcaption></figure>
+<style>
+  .hail{display:grid;gap:clamp(24px,4vw,64px);align-items:center}
+  .hail-pic{position:relative}
+  .hail-pic :global(img){aspect-ratio:3/2}
+  .ring{position:absolute;transform:translate(-50%,-50%) rotate(-6deg);border:clamp(2px,.35vw,4px) solid var(--bg);border-radius:50%}
+  .ring b{position:absolute;left:100%;top:0;transform:translate(-60%,-55%) rotate(6deg);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--ink)}
+  li{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:18px 0}
+  i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-style:normal;font-weight:600}
+  h3+p{margin-top:4px}
+  @media (min-width:900px){.hail{grid-template-columns:7fr 5fr}}
+</style>

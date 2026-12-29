@@ -1,0 +1,45 @@
+---
+/** A repair price laid out the way the written quote looks. Pick a fault, read the lines. */
+import site from '../../site.config';
+import { usd } from '@core/lib/estimate';
+interface Props { ids?: string[] }
+const x = site.extra!, { ids = ['capacitor', 'flame-sensor', 'drain', 'igniter', 'blower-motor', 'compressor'] } = Astro.props;
+const list = ids.map((i) => x.repairs.find((r: any) => r.id === i)).filter(Boolean);
+---
+<div class="rs">
+  <fieldset class="rs-pick"><legend>Pick a common repair</legend>{list.map((r: any, i: number) => (
+    <label><input type="radio" name="rs" value={r.id} checked={i === 0} data-part={r.part} data-cost-range={`${usd(r.low)} to ${usd(r.high)}`} /><span><b>{r.part}</b><small>{r.plain}</small></span></label>))}</fieldset>
+  <div class="paper" aria-live="polite">
+    <p class="paper-h"><span class="display">Written price</span><span class="muted">Example</span></p>
+    <dl>
+      <div><dt>Visit and diagnosis</dt><dd>{usd(x.fees.visit)}</dd></div>
+      <div><dt><span data-name>{list[0].part}</span>, installed and tested</dt><dd data-cost>{usd(list[0].low)} to {usd(list[0].high)}</dd></div>
+      {x.fees.credited && <div><dt>Visit fee taken off when we do the repair</dt><dd>−{usd(x.fees.visit)}</dd></div>}
+      <div class="sum"><dt>You pay</dt><dd class="display" data-sum>{usd(list[0].low)} to {usd(list[0].high)}</dd></div>
+    </dl>
+    <p class="small muted">On the day you get one exact figure in place of the range, before any work starts. Say no and you owe only the visit: {usd(x.fees.visit)} on weekdays, {usd(x.fees.afterHours)} after hours.{site.demo && ' Sample prices.'}</p>
+  </div>
+</div>
+<style>
+  .rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+  .rs-pick{border:0;margin:0;padding:0;min-width:0;display:grid}
+  .rs-pick legend{font-weight:600;padding:0;margin-bottom:12px}
+  .rs-pick label{position:relative;display:block;border-top:1px solid var(--line)}.rs-pick label:last-child{border-bottom:1px solid var(--line)}
+  .rs-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+  .rs-pick span{display:grid;gap:1px;padding:13px 18px;transition:background-color .16s,color .16s;border-radius:var(--r-sm)}
+  .rs-pick b{font-weight:600;font-size:1.0625rem}.rs-pick small{font-size:1rem;color:var(--muted)}
+  .rs-pick label:hover span{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .rs-pick input:checked+span{background:var(--primary);color:var(--on-primary)}.rs-pick input:checked+span small{color:inherit}
+  .rs-pick input:focus-visible+span{outline:3px solid var(--primary);outline-offset:3px}
+  .paper{background:var(--surface);border-radius:var(--r-md);padding:clamp(24px,3vw,44px);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent),0 18px 40px -22px color-mix(in srgb,var(--ink) 35%,transparent)}
+  :global(.fill) .paper{background:var(--bg);box-shadow:none}
+  .paper-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:20px}.paper-h .display{font-size:1.6rem}
+  dl>div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+  dd{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sum{border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))!important;align-items:baseline;padding-top:20px!important}.sum dt{font-weight:600;font-size:1.125rem}.sum dd{font-size:clamp(1.5rem,1.1rem + 1.5vw,2.2rem)}
+  .paper p.small{margin-top:14px}
+  @media (max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.rs').forEach((s) => s.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; s.querySelector('[data-name]')!.textContent = i.dataset.part!; s.querySelectorAll('[data-cost],[data-sum]').forEach((n) => (n.textContent = i.dataset.costRange!)); }));
+</script>

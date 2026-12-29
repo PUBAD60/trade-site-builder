@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro';
+---
+<Base title={`Heating and cooling questions | ${site.brand.name}`} description="Straight answers on service fees, repair or replace, system size, heat pumps in winter, refrigerant, filters and permits." trail={[['Questions', '/faq/']]}>
+  <section class="wrap fq"><div><h1>Questions we get every week.</h1><p class="lead">If yours is not here, call. It is a normal thing to do.</p></div><Faq items={site.faq} /></section><Close />
+</Base>
+<style>.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,88px);align-items:start;padding-block:clamp(20px,3vw,40px) var(--sec)}.fq h1{font-size:clamp(2.35rem,1.4rem + 3vw,3.9rem)}.fq .lead{margin-top:18px}@media (max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}</style>

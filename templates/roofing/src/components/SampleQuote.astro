@@ -1,0 +1,46 @@
+---
+import site from '../../site.config';
+import { usd, quoteTotal } from '../lib/roof';
+const q = site.extra!.sampleQuote, total = quoteTotal(site), d = q.decking;
+---
+<div class="sheet" data-sheet data-total={total} data-rate={d.rate}>
+  <div class="sheet-top"><p class="disp">Sample quote</p><p class="muted">{q.job}</p></div>
+  <table class="table">
+    <thead><tr><th scope="col">Item</th><th scope="col" class="qty">Quantity</th><th scope="col" class="qty">Rate</th><th scope="col">Price</th></tr></thead>
+    <tbody>{q.lines.map((l: any) => <tr><td>{l.name}<span class="sub">{l.qty} {l.unit} at {usd(l.rate)}</span></td><td class="qty">{l.qty} {l.unit}</td><td class="qty">{usd(l.rate)}</td><td>{usd(l.qty * l.rate)}</td></tr>)}</tbody>
+    <tfoot><tr><th scope="row">Total</th><td class="qty"></td><td class="qty"></td><td><b>{usd(total)}</b></td></tr></tfoot>
+  </table>
+  <div class="deck">
+    <div><p><b>{d.name}</b></p><p>{usd(d.rate)} per {d.unit}, photographed before we change it.</p></div>
+    <div class="deck-step"><button type="button" data-less aria-label="One sheet fewer">−</button><p aria-live="polite"><b class="num" data-n>0</b> <span data-word>sheets</span></p><button type="button" data-more data-max={d.max} aria-label="One sheet more">+</button></div>
+    <p class="deck-sum">With decking: <b class="num" data-sum>{usd(total)}</b></p>
+  </div>
+  <p class="small muted sheet-terms">{q.terms}</p>
+</div>
+<style>
+  .sheet{background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);padding:clamp(18px,2.6vw,38px)}
+  .sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:14px}
+  .disp{font-size:1.625rem;line-height:1.1}
+  .table th,.table td{padding-block:10px;line-height:1.35}
+  .sub{display:block;color:var(--muted);font-size:1rem}
+  .qty{white-space:nowrap}.qty,.table th.qty{text-align:right;padding-left:12px}
+  tfoot th,tfoot td{border-bottom:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));font-size:1.25rem;font-family:var(--font-display);font-weight:600;padding-top:14px!important}
+  tbody tr:last-child td{border-bottom:0}
+  .deck{display:grid;gap:14px 24px;margin-top:10px;padding:18px;background:var(--surface);border-radius:var(--r-md)}
+  .deck-step{display:flex;align-items:center;gap:8px}.deck-step p{min-width:6.2em;text-align:center}
+  .deck-step button{width:46px;height:46px;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-md);background:var(--bg);font-size:1.5rem;line-height:1}
+  .deck-step button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+  .deck-step button:disabled{opacity:.35;cursor:default}
+  .deck-sum b{font:600 1.375rem/1 var(--font-display);margin-left:4px}
+  .sheet-terms{margin-top:16px}
+  @media (max-width:619px){.qty{display:none}.deck-step{justify-content:space-between}}
+  @media (min-width:620px){.sub{display:none}.deck{grid-template-columns:1fr auto;align-items:center}.deck-sum{grid-column:1/-1}}
+</style>
+<script>
+  import { usd } from '../lib/roof';
+  document.querySelectorAll<HTMLElement>('[data-sheet]').forEach((s) => {
+    const $ = <E extends HTMLElement>(q: string) => s.querySelector<E>(q)!, less = $<HTMLButtonElement>('[data-less]'), more = $<HTMLButtonElement>('[data-more]'); let n = 0;
+    const set = (d: number) => { n += d; $('[data-n]').textContent = String(n); $('[data-word]').textContent = n === 1 ? 'sheet' : 'sheets'; $('[data-sum]').textContent = usd(Number(s.dataset.total) + n * Number(s.dataset.rate)); less.disabled = n === 0; more.disabled = n >= Number(more.dataset.max); };
+    less.addEventListener('click', () => set(-1)); more.addEventListener('click', () => set(1)); set(0);
+  });
+</script>

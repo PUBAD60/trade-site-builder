@@ -1,0 +1,6 @@
+---
+import site from '../../site.config'; import ReviewCards from '@core/components/ReviewCards.astro';
+const { max = 99, bar = false } = Astro.props; const list = site.reviews.slice(0, max);
+---
+{list.length > 0 && <ReviewCards site={site} items={list} bar={bar} />}
+{list.length > 0 && site.demo && <p class="small muted note">These reviews are written samples that show the layout. They are not from real customers.</p>}

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Coverage from '@core/components/Coverage.astro';
+import { site, name, city, region, tel, phone, covered } from '../lib/site';
+---
+<Base title={`Contact ${name}, ${city}`} description={`Call ${phone}, email, or send the job online. Hours and service area for ${city}.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Contact" /><div class="two wide-l"><div class="stack"><h1>Call, or send us the job</h1><p class="lead">Smoke, sparks or a burning smell: get out and call 911. For a hot or buzzing outlet, call us. For anything else, use whichever you prefer.</p>
+    <a class="big" href={tel}>{phone}</a><div class="btns"><a class="btn btn-main" href={site.cta.href}>{site.cta.label}</a><a class="btn btn-line" href="/emergency/">Emergency steps</a></div></div>
+    <div><dl class="dl">{site.contact.hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}{site.contact.emergency && <div><dt>After hours</dt><dd style="font-weight:400">{site.contact.emergency}</dd></div>}<div><dt>Email</dt><dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd></div><div><dt>Based in</dt><dd>{[site.contact.street, `${city}, ${region}`, site.contact.postal].filter(Boolean).join(', ')}</dd></div></dl></div></div></div></section>
+  <section class="sec-tight grey"><div class="wrap two"><h2>Check we cover your ZIP</h2><Coverage site={covered} yes="Yes, we cover that ZIP." label="Your ZIP code" /></div></section>
+</Base>
+<style>.big{display:inline-flex;align-items:center;min-height:56px;font-family:var(--font-display);font-weight:600;font-size:clamp(2.2rem,1.6rem + 3vw,3.8rem);line-height:1.1;letter-spacing:-.02em;color:var(--primary);text-decoration:none}</style>

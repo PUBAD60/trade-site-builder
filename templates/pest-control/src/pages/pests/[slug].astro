@@ -1,0 +1,16 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import { pests } from '../../../content/pests';
+export const getStaticPaths = () => pests.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props, s = service(p.service), low = p.name.toLowerCase();
+---
+<Base title={`${p.name} in ${site.contact.city}: signs, urgency and cost`} description={`${p.line} Signs of ${low}, what to do today, what we do and the price.`} schema={[crumbs(site, [['Home', '/'], ['Pests', '/pests/'], [p.name, `/pests/${p.slug}/`]])]}>
+  <div class="wrap"><Crumbs items={[['Pests', '/pests/']]} here={p.name} /></div>
+  <section class="head has-photo"><div class="wrap"><div class="head-grid"><div class="head-in"><h1>{p.name}</h1><p class="lead">{p.line}</p><div class="btns"><a class="btn" href={`/quote/?pest=${p.quote}`}>Get a quote</a><a class="btn is-line" href={tel}>Call {site.contact.phone}</a></div>{p.bite && <p class="bite">{p.bite}</p>}</div>{p.photo && <Photo photos={photos} id={p.photo} sizes="(min-width: 900px) 42vw, 100vw" priority class="head-photo" />}</div></div></section>
+  <section><div class="wrap"><dl class="facts"><div><dt>Busiest</dt><dd>{p.when}</dd></div><div><dt>How soon</dt><dd>{p.urgency}</dd></div><div><dt>Price</dt><dd>{p.price}</dd></div></dl></div></section>
+  <section class="sec"><div class="wrap"><div class="sec-head"><h2>Signs of {low}</h2></div><ul class="signs">{p.signs.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div></section>
+  <section class="sec is-tint"><div class="wrap split"><div class="split-head"><h2>{p.mixup.q}</h2></div><div class="ready"><p class="lead">{p.mixup.a}</p><p><a class="link" href="/find/">Check by room and sign</a></p></div></div></section>
+  <section class="sec"><div class="wrap dodont"><div><h2>Do today</h2><ul class="ticks">{p.do.map((x) => <li><span>{x}</span></li>)}</ul></div><div><h2>Do not</h2><ul class="crosses">{p.dont.map((x) => <li><span>{x}</span></li>)}</ul></div></div></section>
+  <section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>What we do</h2></div><div class="ready"><p class="lead">{p.we}</p><p><a class="link" href={`/services/${s.slug}/`}>{s.name}: what is included</a></p></div></div></section>
+  <Cta title="Tell us where you saw them" body="A few taps, then we call you back with a price or a time." href={`/quote/?pest=${p.quote}`} />
+</Base>

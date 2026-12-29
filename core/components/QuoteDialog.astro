@@ -1,0 +1,42 @@
+---
+import '../styles/embed.css';
+/** Opens the full /quote/ page in a panel over the current page, so a quote button never takes people away.
+ *  Without JavaScript, or on /quote/ itself, the links work as normal pages.
+ *  Scripts can open it too: document.dispatchEvent(new CustomEvent('quote:open', { detail: '/quote/?job=x' })) */
+const here = Astro.url.pathname;
+const skip = here.startsWith('/quote') || here.startsWith('/thank-you');
+---
+{!skip && <dialog class="qpop" aria-label="Get a quote" data-qpop><button type="button" class="qpop-x" aria-label="Close" data-x><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qpop-in" data-in></div></dialog>}
+<style is:global>
+  .qpop{width:min(760px,calc(100vw - 32px));max-width:none;height:min(720px,calc(100dvh - 48px));max-height:none;margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:#111;overflow:hidden;box-shadow:0 30px 90px rgb(0 0 0/.28)}
+  .qpop::backdrop{background:rgb(12 14 16/.55)}
+  .qpop[open]{animation:qpop .28s cubic-bezier(.2,.8,.2,1)}.qpop[open]::backdrop{animation:qfade .2s ease-out}
+  @keyframes qpop{from{opacity:0;transform:translateY(18px)}}@keyframes qfade{from{opacity:0}}
+  .qpop-in,.qpop iframe{display:block;width:100%;height:100%;border:0}
+  .qpop-x{position:absolute;z-index:2;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#efefef;color:#111;cursor:pointer}.qpop-x:hover{background:#e2e2e2}
+  .qpop-x:focus-visible{outline:3px solid #111;outline-offset:2px}
+  html:has(.qpop[open]){overflow:hidden}
+  @media(max-width:600px){.qpop{width:100vw;height:calc(100dvh - 28px);margin:auto 0 0;border-radius:22px 22px 0 0}}
+  @media(prefers-reduced-motion:reduce){.qpop[open],.qpop[open]::backdrop{animation:none}}
+  /* The same page, shown inside the panel: only the form. */
+  .embed,.embed body{background:#fff!important;padding:0!important}
+  .embed body>:not(main):not(script):not(style),.embed main aside,.embed .crumbs{display:none!important}
+</style>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('[data-qpop]');
+  if (d && self === top) {
+    const box = d.querySelector<HTMLElement>('[data-in]')!; let f: HTMLIFrameElement | null = null, at = '', back: HTMLElement | null = null;
+    const load = (href: string) => { if (f && at === href) return; f?.remove(); at = href; f = document.createElement('iframe'); f.title = 'Quote form'; f.src = href; box.append(f); };
+    const open = (href: string) => { back = document.activeElement as HTMLElement; load(href); d.showModal(); };
+    const link = (e: Event) => { const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]'); return a && a.origin === location.origin && a.pathname === '/quote/' && !a.target ? a.pathname + a.search : ''; };
+    document.addEventListener('click', (e) => { if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const h = link(e); if (h) { e.preventDefault(); open(h); } });
+    // Warm the form on hover, so it is there when the panel opens.
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !d.open) { const h = link(e); if (h) load(h); } });
+    document.addEventListener('quote:open', (e) => { e.preventDefault(); open((e as CustomEvent).detail); });
+    d.querySelector('[data-x]')!.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'quote:close') d.close(); });
+    // A fresh form next time, unless they were part-way through.
+    d.addEventListener('close', () => { const w = f?.contentWindow; try { if (w?.location.pathname !== '/quote/') { f?.remove(); f = null; at = ''; } } catch { /* gone */ } back?.focus(); });
+  }
+</script>

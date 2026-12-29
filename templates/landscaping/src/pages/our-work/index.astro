@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Work from '../../components/Work.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config'; import { projects } from '../../lib';
+---
+<Base title={`Our work: patios, walls and gardens | ${site.brand.name}`} description="Patios, terraces, planting and lighting projects, with what was asked for and what was built.">
+  <div class="wrap page-top"><h1>Yards we have built</h1><p class="lede">Each one says what the owner asked for and what we did about it.</p>{site.demo && <p style="margin-top:16px"><span class="sample">Sample projects shown with stock photos</span></p>}</div>
+  <section class="wrap" style="padding-bottom:clamp(64px,8vw,112px)"><Work items={projects} sizes={['wide', '', 'half', 'half', '', 'wide', 'full']} heading="h2" /></section>
+  <Closing title="Seen something close to your yard?" />
+</Base>

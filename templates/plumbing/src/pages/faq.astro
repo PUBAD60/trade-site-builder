@@ -1,0 +1,9 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import QuotePanel from '../components/QuotePanel.astro'; import { crumbs } from '@core/lib/schema';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`Plumbing questions answered | ${site.brand.name}`} description="Gas smells, main shut-offs, trip fees, after-hours rates, water heaters and written prices, answered plainly." schema={[ld, crumbs(site, [['Home', '/'], ['Questions', '/faq/']])]}>
+  <PageHead title="Questions" lead="Short answers. If yours is not here, call and ask." />
+  <section class="band"><div class="wrap"><div class="faq" style="max-width:920px">{site.faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+  <QuotePanel title="Ask us something else" />
+</Base>

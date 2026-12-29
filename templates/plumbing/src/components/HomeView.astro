@@ -1,0 +1,158 @@
+---
+/** Home page 3D: a house with its front wall off. Tap a fixture to see its pipes, what usually fails and what it costs.
+ *  A still picture shows first; three.js loads only when this comes near the screen. Phones get ready-made pictures. */
+import site from '../../site.config';
+import { fixtures, shutSteps, TURN, pictureOf } from '../home3d/data';
+import { priceOf, hasFlat, tripFee, hourly } from '../content/price';
+import { rates } from '../../site.config';
+const price = (slug: string) => (hasFlat(slug) ? `${priceOf(slug)} for ${rates.flat[slug].label.toLowerCase()}. Anything more is priced once we see it.` : `Priced after a visit: ${tripFee} to come out, then ${hourly} an hour.`);
+const href = (q: Record<string, string>) => `${site.cta.href}?${new URLSearchParams({ ...q, start: Object.keys(q).join(',') })}`;
+const items = fixtures.map((f) => ({ id: f.id, label: f.label, room: f.room, fails: f.fails, price: price(f.service), href: href(f.quote), focus: f.focus }));
+const icon: Record<string, string> = {
+  toilet: 'M7 3h8v11H7zM5 14h22c0 5-3.5 8.5-8 9.5V29H9v-6C6.5 21 5 18 5 14z', vanity: 'M4 15h24v3a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9zM16 15V7h5M12 4h8',
+  shower: 'M6 29V8a5 5 0 0 1 10 0v1M12 13h8l-4-4zM13 17v2M16 18v2M19 17v2M14 22v2M18 22v2', kitchen: 'M3 14h26M6 14v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4M14 14V6a4 4 0 0 1 8 0v2',
+  washer: 'M6 3h20v26H6zM6 9h20M10 6h2M16 19m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0', heater: 'M10 3h12a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 27v2M21 27v2M16 11c2 2.5 3 4 3 5.5a3 3 0 0 1-6 0c0-1.5 1-3 3-5.5z',
+  main: 'M2 16h8M22 16h8M10 11h12v10H10zM16 11V5M10 5h12',
+};
+---
+<div class="hv y3" data-hv data-viewer data-items={JSON.stringify(items)}>
+  <div class="hv-view y3-view">
+    <div class="hv-stage y3-stage" data-scene><img src={pictureOf('all', 1)} width="1200" height="800" loading="lazy" decoding="async" alt="A two-storey home with its front wall removed, showing the kitchen, laundry, bathroom, bedroom and garage, and the water and drain pipes in the walls" /></div>
+    <div class="hv-pins" data-pins aria-hidden="true">{items.map((f) => <button type="button" tabindex="-1" data-pin={f.id}><i></i><span>{f.label}</span></button>)}</div>
+    <button type="button" class="hv-all" data-all>Whole house</button>
+    <p class="hv-key"><span class="k-hot">Hot</span><span class="k-cold">Cold</span><span class="k-drain">Drain</span></p>
+    <div class="hv-turn"><button type="button" data-turn={-TURN} aria-label="Turn the view left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-turn={TURN} aria-label="Turn the view right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+  </div>
+  <div class="hv-panel y3-panel">
+    <div class="hv-tabs" role="tablist" aria-label="What to look at">
+      <button type="button" role="tab" aria-selected="true" data-mode="fix">Tap a fixture</button>
+      <button type="button" role="tab" aria-selected="false" data-mode="off">Shut the water off</button>
+    </div>
+    <div class="hv-set" data-set="fix">
+      <div class="hv-opts" role="group" aria-label="Fixtures">{items.filter((f) => f.id !== 'main').map((f) => <button type="button" data-pick={f.id} aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon[f.id]} /></svg>{f.label}</button>)}</div>
+      <div class="hv-card" data-card aria-live="polite">
+        <p class="hv-intro" data-intro>Copper lines carry hot water, blue lines cold, gray lines take it away. Tap a fixture in the house or here to see which pipes serve it.</p>
+        <div data-detail hidden><p class="hv-room" data-room></p><h3 data-name></h3><p data-fails></p><p class="hv-price" data-price></p><a class="btn" data-help href={site.cta.href}>Get help with this</a></div>
+      </div>
+    </div>
+    <div class="hv-set" data-set="off" hidden>
+      <h3>Where the water comes in</h3>
+      <ol class="hv-steps">{shutSteps.map((s) => <li>{s}</li>)}</ol>
+      <p class="hv-state" data-state-say aria-live="polite"><strong>Open.</strong> The lever runs along the pipe.</p>
+      <div class="hv-act"><button type="button" class="btn" data-shut>Turn the lever</button><a class="more" href="/emergency/">All emergency steps</a></div>
+    </div>
+  </div>
+</div>
+<style>
+  .hv{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
+  .hv-view{position:relative;min-width:0}
+  .hv-stage{position:relative;aspect-ratio:3/2;width:100%;height:100%;border-radius:var(--r-lg);overflow:hidden;background:#cfd9de}
+  .hv-stage img{width:100%;height:100%;object-fit:cover;display:block}.hv-stage[data-state=live] img{visibility:hidden}
+  .hv-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:var(--r-lg);container-type:size}
+  .hv-pins button{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;pointer-events:auto;transform:translate(-22px,-50%);opacity:0;transition:opacity .2s}
+  .hv-pins i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--dark),0 2px 8px rgb(0 0 0/.3);flex:none;transition:background .18s,transform .18s}
+  .hv-pins span{background:#fff;padding:5px 10px;border-radius:var(--r-sm);box-shadow:0 2px 10px rgb(0 0 0/.18);white-space:nowrap}
+  .hv-pins button.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-50%)}
+  .hv-pins button.on i{background:var(--primary);transform:scale(1.15)}
+  .hv:is([data-live],[data-pictures]) .hv-pins button.vis{opacity:1}
+  .hv-pins span{opacity:0;transform:translateX(-4px);transition:opacity .16s,transform .16s;pointer-events:none}.hv-pins button.on span{opacity:1;transform:none}@media(hover:hover){.hv-pins button:hover span{opacity:1;transform:none}}
+  .hv-pins i{animation:hv-ring 2.4s ease-out 3}@keyframes hv-ring{0%{box-shadow:0 0 0 2px var(--dark),0 0 0 2px rgb(255 255 255/.7)}100%{box-shadow:0 0 0 2px var(--dark),0 0 0 14px rgb(255 255 255/0)}}@media(prefers-reduced-motion:reduce){.hv-pins i{animation:none}}
+  .hv-all{position:absolute;left:20px;top:20px;display:none;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-sm);background:#fff;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;box-shadow:0 2px 10px rgb(0 0 0/.18);cursor:pointer}.hv[data-zoom] .hv-all{display:inline-flex}
+  .hv-all::before{content:'';width:9px;height:9px;margin-right:10px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+  .hv[data-zoom] .hv-pins button:not(.on){opacity:0!important;pointer-events:none}
+  .hv-key{position:absolute;left:20px;bottom:20px;margin:0;display:flex;gap:14px;padding:9px 14px;border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:.95rem;font-weight:600}
+  .hv-key span{display:flex;align-items:center;gap:7px}.hv-key span::before{content:'';width:18px;height:5px;border-radius:3px}
+  .k-hot::before{background:#c0703f}.k-cold::before{background:#2a6fc4}.k-drain::before{background:#8f989d}
+  .hv-turn{position:absolute;right:20px;bottom:20px;display:none;gap:8px}.hv:is([data-live],[data-pictures]) .hv-turn{display:flex}
+  .hv-turn button{width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:#fff;color:var(--ink);cursor:pointer}.hv-turn button:hover{background:var(--surface)}.hv-turn svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+  .hv-panel{display:flex;flex-direction:column;gap:18px;background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:22px}
+  .hv-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--r-md);background:var(--surface)}
+  .hv-tabs button{min-height:44px;border:0;border-radius:calc(var(--r-md) - 4px);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .hv-tabs [aria-selected=true]{background:var(--dark);color:var(--on-dark)}
+  .hv-set{display:flex;flex-direction:column;gap:16px;flex:1}.hv-set[hidden]{display:none}
+  .hv-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .hv-opts button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:0;border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer;transition:background .16s,color .16s}
+  .hv-opts svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media(hover:hover){.hv-opts button[aria-pressed=false]:hover{background:color-mix(in srgb,var(--surface) 70%,var(--accent))}}
+  .hv-opts [aria-pressed=true]{background:var(--dark);color:var(--on-dark)}
+  .hv-card{flex:1;display:flex;flex-direction:column}.hv-card p{margin:0;font-size:1rem;line-height:1.55}
+  .hv-intro{color:var(--muted)}
+  [data-detail]{display:flex;flex-direction:column;gap:10px;flex:1}[data-detail][hidden]{display:none}
+  .hv-room{color:var(--muted)}.hv-card h3{font-size:1.35rem;margin:0}
+  .hv-price{font-weight:600}
+  [data-help]{margin-top:auto;width:100%}
+  .hv-set[data-set=off] h3{font-size:1.25rem;margin:0}
+  .hv-steps{margin:0;padding-left:22px;display:grid;gap:10px}.hv-steps li{line-height:1.5}
+  .hv-state{margin:0;padding:12px 14px;border-radius:var(--r-sm);background:var(--surface)}
+  .hv-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto}.hv-act .btn{flex:1 1 auto}
+  :global(html:not(.js)) .hv-panel .hv-tabs,:global(html:not(.js)) .hv-turn{display:none}
+  @media(max-width:1080px){.hv{grid-template-columns:minmax(0,1fr);gap:12px}}
+  @media(max-width:760px){
+    .hv-stage{aspect-ratio:1/1}.hv-key{left:12px;bottom:12px;gap:10px;padding:7px 10px;font-size:.875rem}.hv-turn{right:12px;bottom:12px}.hv-all{left:12px;top:12px}.hv-turn button{width:46px;height:46px}@media(max-width:380px){.hv-key{gap:8px;padding:7px 8px;font-size:.8125rem}.hv-key span{gap:4px}.hv-key span::before{width:12px}.hv-turn{gap:6px}.hv-turn button{width:44px;height:44px}}
+    .hv-pins button{font-size:.875rem;transform:translate(-14px,-50%)}.hv-pins i{width:16px;height:16px}.hv-pins span{padding:4px 8px}
+    .hv-panel{padding:16px;gap:14px}.hv-opts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.hv-opts button{flex:none;scroll-snap-align:start}
+  }
+</style>
+<script>
+  import { mountScene } from '@core/client/scene';
+  import { view, shot } from '../home3d/data';
+  import type { FixtureId } from '../home3d/data';
+  type Api = { select(id: FixtureId | null): void; zoom(on: boolean): void; shut(on: boolean): void; pins(): Record<string, [number, number]>; onFrame(fn: () => void): void; hit(x: number, y: number): FixtureId | null };
+  // Without a graphics chip the browser draws WebGL on the processor and the page stutters. Those visitors keep the still picture.
+  function hasGpu() {
+    const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return false;
+    const x = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|basic render/i.test(name) || location.search.includes('force3d');
+  }
+  const START: FixtureId = 'heater';
+  document.querySelectorAll<HTMLElement>('[data-hv]').forEach(async (r) => {
+    const items = JSON.parse(r.dataset.items!) as { id: FixtureId; label: string; room: string; fails: string; price: string; href: string; focus: number[] }[];
+    const stage = r.querySelector<HTMLElement>('[data-scene]')!, $ = <E extends Element>(s: string) => r.querySelector<E>(s)!;
+    const pins = [...r.querySelectorAll<HTMLElement>('[data-pin]')], picks = [...r.querySelectorAll<HTMLButtonElement>('[data-pick]')], tabs = [...r.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+    let api: Api | null = null, sel: FixtureId | null = null, shut = false, near = false;
+    const focus = () => stage.dispatchEvent(new CustomEvent('scene:focus', { detail: sel && near ? shot(sel, stage.clientWidth / Math.max(1, stage.clientHeight)).focus : [0, 0, 1] }));
+    const placePins = () => { const p = api?.pins() ?? {}; pins.forEach((b) => { const v = p[b.dataset.pin!]; const vis = !!v && v[0] > 3 && v[0] < 92 && v[1] > 4 && v[1] < 92; b.classList.toggle('vis', vis); if (v) b.style.translate = `${v[0]}cqw ${v[1]}cqh`; b.classList.toggle('on', b.dataset.pin === sel); b.classList.toggle('flip', !!v && v[0] > 66); }); };
+    /** zoom: move in close. Without it the fixture is picked and lit, the whole house stays in view (the start state). */
+    function choose(id: FixtureId | null, zoom = true) {
+      sel = id; near = !!id && zoom; r.toggleAttribute('data-sel', !!id); r.toggleAttribute('data-zoom', near);
+      if (id !== 'main' && shut) setShut(false);
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === id)));
+      const f = items.find((i) => i.id === id); $('[data-intro]').toggleAttribute('hidden', !!f); $('[data-detail]').toggleAttribute('hidden', !f);
+      if (f) { $('[data-room]').textContent = f.room; $('[data-name]').textContent = f.label; $('[data-fails]').textContent = f.fails; $('[data-price]').textContent = f.price; $<HTMLAnchorElement>('[data-help]').href = f.href; }
+      api?.select(id); api?.zoom(near); focus(); placePins();
+    }
+    function setShut(on: boolean) {
+      shut = on; api?.shut(on); const say = $('[data-state-say]');
+      say.replaceChildren(Object.assign(document.createElement('strong'), { textContent: on ? 'Shut.' : 'Open.' }), on ? ' The lever sits across the pipe. No water past this point.' : ' The lever runs along the pipe.');
+      $('[data-shut]').textContent = on ? 'Turn it back on' : 'Turn the lever';
+    }
+    function mode(m: string) {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.mode === m))); r.querySelectorAll<HTMLElement>('[data-set]').forEach((s) => { s.hidden = s.dataset.set !== m; });
+      if (m === 'off') choose('main'); else { if (shut) setShut(false); choose(START, false); }
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => mode(t.dataset.mode!)));
+    picks.forEach((b) => b.addEventListener('click', () => { const id = b.dataset.pick as FixtureId; choose(id, !(sel === id && near)); }));
+    $('[data-all]').addEventListener('click', () => choose(sel, false));
+    pins.forEach((b) => b.addEventListener('click', () => { const id = b.dataset.pin as FixtureId; if (id === 'main') mode('off'); else { if (!$<HTMLElement>('[data-set=off]').hidden) mode('fix'); choose(id, !(sel === id && near)); } }));
+    $('[data-shut]').addEventListener('click', () => setShut(!shut));
+    choose(START, false); // the panel opens with real content; the whole house stays in view until a tap
+    // Taps on the house itself pick the fixture under the finger.
+    let down: [number, number] | null = null;
+    stage.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+    stage.addEventListener('pointerup', (e) => { if (!down || !api || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const id = api.hit(e.clientX, e.clientY); if (!id) return; if (id === 'main') mode('off'); else { if (!$<HTMLElement>('[data-set=off]').hidden) mode('fix'); choose(id); } });
+    // The 3D code waits until the section is close.
+    await new Promise<void>((ok) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); ok(); } }, { rootMargin: '600px' }); io.observe(r); });
+    // Phones, and computers without a real graphics chip, swap ready-made pictures instead of running the 3D.
+    if (matchMedia('(max-width:760px)').matches || !hasGpu()) {
+      const [{ pictureHome }, pinsJson] = await Promise.all([import('../home3d/pictures'), fetch('/home3d/pins.json').then((x) => x.json()).catch(() => ({}))]);
+      api = pictureHome(stage, pinsJson); r.toggleAttribute('data-pictures', true);
+    } else {
+      const { buildHome } = await import('../home3d/scene');
+      api = await mountScene(stage, view, (k) => buildHome(k)); if (api) r.toggleAttribute('data-live', true);
+    }
+    if (!api) return;
+    api.onFrame(placePins); if (sel) { api.select(sel); api.zoom(near); if (shut) api.shut(true); focus(); } placePins();
+    (r as any).home = api; (r as any).shot = (id: FixtureId) => shot(id, stage.clientWidth / Math.max(1, stage.clientHeight)).focus; // scripts/home-pictures.mjs uses these
+  });
+</script>

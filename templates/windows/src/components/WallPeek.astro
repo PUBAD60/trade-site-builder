@@ -1,0 +1,50 @@
+---
+/** Home page wall: the 3D view and its options side by side, like every trade's 3D section.
+ *  src/wall/peek.ts runs it: live 3D on computers, ready-made pictures of the same scene on phones, with a sheet of tabs under it. */
+import type { SiteConfig } from '@core/lib/config';
+import { describe, START } from '../lib/wall';
+import '../styles/wall-peek.css';
+interface Props { site: SiteConfig }
+const { site } = Astro.props; const o = site.extra!.planner;
+const swatches = [['out', 'Frame', 'Frame color, outside', o.outside], ['in', 'Inside', 'Frame color, inside', o.inside], ['trim', 'Trim', 'Trim around the window', o.trim], ['siding', 'Siding', 'Siding', o.siding]] as const;
+const data = { o, est: site.estimator, min: site.extra!.projectMinimum, start: START };
+const tabs = [['style', 'Style'], ...swatches.map(([k, l]) => [k, l]), ['grid', 'Grid']];
+---
+<div class="wp y3" data-wall data-viewer>
+  <div class="wp-view">
+    <div class="wp-stage" data-stage>
+      <img src="/wall/still.webp" width="1440" height="960" alt="Three black windows with white trim in warm white lap siding, shrubs below" decoding="async" loading="lazy" draggable="false" />
+      <p class="wp-hint" data-hint>Drag to turn the wall</p>
+    </div>
+    <div class="wp-tools">
+      <div class="wp-seg" role="group" aria-label="Side of the wall"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div>
+      <div class="wp-more">
+        <button type="button" class="wp-btn" data-open aria-pressed="false">Open the windows</button>
+        <span class="wp-turn"><button type="button" class="wp-btn wp-sq" data-turn="-1" aria-label="Turn the wall left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" class="wp-btn wp-sq" data-turn="1" aria-label="Turn the wall right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></span>
+      </div>
+    </div>
+  </div>
+  <form class="wp-panel" data-controls autocomplete="off">
+    <div class="y3-tabs" data-y3-tabs role="tablist" aria-label="What to change">{tabs.map(([k, l], i) => <button type="button" role="tab" data-key={k} aria-controls={`wp-set-${k}`} aria-selected={String(i === 0)}>{l}</button>)}</div>
+    <div class="set" data-set="style" id="wp-set-style">
+      <fieldset><legend>Which window</legend><div class="chips">{[['all', 'All three'], ['0', 'Left'], ['1', 'Middle'], ['2', 'Right']].map(([v, l], i) => <label><input type="radio" name="which" value={v} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>
+      <fieldset><legend>How it opens</legend><div class="chips">{o.sashes.map((s: any) => <label><input type="radio" name="style" value={s.id} /><span>{s.label}</span></label>)}</div></fieldset>
+    </div>
+    {swatches.map(([name, , label, list]) => <fieldset class="set" data-set={name} id={`wp-set-${name}`}><legend>{label}</legend><div class="sws">{list.map((s: any) => <label><input type="radio" name={name} value={s.id} checked={START[name] === s.id} /><i style={`background:${s.hex}`}></i><span>{s.label}</span></label>)}</div></fieldset>)}
+    <fieldset class="set" data-set="grid" id="wp-set-grid"><legend>Grid pattern</legend><div class="chips">{o.grids.map((s: any) => <label><input type="radio" name="grid" value={s.id} checked={START.grid === s.id} /><span>{s.label}</span></label>)}</div></fieldset>
+    <div class="wp-sum"><p class="pl-price" data-price></p><p class="sr" data-sum aria-live="polite">{describe(START, o)}</p><p class="sr" data-opens></p><a class="hbtn" href="/quote/?job=replace" data-add>Add this to my quote</a></div>
+  </form>
+  <script type="application/json" data-json set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</div>
+<script>
+  import '../wall/peek.ts';
+  // The hint names the gesture of the device, and leaves once the wall has been turned.
+  document.querySelectorAll<HTMLElement>('.wp [data-hint]').forEach((h) => { if (matchMedia('(max-width:760px)').matches) h.textContent = 'Swipe to turn the wall'; const w = h.closest('.wp')!, done = () => h.classList.add('done'); w.querySelector('[data-stage]')!.addEventListener('pointerdown', done); w.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', done)); });
+  // Phone only: one group of options at a time, picked from a row of tabs.
+  document.querySelectorAll<HTMLElement>('.wp [data-y3-tabs]').forEach((bar) => {
+    const root = bar.closest('.wp')!, tabs = [...bar.querySelectorAll<HTMLButtonElement>('button')], sets = [...root.querySelectorAll<HTMLElement>('[data-set]')];
+    const open = (key: string) => { tabs.forEach((t) => { const on = t.dataset.key === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }); sets.forEach((s) => s.classList.toggle('on', s.dataset.set === key)); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => open(t.dataset.key!)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; open(n.dataset.key!); n.focus(); }); });
+    open(tabs[0].dataset.key!);
+  });
+</script>

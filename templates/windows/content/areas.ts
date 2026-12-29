@@ -1,0 +1,28 @@
+import type { Area } from '../../../core/lib/config.ts';
+/** Only list places you really work in. Each needs a note that is true and useful for that place. */
+export const areas: (Area & { title: string; body: string[]; check: string[] })[] = [
+  { slug: 'minneapolis', name: 'Minneapolis', zips: ['55401', '55402', '55403', '55404', '55405', '55406', '55407', '55408', '55409', '55410', '55411', '55412', '55413', '55414', '55415', '55417', '55418', '55419', '55454', '55455'],
+    title: 'Older double-hungs, sash cords and storm windows',
+    body: ['South and Northeast Minneapolis have street after street of bungalows and two-stories from the 1910s and 1920s. Many still have their first windows: wood double-hungs on ropes and weights, with a storm outside.', 'Those windows can often be repaired. When they are past it, we look at the weight pockets beside the frame. They are hollow, and a good replacement plan says what happens to them.'],
+    check: ['Paint in a home this age may contain lead, so plan for lead-safe work', 'Ask for the weight pockets to be insulated and closed', 'Homes in a local historic district may need approval before the front windows change'] },
+  { slug: 'st-paul', name: 'St. Paul', zips: ['55101', '55102', '55103', '55104', '55105', '55106', '55107', '55108', '55114', '55116', '55117', '55119'],
+    title: 'Tall openings and streets with a say in the design',
+    body: ['Parts of St. Paul, the Hill district among them, are local historic districts. Changing windows on the street side there can need a review before a permit is issued.', 'We draw up the grid pattern, frame width and outside color early, because that is what a review looks at. Wood or clad-wood windows are the usual starting point.'],
+    check: ['Look up your address on the city\u2019s historic district map before you order', 'Measure the glass, not only the frame: thick replacement frames shrink a tall window', 'Leave time for a review if your street needs one'] },
+  { slug: 'edina', name: 'Edina', zips: ['55424', '55435', '55436', '55439'],
+    title: 'Whole-house sets and matching what is already there',
+    body: ['Edina jobs are often larger: a full set on a two-story, or a new kitchen that needs its windows to match the ones upstairs.', 'If you are replacing in stages, we record the frame color, grid and hardware on your file, so the second half of the house can match the first.'],
+    check: ['Decide on stages before the first order, not after', 'Ask how upstairs units will be carried and fitted', 'Check association rules on outside color if you have them'] },
+  { slug: 'st-louis-park', name: 'St. Louis Park', zips: ['55416', '55426'],
+    title: 'Post-war houses with small, square openings',
+    body: ['A lot of St. Louis Park was built in the 1940s and 1950s: one-and-a-half-stories and ramblers with modest bedroom windows.', 'Small openings lose the most glass to a chunky insert frame. We show you the glass size for an insert and for full-frame, side by side, before you choose.'],
+    check: ['Compare glass size as well as price', 'Basement bedroom? Ask about an escape-size opening', 'Homes before 1978 need the lead question answered'] },
+  { slug: 'bloomington', name: 'Bloomington', zips: ['55420', '55425', '55431', '55437', '55438'],
+    title: 'Wide sliders, ramblers and patio doors',
+    body: ['Bloomington\u2019s ramblers and split-levels tend to have wide, low bedroom sliders and a patio door off the dining room.', 'A worn slider usually needs its track and rollers looked at before anyone talks about replacing it. When it does need to go, a casement pair fits the same opening and seals tighter.'],
+    check: ['Clean the track and test the rollers first', 'Ask which side of a patio door should slide', 'Check that a wide opening has a sound header'] },
+  { slug: 'golden-valley', name: 'Golden Valley', zips: ['55422', '55427'],
+    title: 'Big mid-century glass',
+    body: ['Golden Valley has plenty of mid-century homes with a large fixed window facing the garden, often with a smaller opening window beside it.', 'Large glass is heavy. The price depends on size, access and how many people it takes to lift it, so we price these after a measure and never from a photo.'],
+    check: ['Safety glass is needed in some low or large openings', 'Plan the route from truck to opening', 'Ask to see frame width drawn to scale: slim frames suit these houses'] },
+];

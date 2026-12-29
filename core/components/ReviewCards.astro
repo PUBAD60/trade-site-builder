@@ -1,0 +1,25 @@
+---
+/** Google reviews, one look for every trade: the Google mark and score on top, then the reviews, each with the mark and a link to where it stands. */
+import type { Review, SiteConfig } from '../lib/config'; import Sign from './Sign.astro'; import Stars from './Stars.astro';
+interface Props { site: SiteConfig; items: Review[]; bar?: boolean }
+const { site, items, bar = false } = Astro.props, p = site.trust?.proof, demo = site.demo && !items.some((r: any) => r.url || (r.source && r.source !== "Sample")); // a lead's reviews are real, only a template's are samples
+const onGoogle = (r: any) => demo || !r.source || /google/i.test(r.source);
+---
+<div class="gc">
+  {bar && p?.rating && p.count && <div class="gc-bar"><Sign name="google" size={40} /><b>{p.rating.toFixed(1)}</b><div><Stars rating={p.rating} /><span>from {p.count.toLocaleString('en-US')} Google reviews{demo && ' (sample)'}</span></div></div>}
+  <ul class="gc-list" data-n={Math.min(items.length, 3)}>{items.map((r: any) => <li>
+    <div class="gc-top"><Stars rating={r.rating ?? 5} />{onGoogle(r) && <Sign name="google" size={22} />}</div>
+    <blockquote>{r.text}</blockquote>
+    <div class="gc-who"><i aria-hidden="true">{r.name.trim()[0].toUpperCase()}</i><p><b>{r.name}</b>{r.url ? <a href={r.url} target="_blank" rel="noopener">Read it on {r.source ?? 'Google'}</a> : <span>{demo ? [r.job, r.place].filter(Boolean).join(', ') : r.source ? `Review on ${r.source}` : ''}</span>}</p></div>
+  </li>)}</ul>
+</div>
+<style is:global>
+  .gc{width:100%;color:var(--ink)}.gc-bar{display:flex;align-items:center;gap:14px;margin-bottom:28px}.gc-bar b{font-size:clamp(2rem,3vw,2.75rem);line-height:1;font-weight:600;letter-spacing:-.02em}.gc-bar div{display:grid;gap:4px}.gc-bar span:last-child{color:var(--muted)}
+  .gc-list{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.gc-list[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-list[data-n="1"]{grid-template-columns:minmax(0,44rem)}
+  .gc-list li{display:flex;flex-direction:column;gap:18px;min-width:0;margin:0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg,16px)}
+  .gc-top{display:flex;align-items:center;justify-content:space-between}.gc-list blockquote{margin:0;padding:0;border:0;font:inherit;font-size:1.0625rem;font-weight:400;line-height:1.6;letter-spacing:0;color:var(--ink)}
+  .gc-who{display:flex;align-items:center;gap:12px;margin-top:auto}.gc-who i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--rhy-base,#fff));font-style:normal;font-weight:600}
+  .gc-who p{display:grid;margin:0;line-height:1.35;min-width:0}.gc-who b{font-weight:600;overflow-wrap:anywhere}.gc-who span{color:var(--muted)}.gc-who a{color:inherit;min-height:28px;display:inline-flex;align-items:center;text-underline-offset:.25em}
+  .rv-one .gc-list{grid-template-columns:minmax(0,1fr)}
+  @media(max-width:960px){.gc-list,.gc-list[data-n="2"]{grid-template-columns:minmax(0,1fr)}.gc-list li{padding:22px}}
+</style>

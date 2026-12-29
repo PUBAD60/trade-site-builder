@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { crumbs } from '@core/lib/schema';
+import { site, x, photos, name, service } from '../../lib/site';
+export const getStaticPaths = () => x.projects.map((p: any, i: number) => ({ params: { slug: p.slug }, props: { p, next: x.projects[(i + 1) % x.projects.length] } }));
+const { p, next } = Astro.props as any, s = service(p.service);
+---
+<Base title={`${p.title}, ${p.place} | ${name}`} description={`${p.ask} ${p.result}`.slice(0, 155)} image={`/photos/${p.image}-1200.webp`} schema={[crumbs(site, [['Home', '/'], ['Our work', '/projects/'], [p.title, `/projects/${p.slug}/`]])]}>
+  <section class="phead"><div class="wrap"><Crumbs items={[['Our work', '/projects/']]} here={p.title} />
+    <div class="two wide-l"><Photo photos={photos} id={p.image} sizes="(min-width:900px) 700px, 92vw" priority class={photos[p.image].height > photos[p.image].width ? 'tall' : ''} />
+      <div class="stack"><h1 style="font-size:clamp(2.2rem,1.6rem + 2.2vw,3.4rem)">{p.title}</h1><p class="lead">{p.ask}</p><dl class="dl" style="width:100%"><div><dt>Where</dt><dd>{p.place}</dd></div><div><dt>Time on site</dt><dd>{p.time}</dd></div><div><dt>Permit</dt><dd>{p.permit}</dd></div></dl>{site.demo && <p class="sample">Sample project with a stock photo.</p>}</div></div>
+  </div></section>
+  <section class="sec-tight grey"><div class="wrap two"><div><h2 style="margin-bottom:1rem">What we did</h2><ul class="ticks">{p.did.map((d: string) => <li>{d}</li>)}</ul></div><div class="stack"><h2>How it turned out</h2><p class="lead" style="color:var(--ink)">{p.result}</p><a class="link" href={`/services/${s.slug}/`}>More about {s.name.toLowerCase().replace('ev ', 'EV ')}</a><a class="link" href={`/projects/${next.slug}/`}>Next job: {next.title}</a></div></div></section>
+  <Cta title="Want something similar?" href={`/quote/?job=${s.job}`} />
+</Base>

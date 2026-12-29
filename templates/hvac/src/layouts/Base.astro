@@ -1,0 +1,113 @@
+---
+import Burger from '@core/components/Burger.astro';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro';
+import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+import Phone from '../components/Phone.astro';
+import { crumbs } from '@core/lib/schema';
+import '../styles/base.css';
+interface Props { title: string; description: string; schema?: object[]; trail?: [string, string][]; noindex?: boolean; image?: string; bar?: boolean }
+const { title, description, schema = [], trail, noindex, image = '/photos/hero-1200.webp', bar = true } = Astro.props;
+const c = site.contact, path = Astro.url.pathname, on = (h: string) => path.startsWith(h);
+const full: [string, string][] | undefined = trail && [['Home', '/'], ...trail];
+const hours = c.hours.map((h) => `${h.days} ${h.time}`);
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={title} description={description} image={image} noindex={noindex} schema={[...schema, ...(full ? [crumbs(site, full)] : [])]} /></head>
+<body>
+  <a class="skip btn" href="#main">Skip to content</a>
+  <header class="bar-top">
+    <div class="wrap top-in">
+      <Brand site={site} />
+      <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+      <div class="hdr-end"><a class="top-tel" href={`tel:${c.tel}`}><Phone /><span>{c.phone}</span></a>
+      <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
+      <button class="burger nav-tgl" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Burger /></button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Menu" hidden>
+      <div class="wrap">
+        <a href="/emergency/">Urgent repair</a>
+        {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/repair-or-replace/">Repair or replace</a><a href="/maintenance-plan/">Maintenance plan</a><a href="/areas/">Service areas</a><a href="/contact/">Contact</a><a href={`tel:${c.tel}`}>Call {c.phone}</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    {full && <nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{full.map(([n, h], i) => <li>{i < full.length - 1 ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol></nav>}
+    <slot />
+  </main>
+  <footer class="foot on-dark">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-id">
+          <Brand site={site} onDark />
+          <p class="muted">Heating and cooling in {c.city}, {c.region}{c.street ? `. ${c.street}` : ''}</p>
+          <a class="foot-tel display" href={`tel:${c.tel}`}>{c.phone}</a>
+          <a class="go" href={`mailto:${c.email}`}>{c.email}</a>
+        </div>
+        <div><h2 class="foot-h">Services</h2><ul>{site.services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+        <div><h2 class="foot-h">Prices and planning</h2><ul>
+          <li><a href="/new-system/">New system</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/repair-or-replace/">Repair or replace</a></li><li><a href="/maintenance-plan/">Maintenance plan</a></li><li><a href="/financing/">Financing and rebates</a></li><li><a href="/faq/">Questions</a></li>
+        </ul></div>
+        <div><h2 class="foot-h">Company</h2><ul>
+          <li><a href="/about/">About</a></li><li><a href="/work/">Our work</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/areas/">Areas</a></li><li><a href="/contact/">Contact</a></li><li><a href="/emergency/">Urgent repair</a></li>
+        </ul></div>
+      </div>
+      <div class="foot-end small">
+        {(hours.length > 0 || c.emergency) && <p>{hours.length > 0 && `${hours.join('. ')}. `}{c.emergency && `${c.emergency}.`}</p>}
+        {site.trust.licences?.length ? <p>{site.trust.licences.map((l) => `${l.label} ${l.number}`).join('. ')}.</p> : null}
+        {site.trust.insurer && <p>Insured by {site.trust.insurer}.</p>}
+        <p class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sms-terms/">Text message terms</a></p>
+        {site.demo && <p class="foot-demo">Sample site. {site.brand.name} is not a real business, and its prices, reviews and license number are examples.</p>}
+      </div>
+    </div>
+  </footer>
+  {bar && <><PhoneBar site={site} /><Chat site={site} /></>}
+  <QuoteDialog />
+  <script>
+    const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;
+    const set = (open: boolean) => { m.hidden = !open; b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', () => set(m.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+  </script>
+</body>
+</html>
+<style is:global>
+  .bar-top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:22px;min-height:76px}
+  .brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:700;font-size:1.6rem;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+  .brand img{height:40px;width:auto}
+  .nav{display:flex;gap:4px;margin-inline:auto}
+  .nav a{display:flex;align-items:center;min-height:44px;padding:0 11px;border-radius:var(--r-sm);text-decoration:none;font-size:1rem;white-space:nowrap;transition:background-color .16s}
+  .nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .nav a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+  .top-tel{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .top-tel:hover{text-decoration:underline}
+  .top-cta{min-height:48px;padding:10px 20px;white-space:nowrap}
+  .burger{display:none;min-height:46px;padding:0 16px;border:0;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ink) 8%,var(--bg));font-weight:600;cursor:pointer}
+  .menu{position:absolute;inset:100% 0 auto;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100dvh - 68px);overflow:auto}
+  .menu .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding-block:10px 24px}
+  .menu a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+  .foot{padding-block:clamp(56px,7vw,96px) 40px}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--gap)}
+  .foot-id{display:grid;gap:8px;align-content:start;justify-items:start}
+  .foot-tel{font-size:clamp(1.7rem,1.4rem + 1vw,2.3rem);text-decoration:none;margin-top:14px;display:inline-flex;align-items:center;min-height:48px}
+  .foot-h{font-size:1.0625rem;letter-spacing:-.01em;margin-bottom:10px}
+  .foot ul a{display:flex;align-items:center;min-height:40px;text-decoration:none;color:color-mix(in srgb,var(--on-dark) 84%,var(--dark))}
+  .foot ul a:hover{color:var(--on-dark);text-decoration:underline}
+  .foot-end{display:grid;gap:8px;margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid color-mix(in srgb,var(--on-dark) 22%,transparent);color:color-mix(in srgb,var(--on-dark) 80%,var(--dark))}
+  .foot-legal{display:flex;flex-wrap:wrap;gap:4px 22px}.foot-legal a{padding:9px 0}
+  .foot-demo{color:var(--on-dark);font-weight:600}
+
+  @media (max-width:1180px){.nav,.top-cta{display:none}.top-tel{margin-left:auto}.burger{display:block}}
+  @media (min-width:1181px){.menu{display:none}}
+  @media (max-width:860px){.foot-top{grid-template-columns:1fr 1fr}.foot-id{grid-column:1/-1}}
+  @media (max-width:720px){
+    .top-in{min-height:66px;gap:10px}.brand{font-size:1.45rem}
+    .top-tel{width:46px;height:46px;justify-content:center;border-radius:var(--r-sm);background:var(--primary);color:var(--on-primary)}.top-tel span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+
+
+  }
+</style>

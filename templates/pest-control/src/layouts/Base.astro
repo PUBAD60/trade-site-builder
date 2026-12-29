@@ -1,0 +1,54 @@
+---
+import Burger from '@core/components/Burger.astro';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro';
+import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+import { tel } from '../lib/text';
+import '../styles/site.css';
+interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean; bare?: boolean }
+const { title, description, schema, image = '/photos/technician-1200.webp', noindex, bare } = Astro.props;
+const at = Astro.url.pathname, c = site.contact, lic = (site.trust.licences ?? []).filter((l) => l.number);
+const on = (h: string) => (at === h ? 'page' : at.startsWith(h) ? 'true' : undefined);
+const more = [['House check', '/find/'], ['Getting ready for a visit', '/prepare/'], ['Urgent help', '/urgent/'], ['Our work', '/our-work/'], ['Guarantee', '/guarantee/'], ['Areas we cover', '/areas/'], ['Questions', '/faq/']];
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={`${title} | ${site.brand.name}`} description={description} schema={schema} image={image} noindex={noindex} /></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <Brand site={site} />
+      <nav class="top-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <div class="hdr-end"><a class="top-tel" href={tel}>{c.phone}</a>
+      <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
+      <button class="top-menu nav-tgl" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Burger /></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="All pages" hidden><div class="wrap">{[...site.nav.map((n) => [n.label, n.href]), ...more].map(([l, h]) => <a href={h} aria-current={on(h)}>{l}</a>)}<a href={tel}>Call {c.phone}</a></div></nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-id"><Brand site={site} onDark /><p>{c.street && <>{c.street}<br /></>}{c.city}, {c.region} {c.postal}</p><p><a href={tel}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a></p>
+          <table class="hours"><caption class="sr">Opening hours</caption><tbody>{c.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}</tbody></table></div>
+        <nav aria-label="Services"><h2>Services</h2><ul>{site.services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+        <nav aria-label="Areas"><h2>Areas</h2><ul>{site.areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.name}</a></li>)}</ul></nav>
+        <nav aria-label="More"><h2>More</h2><ul>{[['About', '/about/'], ...more].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></nav>
+      </div>
+      {(lic.length > 0 || site.trust.insurer) && <p class="foot-lic">{lic.map((l) => `${l.label} ${l.number}`).join('. ')}{site.trust.insurer && ` Insured by ${site.trust.insurer}.`}</p>}
+      <div class="foot-end"><p>&copy; {new Date().getFullYear()} {site.brand.name}</p><p><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p></div>
+      {site.demo && <p class="foot-demo"><b>Sample site.</b> {site.brand.name} is not a real company. Prices, reviews and visit reports are examples, and photos are stock.</p>}
+    </div>
+  </footer>
+  {!bare && <><PhoneBar site={site} /><Chat site={site} /></>}
+  <QuoteDialog />
+</body>
+</html>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.top-menu')!, m = document.getElementById('menu')!;
+  const set = (open: boolean) => { b.setAttribute('aria-expanded', String(open)); m.hidden = !open; };
+  b.addEventListener('click', () => set(m.hidden)); m.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+</script>

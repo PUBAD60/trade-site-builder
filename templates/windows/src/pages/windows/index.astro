@@ -1,0 +1,15 @@
+---
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro'; import { usd } from '../../lib/price';
+const list = site.services.filter((s) => s.group === 'windows'), e = site.estimator!;
+const price = (s: any) => { const j = e.jobs.find((y) => y.id === s.job); return j ? `${usd(j.unit!.perLow)} to ${usd(j.unit!.perHigh)} installed` : `From ${usd(s.startsAt)}, set at measure`; };
+---
+<Page title={`Replacement windows in ${site.contact.city} | ${site.brand.short}`} description="Double-hung, casement, sliding, picture and bay windows compared: where each one works, what it costs installed, and how to choose the frame." crumbs={[['Windows', '/windows/']]}>
+  <section class="phead"><div class="wrap"><div class="head" style="margin-bottom:0"><h1>Choose the window by the room</h1><p class="lead">A window over a sink and a window over a sofa have different jobs. Start with where it goes, then the style tends to pick itself.</p></div></div></section>
+  <section class="sec tight"><div class="wrap" style="display:grid;gap:clamp(48px,6vw,88px)">{list.map((s, i) => <div class:list={['split alt', i % 2 ? 'wide-r' : 'wide-l']}>{i % 2 === 0 && <Shot id={s.photo as string} priority={i === 0} />}<div class="stack"><h2>{s.name}</h2><p class="lead">{s.short}</p><p><b>{price(s)}</b><br /><span class="quiet">Good for: {(s.suits as string[])[0].charAt(0).toLowerCase() + (s.suits as string[])[0].slice(1)}</span></p><a class="link" href={`/windows/${s.slug}/`}>About {s.name.toLowerCase()}</a></div>{i % 2 === 1 && <Shot id={s.photo as string} />}</div>)}</div></section>
+  <section class="sec tight"><div class="wrap"><div class="head"><h2>Vinyl, fiberglass or wood</h2></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Frame materials compared"><table class="stack-t"><thead><tr><th scope="col">Frame</th><th scope="col">Good at</th><th scope="col">Watch for</th><th scope="col">Cost against vinyl</th></tr></thead><tbody>
+      <tr><th scope="row">Vinyl</th><td data-l="Good at">Lowest price, no painting</td><td data-l="Watch for">Fewer colors, wider frames</td><td data-l="Cost against vinyl">1×</td></tr>
+      <tr><th scope="row">Fiberglass</th><td data-l="Good at">Stiff and slim, holds dark colors</td><td data-l="Watch for">Costs more, fewer makers</td><td data-l="Cost against vinyl">About {e.factors[0].options[1].multiply}×</td></tr>
+      <tr><th scope="row">Wood, clad outside</th><td data-l="Good at">Looks right in an older home</td><td data-l="Watch for">The inside finish needs upkeep</td><td data-l="Cost against vinyl">About {e.factors[0].options[2].multiply}×</td></tr></tbody></table></div>
+    <p style="margin-top:28px"><a class="btn" href="/prices/">Price a mix of windows</a></p></div></section>
+</Page>

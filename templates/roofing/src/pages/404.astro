@@ -1,0 +1,6 @@
+---
+import site from '../../site.config';
+import Base from '../layouts/Base.astro'; import Title from '../components/Title.astro';
+---
+<Base title="Page not found" description="That page is missing." noindex><Title title="That page blew off." lede="It may have moved. These are the pages people usually want."><div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn btn-line" href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a></div><p class="more"><a class="go" href="/services/">Services</a> <a class="go" href="/cost/">Cost</a> <a class="go" href="/quote/">Get a quote</a></p></Title></Base>
+<style>.more{margin-top:28px;display:flex;gap:26px}</style>

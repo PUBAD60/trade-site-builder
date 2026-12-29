@@ -1,0 +1,3 @@
+import site from '../../site.config';
+const fixed = ['', 'services/', 'materials/', 'see-your-roof/', 'cost/', 'sample-quote/', 'projects/', 'areas/', 'insurance-claims/', 'warranty/', 'reviews/', 'about/', 'faq/', 'quote/', 'privacy/', 'terms/'];
+export const GET = () => { const all = [...fixed, ...site.services.map((s) => `services/${s.slug}/`), ...site.extra!.projects.map((p: any) => `projects/${p.slug}/`), ...site.areas.map((a) => `areas/${a.slug}/`)]; return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `<url><loc>${site.url}/${p}</loc></url>`).join('\n')}\n</urlset>\n`, { headers: { 'content-type': 'application/xml' } }); };

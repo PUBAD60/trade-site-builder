@@ -1,0 +1,15 @@
+---
+// Plain starter. scripts/lead/hvac/src/pages/index.astro replaces it.
+import site from '../../site.config'; import photos from '../photos.manifest.json'; import Base from '../layouts/Base.astro'; import Photo from '@core/components/Photo.astro';
+import Explorer from '../components/Explorer.astro'; import Reviews from '../components/Reviews.astro'; import Close from '../components/Close.astro'; import Phone from '../components/Phone.astro';
+const c = site.contact, x = site.extra!;
+---
+<Base title={`${site.brand.name} | Heating and cooling in ${c.city}, ${c.region}`} description={`${x.hero.text} Heating and cooling in ${c.city}.`}>
+  <section class="wrap pagehead"><h1>{x.hero.title}</h1><p class="lead">{x.hero.text}</p><div class="btns"><a class="btn" href="/quote/">{site.cta.label}</a><a class="btn line" href={`tel:${c.tel}`}><Phone />{c.phone}</a></div></section>
+  <div class="wrap"><div class="pic wide"><Photo photos={photos} id="hero" sizes="100vw" priority /></div></div>
+  <Explorer id="inside" />
+  <section class="sec"><div class="wrap"><h2>Services</h2><ul class="rows">{site.services.map((s) => <li><a href={`/services/${s.slug}/`}><strong>{s.name}</strong> <span class="muted">{s.short}</span></a></li>)}</ul></div></section>
+  {site.reviews.length > 0 && <section class="sec fill"><div class="wrap"><Reviews /></div></section>}
+  <Close />
+</Base>
+<style>.wide{aspect-ratio:21/9}@media (max-width:860px){.wide{aspect-ratio:4/3}}</style>

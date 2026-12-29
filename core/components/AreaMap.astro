@@ -1,0 +1,47 @@
+---
+/* The service area: the ZIP check, the towns, the address and a Google map. Every trade gets the same ZIP check from here, so no site can miss it.
+   areaBase is only given where area pages exist, so a town is never a link to nothing. */
+import type { SiteConfig } from '@core/lib/config'; import Coverage from './Coverage.astro'; import '../styles/rhythm.css';
+interface Props { site: SiteConfig; title?: string; text?: string; areaBase?: string; note?: string; towns?: boolean }
+const { site, title = 'Where we work', text, areaBase, note, towns = true } = Astro.props;
+const c = site.contact, base = [c.city, c.region].filter(Boolean).join(', ');
+const full = [c.street, base, c.postal].filter(Boolean).join(', '), query = c.tel.startsWith('+44') ? `${full}, UK` : full;
+const src = `https://maps.google.com/maps?q=${encodeURIComponent(query).replace(/%20/g, '+')}&z=11&output=embed`;
+const areas: any[] = (site.areas ?? []).filter((a: any) => a.name && a.slug);
+const list = towns && (areas.length > 1 || (areas.length === 1 && areas[0].name !== c.city)) ? areas : [];
+const uk = c.tel.startsWith('+44'), zip = uk ? 'postcode' : 'ZIP code', go = (site.extra as any)?.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+const link = areaBase && areas.length > 1;
+---
+<div class="wrap amap">
+  <div class="amap-copy">
+    <h2>{title}</h2>
+    {text && <p>{text}</p>}
+    <div class="amap-zip"><Coverage site={site} label={`Check your ${zip}`} button="Check" yes="Yes, we work in {area}." no="We are not sure about that ZIP. Send us the address and we will tell you." ask="Ask about my address" /></div>
+    {list.length > 0 && <ul class="amap-towns">{list.map((a) => <li>{link ? <a href={`${areaBase}${a.slug}/`}><b>{a.name}</b>{note && a[note] && <span>{a[note]}</span>}</a> : <p><b>{a.name}</b>{note && a[note] && <span>{a[note]}</span>}</p>}</li>)}</ul>}
+    <p class="amap-base"><b>{site.brand.name}</b><span>{[c.street, [base, c.postal].filter(Boolean).join(' ')].filter(Boolean).join(', ')}</span><a href={go} target="_blank" rel="noopener">Get directions</a></p>
+  </div>
+  <div class="amap-frame"><iframe src={src} title={`Google map of ${base}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div>
+<style>
+  .amap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  .amap-copy{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+  .amap-copy>:global(*){margin:0;max-width:100%}
+  .amap-zip{width:min(460px,100%);padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg,16px);color:var(--ink)}
+  .amap-zip :global(.cov){display:block;width:100%;margin:0;padding:0;background:none;border:0;color:inherit}
+  .amap-zip :global(.cov-label){display:block;margin:0 0 10px;font:inherit;font-weight:600;color:inherit}
+  .amap-zip :global(.cov-row){display:flex;width:100%;gap:8px;margin:0;padding:0;border:0;background:none;max-width:none}
+  .amap-zip :global(.cov-row>.cov-input){flex:1 1 0!important;width:0!important;max-width:none!important;min-width:120px;height:52px;margin:0;padding:0 16px;font-family:inherit;color:var(--ink);background:var(--rhy-base,#fff);border:1px solid color-mix(in srgb,var(--ink) 50%,#fff);border-radius:var(--r-sm,8px)}
+  .amap-zip :global(.cov-btn){flex:none;height:52px;margin:0;padding:0 24px;font:inherit;font-weight:600;color:var(--on-primary,#fff);background:var(--primary);border:0;border-radius:var(--r-btn,var(--r-sm,8px));cursor:pointer;transition:background-color .15s}
+  .amap-zip :global(.cov-btn:hover){background:var(--primary-hover,var(--primary))}
+  .amap-zip :global(.cov-msg){margin:14px 0 0;padding:0;font:inherit;color:inherit;background:none;border:0}
+  .amap-zip :global(.cov-go){display:inline-flex;align-items:center;margin:6px 0 0;padding:0;font-weight:600;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:.25em}
+  .amap-base{display:grid;gap:2px}.amap-base b{font-weight:600}.amap-base span{color:var(--muted)}.amap-base a{display:inline-flex;align-items:center;justify-self:start;min-height:44px;color:inherit;font-weight:600;text-underline-offset:.25em}
+  .amap-towns{list-style:none;padding:0;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));column-gap:20px}
+  .amap-towns li>*{display:flex;flex-direction:column;justify-content:center;min-height:48px;margin:0;padding:8px 0;border-bottom:1px solid var(--line);color:inherit}
+  .amap-towns a{text-decoration:none}
+  .amap-towns a:hover b{text-decoration:underline}
+  .amap-towns span{color:var(--muted);font-size:1rem;line-height:1.35}
+  .amap-frame{position:relative;aspect-ratio:4/3;min-height:300px;width:100%;overflow:hidden;border-radius:var(--r-lg,16px);background:var(--surface);border:1px solid var(--line)}
+  .amap-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (min-width:900px){.amap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,72px);align-items:center}}
+</style>

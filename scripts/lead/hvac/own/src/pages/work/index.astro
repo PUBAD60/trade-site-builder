@@ -1,0 +1,11 @@
+---
+// Plain starter. scripts/lead/hvac/src/pages/work/index.astro replaces it.
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Close from '../../components/Close.astro';
+const work = site.extra!.lead.work as { id: string; title: string; alt: string }[];
+---
+<Base title={`Our work | ${site.brand.name}`} description={`Photos of jobs by ${site.brand.name}.`} trail={[['Our work', '/work/']]}>
+  <section class="wrap pagehead"><h1>Our work.</h1></section>
+  <div class="wrap grid">{work.map((w) => <figure><div class="pic"><Photo photos={photos} id={w.id} sizes="(max-width:860px) 100vw, 33vw" /></div>{w.title && <figcaption>{w.title}</figcaption>}</figure>)}</div>
+  <Close />
+</Base>
+<style>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.pic{aspect-ratio:4/3}figcaption{margin-top:8px}@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}</style>

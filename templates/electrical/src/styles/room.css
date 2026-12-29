@@ -1,0 +1,49 @@
+/* The 3D room: view and options side by side on computers; on phones the view on top and the options in a sheet right under it. */
+.deep{background:var(--dark);color:var(--on-dark)}
+.deep-head{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}.deep-head h2{max-width:14ch}.deep-head p{color:var(--on-dark-soft);font-size:1.125rem;line-height:1.55;max-width:34em}
+@media(max-width:1000px){.deep-head{grid-template-columns:1fr}}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;color:var(--ink)}
+.room .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.room .view{position:relative}
+.room .stage{position:relative;aspect-ratio:3/2;height:100%;width:100%;border-radius:var(--r-md);overflow:hidden;background:#1b212b}
+.room .stage img{width:100%;height:100%;object-fit:cover;border-radius:0}.room .stage[data-state=live] img{visibility:hidden}
+.room .hint{position:absolute;top:20px;left:20px;margin:0;padding:9px 16px;border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:1rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .2s}
+.room .stage:is([data-state=live],[data-state=pictures])+.hint{opacity:1}.room .stage[data-state]+.hint.done{opacity:0}
+.room .tools{position:absolute;inset:auto 20px 20px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}.room .tools>*{pointer-events:auto}
+.room fieldset{border:0;margin:0;padding:0;min-width:0}
+.room label{position:relative;cursor:pointer;display:block}.room input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.room .pill{display:flex;background:#fff;border-radius:var(--r-sm);padding:4px}
+.room .pill span{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:calc(var(--r-sm) - 2px);font-weight:600;transition:background-color .18s,color .18s}
+.room .pill input:checked+span{background:var(--dark);color:var(--on-dark)}.room .pill input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+.room .turn{display:none;gap:8px}.room .view:has([data-state=live],[data-state=pictures]) .turn{display:flex}
+.room .turn button{width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:#fff;color:var(--ink)}.room .turn button:hover{background:var(--surface)}.room .turn svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+.room .panel{display:flex;flex-direction:column;gap:22px;background:#fff;border-radius:var(--r-md);padding:26px 24px 24px}
+.room legend{font-family:var(--font-display);font-weight:600;font-size:1.125rem;margin-bottom:10px;padding:0}
+.room .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.room .opts span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 6px;border-radius:var(--r-sm);background:var(--surface);font-weight:600;line-height:1.2;text-align:center;transition:background-color .18s,color .18s}
+.room .opts small{font:500 .875rem/1.2 var(--font-mono);color:var(--muted)}
+@media(hover:hover){.room .opts input:not(:checked):hover+span{background:var(--line)}}
+.room .opts input:checked+span{background:var(--dark);color:var(--on-dark)}.room .opts input:checked+span small{color:var(--on-dark-soft)}.room .opts input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+/* Light switches: a small rocker that flips when the light is on. */
+.room .opts-sw span{min-height:92px;gap:10px}
+.room .rk{display:block;width:26px;height:40px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge);position:relative}
+.room .rk::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:16px;border-radius:4px;background:var(--edge);transition:transform .18s var(--ease),background-color .18s}
+.room .opts-sw input:checked+span .rk{background:color-mix(in srgb,var(--accent) 30%,#fff);box-shadow:inset 0 0 0 1.5px var(--accent)}.room .opts-sw input:checked+span .rk::after{transform:translateY(-14px);background:var(--accent)}
+.room .note{margin:-6px 0 0;color:var(--muted);font-size:1rem;min-height:1.6em}
+.room .panel .btn{width:100%;margin-top:auto}
+html:not(.js) .room .panel,html:not(.js) .room .tools{display:none}
+@media(max-width:1080px){.room{grid-template-columns:minmax(0,1fr);gap:12px}.room .stage{height:auto}}
+/* Phones: view full width, the options in a sheet over its lower edge with tabs, one group at a time. */
+.y3-tabs{display:none}
+@media(max-width:760px){
+  .room .stage{aspect-ratio:auto;height:clamp(260px,calc(100svh - 400px),420px);border-radius:0}
+  .room .view{margin-inline:calc(clamp(2.5rem,7vw,7rem)/-2)}
+  .room .tools{inset:auto 14px 36px}.room .hint{top:14px;left:14px}.room .turn button{width:48px;height:48px}.room .pill span{padding:0 16px}
+  .room .panel{position:relative;z-index:6;margin:-24px calc(clamp(2.5rem,7vw,7rem)/-2) 0;padding:6px 16px 18px;border-radius:24px 24px 0 0;gap:14px}
+  .js .room .y3-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0}
+  .y3-tabs button{flex:1 1 0;min-height:50px;padding:0 4px;border:0;background:none;color:var(--muted);font:500 1rem/1 var(--font-body);box-shadow:inset 0 0 0 transparent}
+  .y3-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--primary)}.y3-tabs button:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+  .js .room [data-set]{display:none;min-height:92px}.js .room [data-set].on{display:block}
+  .js .room [data-set] legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .room .note{margin:0}
+}

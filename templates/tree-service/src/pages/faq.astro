@@ -1,0 +1,8 @@
+---
+import site from '../../site.config'; import Layout from '../components/Layout.astro'; import PageHead from '../components/PageHead.astro'; import Faq from '../components/Faq.astro'; import Closing from '../components/Closing.astro';
+---
+<Layout title="Tree service questions" description="Straight answers on cost, insurance, permits, fallen trees, leaning trees, stumps and lawns." crumbs={[['Questions', '/faq/']]}>
+  <PageHead title="What people ask about their trees" />
+  <section class="white sec tight"><div class="wrap"><Faq items={site.faq} /></div></section>
+  <Closing title="Yours is not here?" text="Call and ask. It costs nothing and you do not have to book." />
+</Layout>

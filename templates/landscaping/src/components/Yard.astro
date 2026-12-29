@@ -1,0 +1,26 @@
+---
+import '../styles/yard-phone.css';
+import site from '../../site.config';
+const y = site.extra!.yard, p = y.presets[0];
+const { heading = 'h3' } = Astro.props; const H = heading;
+const all = [...y.patio, ...y.planting, ...y.trees, ...y.lights];
+const first = [p.pick.patio, p.pick.planting, p.pick.trees, ...p.pick.lights].map((id: string) => all.find((o: any) => o.id === id)?.scope).filter(Boolean);
+---
+<div class="yard y3" data-viewer data-yard={JSON.stringify(y)} data-href={site.cta.href}>
+  <div class="yard-view y3-view">
+    <div class="yard-stage y3-stage" data-scene><img src="/yard/lowwater-day.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Back yard with a flagstone patio, native grasses along the fence and three young slim trees" /></div>
+    <div class="yard-tools y3-tools">
+      <fieldset class="seg"><legend class="sr">Time of day</legend><label><input type="radio" name="yard-time" value="day" checked /><span>Day</span></label><label><input type="radio" name="yard-time" value="dusk" /><span>Dusk</span></label></fieldset>
+      <div class="yard-turn"><button type="button" data-turn="-1" aria-label="Turn the view left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-turn="1" aria-label="Turn the view right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+    </div>
+  </div>
+  <form class="yard-panel y3-panel">
+    <div class="y3-tabs" data-y3-tabs role="tablist" aria-label="What to change">{[['start', 'Style'], ['patio', 'Patio'], ['planting', 'Plants'], ['trees', 'Trees'], ['lights', 'Lights']].map(([k, l], i) => <button type="button" role="tab" data-key={k} aria-controls={`yard-set-${k}`} aria-selected={String(i === 0)}>{l}</button>)}</div>
+    <fieldset class="yard-presets" data-set="start" id="yard-set-start"><legend>Start from one of these</legend>{y.presets.map((o: any, i: number) => <label class="preset"><input type="radio" name="yard-preset" value={o.id} checked={i === 0} /><img class="pi" src={`/yard/${o.id}-thumb.webp`} alt="" width="112" height="84" loading="lazy" /><span><b>{o.label}</b><small>{o.hint}</small></span></label>)}</fieldset>
+    <div class="yard-change y3-change">
+      {[['patio', 'Patio', 'radio'], ['planting', 'Planting', 'radio'], ['trees', 'Trees', 'radio'], ['lights', 'Lighting', 'checkbox']].map(([k, l, t]) => <fieldset data-set={k} id={`yard-set-${k}`}><legend>{l}</legend><div class="chips y3-opts">{y[k].map((o: any) => <label class="chip"><input type={t} name={`yard-${k}`} value={o.id} checked={t === 'radio' ? p.pick[k] === o.id : p.pick.lights.includes(o.id)} /><span><img class="oi" src={`/yard/o-${k}-${o.id}.webp`} alt="" width="264" height="185" loading="lazy" /><i class="l">{o.label}</i><i class="s" aria-hidden="true">{o.short ?? o.label}</i></span></label>)}</div></fieldset>)}
+    </div>
+  </form>
+  <div class="yard-scope"><H>Your scope list</H><ul data-scope>{[...first, y.always].map((s: string) => <li>{s}</li>)}</ul><p class="small">No price here on purpose. Slope, soil and access decide it, so we price it after a visit.</p><a class="btn" data-use href={`${site.cta.href}?job=design`}>Use this plan in my quote</a><p class="sr" role="status" data-say></p></div>
+</div>
+<script>import '../yard/ui.ts'; import '../yard/tabs';</script>

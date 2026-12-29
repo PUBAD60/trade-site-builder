@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import Quote from '../components/Quote.astro';
+---
+<Base title="Get a quote" description={`Tell ${site.brand.name} what you saw. A few taps, then we call back with a price or a time to inspect.`} bare>
+  <Quote h="h1" title="Tell us what you saw" intro="Tap through a few questions. We call back with a price or a time to come and look." />
+</Base>

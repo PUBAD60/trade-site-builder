@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; const b = site.brand.name, c = site.contact;
+---
+<Page title={`Terms | ${b}`} description={`The terms for using the ${b} website, price ranges and wall planner.`} crumbs={[['Terms', '/terms/']]} endCta={false}>
+  <section class="phead"><div class="wrap prose"><h1>Terms</h1>{site.demo && <p class="note" style="margin-top:24px">Sample text. Have a lawyer review it for your business and state before you publish.</p>}
+    <h2>Price ranges</h2><p>Prices on this site are planning ranges. They are not offers. Your price is the one on a written quote after we measure. A written quote is good for {site.extra!.quoteValidDays} days from its date.</p>
+    <h2>The wall planner</h2><p>Drawings, 3D views and colors are a guide. Screens show color differently, and real frames vary by maker. Choose from physical samples.</p>
+    <h2>Your agreement with us</h2><p>Work is covered by a separate written contract. It sets out the price, deposit, dates, warranty and any right to cancel. If this page and your contract differ, the contract applies.</p>
+    <h2>Advice on this site</h2><p>Repair guidance is general. If glass is broken or a window is loose, keep people clear and call someone who can see it.</p>
+    <h2>Contact</h2><p>{b}, {c.city}, {c.region}. {c.email}, {c.phone}.</p></div></section>
+</Page>

@@ -1,0 +1,41 @@
+# Runs one job. GitHub is told only a number. The log shows nothing about the job, and no files are kept.
+name: Job
+run-name: Job
+on:
+  repository_dispatch:
+    types: [job]
+permissions:
+  contents: read
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: echo "WEEK=$(date +%G-%V)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        id: kept
+        with:
+          path: |
+            node_modules
+            ${{ runner.temp }}/tools
+          key: job-${{ runner.os }}-${{ env.WEEK }}-${{ hashFiles('package-lock.json') }}
+      - name: Install
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund wrangler@4 @anthropic-ai/claude-code@2
+      - name: Run
+        env:
+          REF: ${{ github.event.client_payload.ref }}
+          SITE_APP_URL: ${{ secrets.SITE_APP_URL }}
+          SITE_APP_KEY: ${{ secrets.SITE_APP_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          export WRANGLER="$RUNNER_TEMP/tools/node_modules/wrangler/bin/wrangler.js" CLAUDE_EXE="$RUNNER_TEMP/tools/node_modules/.bin/claude" CLAUDE_RUN_HOME="$RUNNER_TEMP/claude" LEADS_CSV=none
+          xvfb-run -a --server-args="-screen 0 1600x1000x24" node site-maker/job.mjs

@@ -1,0 +1,64 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import AreaMap from '@core/components/AreaMap.astro';
+/** Home page for a lead, made by scripts/lead/windows.mjs. Same sections and order as the windows template, without its prices, quote promises, sample jobs and sample reviews. */
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json';
+import Ask from '@core/components/Ask.astro'; import '@core/styles/home.css'; import '../styles/home.css';
+import Coverage from '@core/components/Coverage.astro'; import { drawing } from '../lib/wall';
+import '@core/styles/studio.css'; import Stars from '@core/components/Stars.astro';
+import Opening from '@core/components/Opening.astro'; import WallPeek from '../components/WallPeek.astro';
+const x = site.extra as any, L = x.lead, c = site.contact, ph = photos as any;
+const shot = (id: string) => ({ id, ...ph[id] });
+// Clean line icons for the first question, one stroke weight on a 24 grid.
+const ICON: Record<string, string> = {
+  replace: 'M5 3h14v18H5z M12 3v18 M5 12h14', doors: 'M4 21h16 M7 21V3h10v18 M14 12.5v.01', both: 'M3 21h18 M5 21V8h7v13 M15 4h6v7h-6z M18 4v7 M15 7.5h6',
+  fog: 'M5 3h14v18H5z M8 9c1.3-1 2.7-1 4 0s2.7 1 4 0 M8 13c1.3-1 2.7-1 4 0s2.7 1 4 0 M8 17c1.3-1 2.7-1 4 0s2.7 1 4 0', draft: 'M3 8h10a3 3 0 1 0-3-3 M3 12h15a3 3 0 1 1-3 3 M3 16h6',
+  stuck: 'M5 3h14v18H5z M5 11h14 M12 20v-6 M9.5 16.5 12 14l2.5 2.5', broken: 'M5 3h14v18H5z M11 3l2 5-3 3 3 4-2 6', repair: 'M14 6a4 4 0 0 1 5-1l-3 3 1 2 2 1 3-3a4.5 4.5 0 0 1-6 5l-8 8-3-3 8-8a4.5 4.5 0 0 1 1-4z',
+};
+const svg = (d: string) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const picks = (L.picks as [string, string][]).map(([value, label]) => ({ value, label, media: svg(ICON[value]) }));
+const row = L.row as [string, string, string, string][], n = row.length;
+const href = (s: any) => (s.group === 'repair' ? L.repairHref : `/${s.group}/${s.slug}/`);
+const work = (L.work as any[]).slice(0, 3), reviews = site.reviews.slice(0, 3), pr = site.trust.proof;
+---
+<Page endCta={false} title={`${site.brand.name} | ${L.what} in ${c.city}, ${c.region}`} description={L.description}>
+  <Opening site={site} title={L.title} text={L.text}
+    second={{ label: 'Try it on a wall', href: '#wall', icon: 'turn' }} photo={shot(L.hero)} focus={L.focus} focusPhone={L.focusPhone} picks={picks} ask="What can we help with?" facts={L.facts} />
+
+  <section class="deep" id="wall"><div class="hw"><div class="deep-head"><h2 class="h2">See it on a wall before you choose</h2><p>Change how each window opens, the frame color inside and out, the trim and the siding.</p></div><WallPeek site={site} /></div></section>
+
+  {n > 0 && <section class="htint"><div class="hs hw"><div class="hhead"><h2 class="h2">Which window goes where</h2><p class="hp">Each style suits a different spot in the house. Open one to see where it works.</p></div>
+    <ul class="w-row" style={`--n:${Math.min(n, 6)};--t:${n === 4 ? 2 : Math.min(n, 3)}`}>{row.map(([k, slug, name, opens], i) => <li><a href={`/windows/${slug}/`}><span class="w-draw" set:html={drawing(k, undefined, `h${i}`)} /><b class="h3">{name}</b><span>{opens}</span></a></li>)}</ul></div></section>}
+
+  <section class="hs hw"><div class="hhead"><h2 class="h2">What we do</h2><p class="hp">{L.servicesLead}</p></div>
+    <ul class="w-svc" style={`--sc:${site.services.length <= 4 ? site.services.length : site.services.length <= 6 ? 3 : 4}`}>{site.services.map((s: any) => <li><a href={href(s)}><span class="ph"><Photo photos={ph} id={s.photo} sizes="(min-width:1000px) 30vw, (min-width:620px) 45vw, 92vw" /></span><b class="h3">{s.name}</b><span>{s.short}</span></a></li>)}</ul></section>
+
+  {L.repair && <section class="wf"><Photo photos={ph} id="moisture" sizes="(min-width:1000px) 50vw, 100vw" /><div class="hstack"><h2 class="h2">You may not need a new window.</h2><p class="hp">Fog, drafts and a sash that will not stay up are often a part, not a whole window. That is worth checking first.</p><a class="hbtn" href={L.repairHref}>Repair or replace?</a></div></section>}
+
+  {work.length > 0 && <section class="hs hs-t0 hw"><div class:list={['hhead', work.length === 1 && 'w-one']}><div><h2 class="h2">Our work</h2><p class="hp">{work.length === 1 ? `${work[0].title || work[0].alt}. A photo of our own.` : 'Every photo here is our own work.'}</p>{work.length > 1 && <a class="hbtn soft" href={L.workHref}>See all our work</a>}</div>
+    {work.length === 1 && <span class="ph w-pic"><Photo photos={ph} id={work[0].id} sizes="(min-width:900px) 55vw, 92vw" /></span>}</div>
+    {work.length > 1 && <div class="ww" style={`--c:${work.length}`}>{work.map((p) => <a class="ht" href={L.workHref}><span class="ph"><Photo photos={ph} id={p.id} sizes="(min-width:760px) 33vw, 92vw" /></span><h3 class="h3">{p.title || p.alt}</h3></a>)}</div>}</section>}
+
+  {reviews.length > 0 && <section class="hrev"><div class="hw hs">
+    <div class="hhead"><h2 class="h2">What customers say</h2>{x.google && <a class="hbtn soft" href={x.google} target="_blank" rel="noopener">Read them all on Google</a>}</div>
+    <ReviewCards site={site} items={reviews.slice(0, 3)} bar />
+  </div></section>}
+
+  <section class="sec"><AreaMap site={site} title="Do we work on your street?" areaBase="/service-areas/"><Coverage site={site} label="Your ZIP code" yes="Yes, we work in {area}." no="We are not sure about that ZIP. Call and we will tell you straight." /></AreaMap></section>
+
+  <section class="hs hs-t0 hw wa"><h2 class="h2">What people ask before they choose</h2><div><Ask items={site.faq.slice(0, 4)} /><a class="hlink" style="margin-top:18px" href="/faq/">All questions</a></div></section>
+
+  <section class="wc"><div class="hw hs"><h2 class="h1">{L.close}</h2><div class="wc-act"><a class="hbtn white" href={site.cta.href}>{site.cta.label}</a><a class="hlink" href={`tel:${c.tel}`}>{c.phone}</a></div></div></section>
+</Page>
+<style is:global>
+  .w-row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  @media(max-width:1000px){.w-row{grid-template-columns:repeat(var(--t),minmax(0,1fr))}}
+  @media(max-width:620px){.w-row{grid-template-columns:1fr 1fr}}
+  .w-svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--sc),minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,24px)}
+  .w-svc a{display:grid;gap:8px;color:inherit;text-decoration:none}.w-svc .ph{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-md,16px);margin-bottom:10px}.w-svc .ph img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:1000px){.w-svc{grid-template-columns:1fr 1fr}}@media(max-width:620px){.w-svc{gap:28px 12px}.w-svc a{font-size:.95rem}}
+  .w-svc a>span:last-child{color:var(--muted)}.w-svc a:hover b{text-decoration:underline;text-underline-offset:.2em}
+  .ww{grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}@media(max-width:760px){.ww{grid-template-columns:1fr}}
+  .w-one{display:grid;gap:24px;align-items:center}.w-one .w-pic{display:block;overflow:hidden;border-radius:var(--r-md,16px)}.w-one .w-pic img{width:100%;height:auto;max-height:520px;object-fit:cover}
+  @media(min-width:900px){.w-one{grid-template-columns:5fr 7fr;gap:64px}}
+</style>

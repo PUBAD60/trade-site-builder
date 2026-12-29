@@ -1,0 +1,39 @@
+---
+import site from '../../site.config'; import photos from '../photos.manifest.json'; import Base from '../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Close from '../components/Close.astro';
+const q = [ ['How old is it?', 'Under 10 years', '10 to 15 years', 'Over 15 years'], ['What does the repair cost?', 'A small part', 'A few hundred dollars or more', 'Compressor or coil', 'Cracked heat exchanger'], ['How often has it failed?', 'First time', 'Second time in two years', 'Every season'], ['Is the house comfortable when it works?', 'Yes', 'Mostly', 'No, it never has been'] ];
+---
+<Base title={`Repair or replace your AC or furnace? | ${site.brand.name}`} description="Four plain questions that settle most repair or replace decisions, and what to ask before you sign for a new system." trail={[['Repair or replace', '/repair-or-replace/']]}>
+  <section class="wrap pagehead"><h1>Repair it or replace it?</h1><p class="lead">Answer four questions. This is the same conversation we would have in your basement.</p></section>
+  <section class="sec fill" style="padding-block:clamp(44px,5vw,80px)"><div class="wrap ror" data-ror>
+    <form>{q.map(([t, ...o], i) => <fieldset class="chips"><legend>{t}</legend>{o.map((l, k) => <label class="chip"><input type="radio" name={`q${i}`} value={k} /><span>{l}</span></label>)}</fieldset>)}</form>
+    <div class="res on-dark" role="status"><p class="display" data-t>Pick an answer in each row.</p><p data-b>You will get our honest lean, with the reason. It is a starting point. Nobody can diagnose a system from a web page.</p><div class="btns" data-l hidden><a class="btn" href="/quote/">Next step</a></div></div>
+  </div></section>
+  <section class="sec"><div class="wrap two"><div class="pic"><Photo photos={photos} id="open-unit" sizes="(max-width:860px) 100vw, 50vw" /></div><div class="st"><h2>Reasons that are not good enough.</h2><ul class="ticks no"><li>“They don’t make the refrigerant any more.” R-410A systems can still be serviced</li><li>“It’s past its life.” Age matters, but plenty of 16-year-old furnaces test fine</li><li>“This price is only good today.” Ours are good for 30 days</li><li>“It’s dangerous,” with no photo and no reading</li></ul></div></div></section>
+  <section class="sec"><div class="wrap two top"><div><h2>Reasons that are.</h2></div><dl class="rows"><div><dt>A cracked heat exchanger you have seen</dt><dd class="muted">In the furnace or on camera. The furnace stays off until it is dealt with.</dd></div><div><dt>A failed compressor on an older unit</dt><dd class="muted">The biggest repair there is, on equipment that is already near the end.</dd></div><div><dt>Repairs every season</dt><dd class="muted">Add up the last three years. The total usually settles it.</dd></div><div><dt>It never kept the house comfortable</dt><dd class="muted">Often the size or the ducts. A repair will not change either.</dd></div></dl></div></section>
+  <section class="sec"><div class="wrap note"><h2>Get a second opinion.</h2><p class="lead">For anything over a few thousand dollars, it is worth another visit fee. Ask each company for the readings, the reason and the price in writing. If the other company is right, we will tell you so.</p></div></section>
+  <Close title="Want both prices side by side?" text="We write down the repair and the replacement on the same page." />
+</Base>
+<style>
+  .ror{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}.ror form{display:grid;gap:28px}
+  .res{border-radius:var(--r-lg);padding:clamp(26px,3vw,44px);display:grid;gap:16px;position:sticky;top:104px;min-height:280px;align-content:start}.res .display{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem)}
+  .st{display:grid;gap:24px}dt{font-weight:600}.note{max-width:none}.note .lead{margin-top:16px;max-width:70ch}
+  @media (max-width:860px){.ror{grid-template-columns:minmax(0,1fr)}.res{position:static;min-height:0}}
+</style>
+<script>
+  const r = document.querySelector<HTMLElement>('[data-ror]')!, set = (t: string, b: string, h: string, l: string) => { r.querySelector('[data-t]')!.textContent = t; r.querySelector('[data-b]')!.textContent = b; const a = r.querySelector<HTMLAnchorElement>('[data-l] a')!; a.href = h; a.textContent = l; r.querySelector<HTMLElement>('[data-l]')!.hidden = false; };
+  r.addEventListener('change', () => {
+    const v = [0, 1, 2, 3].map((i) => Number(r.querySelector<HTMLInputElement>(`input[name=q${i}]:checked`)?.value ?? -1)), [age, cost, often, comfy] = v;
+    // Safety first: this one does not wait for the other answers.
+    if (cost === 3) return set('Keep the furnace off and call us.', `A cracked heat exchanger can let carbon monoxide into the house. Check that your CO alarms work. If one sounds, leave and call 911. ${age === 0 ? 'On a furnace this young the part may still be under warranty.' : 'Ask to see the crack, then compare the price of the part with a new furnace.'}`, '/emergency/', 'Get someone out');
+    if (v.includes(-1)) return;
+    const big = cost === 2, old = age === 2;
+    if (often === 2 && age > 0) set('We would price a replacement.', 'A system this age that fails every season will most likely keep doing it. Add up the last three years of repairs and compare.', '/new-system/', 'Compare systems');
+    else if (big && old) set('We would price a replacement.', 'This is the biggest repair there is, on equipment near the end of its usual life. Get the repair price as well, so you can see both.', '/new-system/', 'Compare systems');
+    else if (big && age === 0) set('Repair it, but check the warranty first.', 'Major parts on a system under ten years old are often still covered. You may only owe labor. Find the model and serial number before you call.', '/quote/?need=repair', 'Book a visit');
+    else if (comfy === 2 && age === 0) set('Fix the fault, then look at the ducts.', 'A fairly new system that never kept up usually has an airflow or sizing problem. A new one on the same ducts could do the same.', '/services/ducts-air-quality/', 'About ducts');
+    else if (often === 2) set('Find out why it keeps failing.', 'A system this young should not need a repair every season. Ask for the cause as well as the part. It is often airflow, wiring or the original installation.', '/quote/?need=repair', 'Book a visit');
+    else if (cost === 0) set('Repair it.', comfy === 2 ? 'A small part is worth replacing. It will not make the house comfortable, though, so ask us to check the ducts on the same visit.' : old ? 'A small part is worth replacing even on an old system. Start putting money aside, though, and use the time to compare quotes calmly.' : 'A small part on a system with life left in it. We see no case for replacing it.', '/quote/?need=repair', 'Book the repair');
+    else if (age + cost + often + comfy >= 5) set('We would price a replacement.', 'The repair may still work, but you are likely to be paying again soon. Get the repair price anyway, so you can see both.', '/new-system/', 'Compare systems');
+    else set('Close call. Get both prices.', 'It could go either way, and the reading on the day will decide it. Ask for the repair and the replacement in writing, side by side.', '/quote/?need=repair', 'Book a visit');
+  });
+</script>

@@ -1,0 +1,60 @@
+---
+/** The hero tool: pick a room on the picture or in the list, then a sign, get likely culprits. */
+import site from '../../site.config';
+import { rooms } from '../../content/rooms';
+import { signs } from '../../content/finder';
+import { anchors, project } from '../lib/house-view';
+/** band: the home page version, a dark band under the opening, heading left and text right, panel as a card. */
+interface Props { title: string; intro: string; band?: boolean; id?: string }
+const { title, intro, band = false, id } = Astro.props;
+const src = (n: string, ext: string) => [760, 1520].map((w) => `/house/${n}-${w}.${ext} ${w}w`).join(', ');
+const sizes = '(min-width: 1000px) 56vw, 100vw';
+---
+<section class:list={['ck', { 'is-band': band }]} id={id} data-check>
+  <div class="ck-in wrap">
+    <div class="ck-head">{band ? <h2>{title}</h2> : <h1>{title}</h1>}<p class="lead">{intro}</p></div>
+    <div class="ck-view" data-viewer>
+      <div class="ck-pic" data-pic>
+        <div class="ck-scene" data-scene>
+          <picture class="ck-still"><source type="image/avif" srcset={src('house', 'avif')} sizes={sizes} /><img src="/house/house-760.webp" srcset={src('house', 'webp')} sizes={sizes} width="1520" height="1267" alt="Cutaway drawing of a two-story house with an attic, bedroom, bathroom, kitchen, living room, garage and the space under the floor" fetchpriority={band ? 'auto' : 'high'} loading={band ? 'lazy' : 'eager'} decoding="async" draggable="false" /></picture>
+          <img class="ck-still ck-still-treat" src="/house/house-treat-1520.webp" width="1520" height="1267" alt="" loading="lazy" decoding="async" draggable="false" />
+        </div>
+        <div class="ck-spots">
+          {rooms.map((r) => { const p = project(anchors[r.id]); return <button type="button" class:list={['ck-spot', `is-${r.id}`]} data-spot={r.id} aria-pressed="false" style={`left:${p.x}%;top:${p.y}%`}><i></i><span>{r.short}</span></button>; })}
+        </div>
+      </div>
+      <div class="ck-tools">
+        <button type="button" class="switch" role="switch" aria-checked="false" data-treat><i></i>Where we treat</button>
+        <div class="ck-turn"><button type="button" data-turn="-0.7" aria-label="Turn the house left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3" /></svg></button><button type="button" data-turn="0.7" aria-label="Turn the house right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0-6 6v3" /></svg></button></div>
+        <p class="ck-treatnote" data-treat-note hidden>Shaded band: the strip along the foundation we treat on a plan visit. Dots: gaps we check, such as pipes, vents, doors and the roof edge.</p>
+      </div>
+    </div>
+    <div class="ck-panel" data-panel>
+      <dl class="ck-rows">
+        <div data-row="room" hidden><dt>Room</dt><dd class="ck-dd"><b data-val="room"></b><button type="button" class="ck-change" data-change="room" aria-label="Change room">Change</button></dd></div>
+        <div data-row="sign" hidden><dt>Sign</dt><dd class="ck-dd"><b data-val="sign"></b><button type="button" class="ck-change" data-change="sign" aria-label="Change sign">Change</button></dd></div>
+      </dl>
+      <div data-pane="room">
+        <h2 tabindex="-1">Tap a room, or pick it here</h2>
+        <div class="chips">{rooms.map((r) => <button type="button" class="chip" data-room={r.id} aria-pressed="false">{r.name}</button>)}</div>
+      </div>
+      <div data-pane="sign" hidden>
+        <h2 tabindex="-1">What did you find?</h2>
+        <div class="ck-signs">{signs.map((s) => <button type="button" class="ck-sign" data-sign={s.id}><b>{s.name}</b><span>{s.hint}</span></button>)}</div>
+      </div>
+      <div data-pane="result" hidden>
+        <h2 tabindex="-1">Most likely one of these</h2>
+        <div class="ck-culprits" data-culprits role="group" aria-label="Likely culprits"></div>
+        <p class="ck-why" data-out="why"></p>
+        <p class="ck-urgency" data-urgency><b data-out="urgency"></b> <span data-out="note"></span></p>
+        <dl class="ck-advice"><div><dt>Do now</dt><dd data-out="todo"></dd></div><div><dt>Careful</dt><dd data-out="avoid"></dd></div><div><dt>We check</dt><dd data-out="check"></dd></div></dl>
+        <p class="ck-bat" data-bat hidden><b>Bat in a room?</b> Do not touch it or let it out. <a href="/urgent/#bats">What to do first</a></p>
+        <div class="btns"><a class="btn" data-go href="/quote/">Get this checked</a><a class="btn is-line" data-call href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a></div>
+        <p class="fine">A best guess from what you told us. We confirm it on site. <a data-read href="/pests/">More</a></p>
+      </div>
+    </div>
+    <noscript><p>This check needs JavaScript. <a href="/find/#list">Read the full room list</a> instead.</p></noscript>
+    <p class="ck-911"><a href="/urgent/"><b>Stung and struggling to breathe? Call 911.</b> Sting and bat advice</a></p>
+  </div>
+</section>
+<script>import '../scripts/check.ts';</script>

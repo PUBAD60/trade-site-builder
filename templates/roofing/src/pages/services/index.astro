@@ -1,0 +1,18 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+---
+<Base title="Roofing services and prices" description={`Roof replacement, leak repair, storm inspections, tarps and gutters around ${site.contact.city}, with a starting price for each.`} crumbs={[['Services', '/services/']]}>
+  <Title title="Roofs, and the things that keep them dry" lede="Start with what you can see: a stain on the ceiling, a gap on the roof or water over the gutter. Each page explains the likely cause and the work, with a starting price." />
+  <section class="wrap list">{site.services.map((s) => <a href={`/services/${s.slug}/`}><Pic id={s.image} sizes="(min-width:900px) 300px, 100vw" /><div><h2>{s.name}</h2><p class="lede">{s.short}</p></div><b class="num">{s.price}</b></a>)}</section>
+  <Band />
+</Base>
+<style>
+  .list{border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));margin-bottom:var(--sec)}
+  a{display:grid;gap:16px 40px;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:center}
+  a :global(img){aspect-ratio:3/2}
+  h2+p{margin-top:8px}a:hover h2{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:3px;text-underline-offset:.16em}
+  b{font-size:1.125rem}
+  @media (min-width:640px){a{grid-template-columns:280px minmax(0,1fr)}a :global(picture){grid-row:span 2}b{align-self:start}div{align-self:end}}
+  @media (min-width:1000px){a{grid-template-columns:280px minmax(0,1fr) 210px}a :global(picture){grid-row:auto}b{text-align:right;align-self:center}div{align-self:center}}
+</style>

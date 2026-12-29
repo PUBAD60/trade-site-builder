@@ -1,0 +1,21 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+import { usd } from '../../lib/roof';
+const e = site.extra!.estimator, r = (v: string) => { const m = e.materials.find((x: any) => x.value === v); return `${usd(m.low)} to ${usd(m.high)} per square`; };
+const list = [
+  { id: 'shingle', n: 'Asphalt shingle', ph: 'laying', price: `${usd(e.materials.find((x: any) => x.value === 'threetab').low)} to ${usd(e.materials.find((x: any) => x.value === 'arch').high)} per square`, good: 'Most homes. 3-tab costs least; architectural is thicker and lasts longer. It suits every slope above a low pitch, comes in the most colors, and any decent roofer can repair it later.', think: 'Hail wears it. Ask about impact-rated shingles if your insurer gives credit for them.', q: 'arch' },
+  { id: 'metal', n: 'Standing seam metal', ph: 'metal', price: r('metal'), good: 'People staying put. The screws are hidden, the panels run ridge to eave, and there is little to maintain.', think: 'Hail can dent it without causing a leak, and policies treat dents differently. Read yours first.', q: 'metal' },
+  { id: 'tile', n: 'Clay and concrete tile', ph: 'tile', price: r('tile'), good: 'Houses designed for it. The tile itself lasts for decades and shrugs off sun.', think: 'It is heavy. If your house never had tile, the framing needs an engineer’s check. The underlayment wears out before the tile does.', q: 'tile' },
+  { id: 'flat', n: 'Flat and low-slope', ph: 'flat', price: 'Priced after a visit', good: 'Porches, carports and additions where the pitch is too low for shingles.', think: 'It is a membrane with sealed seams, so the edges and drains matter more than the middle.', q: 'advise' },
+];
+---
+<Base title="Roofing materials compared" description="Asphalt shingle, standing seam metal, tile and flat roofing: who each one suits, what it costs and what to watch for." crumbs={[['Materials', '/materials/']]}>
+  <Title title="Shingle, metal, tile or flat" lede="There is no best roof. There is one that fits your slope, your budget and how long you plan to stay." />
+  {list.map((m, i) => <section class:list={['sec', i % 2 === 0 && 'sec-tint']} id={m.id}><div class:list={['wrap two', i % 2 ? 'two-75' : 'two-57']}>
+    <Pic id={m.ph} class={`photo mp ${i % 2 ? 'flip' : ''}`} sizes="(min-width:900px) 45vw, 100vw" />
+    <div class="stack"><h2>{m.n}</h2><p class="lede num">{m.price}</p><h3>Good for</h3><p>{m.good}</p><h3>Think about</h3><p>{m.think}</p><p><a class="go" href={`/quote/?job=replace&material=${m.q}`}>Get a price for this</a></p></div>
+  </div></section>)}
+  <Band />
+</Base>
+<style>:global(.mp img){height:100%;max-height:520px}h3+p{margin-top:4px}@media (min-width:900px){:global(.flip){order:2}}</style>

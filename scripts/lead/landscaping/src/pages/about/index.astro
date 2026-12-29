@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+import Icon from '../../components/Icon.astro'; import site from '../../../site.config'; import { fill } from '../../lib';
+const x = site.extra!, c = site.contact;
+---
+<Base title={`About ${site.brand.name}`} description={fill(x.about.story[0])}>
+  <section class="wrap page-top split"><div><h1>{fill(x.about.title)}</h1><div class="lede" style="margin-top:22px">{x.about.story.map((p: string) => <p>{fill(p)}</p>)}</div></div><div class="split-pic tall"><Pic id={x.lead.about[0]} sizes="(min-width: 760px) 50vw, 100vw" priority /></div></section>
+  <section class="sec stone"><div class="wrap two top-align"><div><h2>How we like to work</h2></div><div class="drv"><div><h3>Look at the yard first</h3><p>Sun, slope and soil decide what will grow and where water goes. A plant list can wait until we have seen them.</p></div><div><h3>Agree what is included</h3><p>Hauling, disposal and extras are where jobs drift, so we settle them before work starts.</p></div><div><h3>Leave it tidy</h3><p>Paths swept, waste gone, gate shut. A job is not done while the mess is still there.</p></div></div></div></section>
+  <section class="sec"><div class="wrap split"><div class="split-pic"><Pic id={x.lead.about[1]} sizes="(min-width: 760px) 50vw, 100vw" /></div><div><h2>Find us</h2><p class="lede" style="margin-top:18px">{c.street && <>{c.street}<br /></>}{c.city}, {c.region} {c.postal}</p>{c.hours.length > 0 && <p style="margin-top:14px">{c.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</p>}<p style="margin-top:14px">{x.maps && <><a class="more" href={x.maps} target="_blank" rel="noopener"><Icon name="pin" size={18} /> Get directions</a><br /></>}<a class="more" href={`tel:${c.tel}`}><Icon name="phone" size={18} /> Call or text {c.phone}</a>{c.email && <><br /><a class="more" href={`mailto:${c.email}`}><Icon name="mail" size={18} /> {c.email}</a></>}</p></div></div></section>
+  <Closing />
+</Base>

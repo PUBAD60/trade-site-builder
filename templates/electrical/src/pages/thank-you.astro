@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, name, tel, phone } from '../lib/site';
+---
+<Base title={`What happens next | ${name}`} description="Your request, and what we do with it." noindex bar={false}>
+  <section class="phead"><div class="wrap two wide-r"><div class="stack"><h1>Thanks. Here is what happens next.</h1>{site.demo && <p class="sample">This is a sample site, so nothing was really sent.</p>}<a class="btn btn-line" href="/">Back to the home page</a></div><ol class="steps">
+    <li><h3>We read it</h3><p class="muted">Including the photos. If something looks urgent, you get the first call.</p></li>
+    <li><h3>We call you</h3><p class="muted">From {phone}, so you know it is us. We may ask one or two more questions.</p></li>
+    <li><h3>You pick a time</h3><p class="muted">We book the visit and tell you who is coming.</p></li></ol></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap"><div class="callnow two wide-l" style="align-items:center"><div class="stack" style="gap:.6rem"><h2>Has it got worse?</h2><p>Smoke, sparks or a burning smell: get out and call 911. Anything else that worries you, call us.</p></div><a class="btn btn-line" href={tel}>Call {phone}</a></div></div></section>
+</Base>

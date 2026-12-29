@@ -1,0 +1,7 @@
+---
+import site from '../../site.config';
+import QuoteForm from '@core/components/QuoteForm.astro';
+---
+<QuoteForm site={site} />
+<span hidden data-zips={site.areas.flatMap((a) => a.zips).join(' ')}></span>
+<script>import '../client/form';</script>

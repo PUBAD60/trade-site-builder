@@ -1,0 +1,6 @@
+---
+import manifest from '../photos.manifest.json';
+import Photo from '@core/components/Photo.astro';
+const { id, sizes = '(min-width:900px) 50vw, 100vw', priority, class: cls = 'photo', alt } = Astro.props;
+---
+<Photo photos={manifest as any} id={id} sizes={sizes} priority={priority} class={cls} alt={alt} />

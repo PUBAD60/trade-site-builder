@@ -1,0 +1,12 @@
+---
+/** About page for a lead, made by scripts/lead/windows.mjs: their own story and facts only, then what to ask any window company. */
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; import Shot from '../components/Shot.astro';
+const x = site.extra as any, L = x.lead, t = site.trust, c = site.contact;
+const papers = L.papers as [string, string][];
+---
+<Page title={`About ${site.brand.name}`} description={`Who we are and what to ask to see before you hire anyone for window work in ${c.city}.`} crumbs={[['About', '/about/']]}>
+  <section class="phead"><div class="wrap split"><div class="stack"><h1>Look at the opening first, then choose</h1>{(L.story as string[]).map((p) => <p class="lead">{p}</p>)}</div><Shot id={L.aboutPhoto} casing priority /></div></section>
+  {papers.length > 0 && <section class="sec pale"><div class="wrap split wide-r top-al"><h2>Facts you can check</h2><dl class="facts">{papers.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}{t.licences?.map((l) => <><dt>{l.label}</dt><dd>{l.number}</dd></>)}{t.insurer && <><dt>Insurer</dt><dd>{t.insurer}</dd></>}</dl></div></section>}
+  <section class="sec"><div class="wrap split wide-r top-al"><h2>What to ask to see, from us or anyone</h2><ul class="tick"><li>Proof of liability and workers’ comp insurance, sent by the insurer</li><li>The state license or registration number, so you can look it up</li><li>The EPA lead-safe firm certificate, if your home is older than 1978</li><li>The full warranty document, not a summary</li><li>A recent job nearby and a customer you can call</li></ul></div></section>
+  <section class="sec tight"><div class="wrap split"><Shot id={L.reachPhoto} /><div class="stack"><h2>Reach us</h2><p><a class="tel" href={`tel:${c.tel}`}>{c.phone}</a>{c.email && <><br /><a class="tel" href={`mailto:${c.email}`}>{c.email}</a></>}</p>{c.street && <p>{c.street}, {c.city}, {c.region} {c.postal}</p>}{c.hours.length > 0 && <dl class="facts" style="width:100%">{c.hours.map((h) => <><dt>{h.days}</dt><dd>{h.time}</dd></>)}</dl>}<a class="btn" href={site.cta.href}>{site.cta.label}</a></div></div></section>
+</Page>

@@ -1,0 +1,9 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; const c = site.contact;
+---
+<Base title="Thank you" description="Your request is in." noindex>
+  <Title title="Got it. Your request is in." lede={site.quote.success.body}><div class="btns"><a class="btn" href={`tel:${c.tel}`}>Call {c.phone}</a><a class="btn btn-line" href="/sample-quote/">Read a sample quote</a></div></Title>
+  <section class="wrap end"><h2>Useful while you wait</h2><ul class="rows"><li><a href="/#roof-day">What happens on roof day</a></li><li><a href="/see-your-roof/">Try colors on the 3D house</a></li><li><a href="/insurance-claims/">How insurance claims work</a></li></ul></section>
+</Base>
+<style>.end{padding-bottom:var(--sec)}h2{font-size:var(--h3);margin-bottom:14px}li a{display:flex;align-items:center;min-height:56px;font-weight:600}.end ul{max-width:40rem}</style>

@@ -1,0 +1,10 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Reviews from '../components/Reviews.astro'; import Close from '../components/Close.astro';
+const l = site.extra?.lead;
+---
+<Base title={`Reviews | ${site.brand.name}`} description={`What customers say about ${site.brand.name}.`} trail={[['Reviews', '/reviews/']]}>
+  <section class="wrap pagehead"><h1>Reviews, word for word.</h1><p class="lead">{l?.rating ? `Rated ${l.rating.toFixed(1)} on Google from ${l.reviewCount} reviews. ` : ''}Each one below is copied as it was written, with a link to the original.{l?.maps && <> <a class="go" href={l.maps}>See all of them on Google</a>.</>}</p></section>
+  <section class="sec fill"><div class="wrap"><Reviews /></div></section>
+  <section class="sec"><div class="wrap two top"><h2>How to read reviews of any heating company.</h2><ul class="ticks" style="font-size:1.125rem;gap:16px"><li>Look for the job and the part, not just “great service”</li><li>Read the three-star ones first</li><li>See how the company replies when something went wrong</li><li>Check the dates. A burst of reviews in one week is a warning sign</li></ul></div></section>
+  <Close />
+</Base>

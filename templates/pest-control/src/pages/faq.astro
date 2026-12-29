@@ -1,0 +1,10 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: t(f.a) } })) };
+---
+<Base title="Questions and answers" description="Prices, contracts, pets and children, preparing for a visit, termites, bed bugs and home-sale reports, answered plainly." schema={[schema]}>
+  <div class="wrap"><Crumbs items={[]} here="Questions" /></div>
+  <section class="head"><div class="wrap"><div class="head-in"><h1>Questions, answered plainly</h1></div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap split"><div class="split-head"><h2>Not here?</h2><p>Call <a href={tel}>{site.contact.phone}</a> or put it in the quote form.</p></div><Faq items={site.faq} /></div></section>
+  <Cta title="Quicker to show than explain?" body="Pick the room and the sign on the house." href="/find/" label="Start the house check" />
+</Base>

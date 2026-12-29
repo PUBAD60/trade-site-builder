@@ -1,0 +1,54 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../site.config';
+import Base from '../layouts/Base.astro';
+import HouseCheck from '../components/HouseCheck.astro'; import Quote from '../components/Quote.astro'; import Plans from '../components/Plans.astro'; import Season from '../components/Season.astro'; import Faq from '../components/Faq.astro';
+import Photo from '@core/components/Photo.astro'; import Coverage from '@core/components/Coverage.astro'; import Opening from '@core/components/Opening.astro';
+import { pestIcon } from '../lib/pest-icons';
+import photos from '../photos.manifest.json';
+import { pests } from '../../content/pests';
+const c = site.contact, x = site.extra!, p = x.plans, shot = (id: string) => ({ id, ...(photos as Record<string, any>)[id] });
+const first: [string, string][] = [['Walk around with you', 'Outside first, then the rooms where you saw something. About 15 minutes.'], ['Show you what we found', 'The gap, the nest, the droppings. You get photos.'], ['Agree on the price', 'Nothing starts until you have said yes to a number.'], ['Treat and close up', 'Bait where bugs travel, a band along the foundation, small gaps sealed.'], ['Leave a visit note', 'Products used, where they went, and when to go back in.']];
+---
+<Base title={`Pest control in ${c.city}, ${c.region}`} description={`Saw something? Tap the room and the sign to see what it probably is. Plan prices online, no minimum term. ${site.brand.name}, ${c.city}.`}>
+  <Opening site={site} title={x.hero.title} text={x.hero.text} second={{ label: 'Check your house', href: '#house', icon: 'turn' }}
+    photo={shot('technician')} tall={shot('technician-tall')} focus="30% 40%" focusPhone="30% 35%"
+    picks={x.picks.map((q: any) => ({ value: q.value, label: q.label, media: pestIcon(q.value) }))} facts={x.facts} />
+  <HouseCheck band id="house" title="Where did you see it?" intro="Tap a part of the house, then what you found. You will see what it probably is, how it gets in, and what we do about it." />
+  <section class="sec visit"><div class="wrap split">
+    <div class="split-head"><h2>What happens on the first visit</h2><p>Allow about an hour. You do not need to clean first. We have seen worse.</p><p><a class="link" href="/prepare/">How to get ready</a></p></div>
+    <ol class="steps">{first.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+  </div></section>
+
+  <section class="sec"><AreaMap site={site} areaBase="/areas/"><div class="first-zip"><Coverage site={site} label={`Do we come to your part of ${c.city}?`} button="Check ZIP" yes="Yes, we work in {area}." /></div></AreaMap></section>
+  <section class="sec is-tint"><div class="wrap">
+    <div class="sec-head"><h2>Already know what it is?</h2><p>Signs to look for, what to do today, and what it costs.</p></div>
+    <ul class="index">{pests.map((x) => <li><a href={`/pests/${x.slug}/`}><b>{x.name}</b><span>{x.line}</span></a></li>)}</ul>
+  </div></section>
+  <section class="sec" id="plans"><div class="wrap">
+    <div class="sec-head"><h2>Plans, with the cancel terms next to the price</h2><p>Pick your home size. These are the real numbers, not a starting offer.</p></div>
+    <Plans />
+  </div></section>
+  <section class="sec promise"><div class="wrap promise-in">
+    <div><h2>If they come back, so do we.</h2><p class="lead">On a plan, call any time between visits and we return within {p.responseTime} at no charge. After a one-time visit you have {p.returnWindow}.</p><p>There are limits, and we would rather you read them now.</p><p><a class="btn is-accent" href="/guarantee/">Read the guarantee</a></p></div>
+    <Photo photos={photos} id="porch" sizes="(min-width: 900px) 45vw, 100vw" class="promise-photo" />
+  </div></section>
+  <section class="sec"><div class="wrap split is-rev">
+    <Photo photos={photos} id="dog" sizes="(min-width: 900px) 42vw, 100vw" class="split-photo" />
+    <div class="ready"><h2>Pets, children and going back in</h2>
+      <dl class="rows"><div><dt>Before</dt><dd>Pick up bowls and toys. Cover fish tanks and switch off the air pump.</dd></div><div><dt>During</dt><dd>Keep people and pets out of the rooms we are treating.</dd></div><div><dt>After</dt><dd>Stay off treated areas {site.extra!.reentry}. Your visit note has the exact time from the product label.</dd></div></dl>
+      <p>Ask for the product label or data sheet and we will send it before we come.</p><p><a class="link" href="/prepare/">Full preparation list</a></p></div>
+  </div></section>
+  <section class="sec is-tint"><div class="wrap">
+    <div class="sec-head"><h2>What turns up when around {c.city}</h2><p>A rough guide from a normal year. Warm winters and wet springs move it.</p></div>
+    <Season />
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><h2>From people we have visited</h2>{site.demo && <p>Sample reviews, shown to demonstrate the layout.</p>}</div>
+    <ReviewCards site={site} items={site.reviews.slice(0, 3)} bar />
+    <p><a class="link" href="/reviews/">All reviews</a></p>
+  </div></section>
+  <section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>Questions we get on the phone</h2><p><a class="link" href="/faq/">All questions</a></p></div><Faq items={[1, 3, 7, 0, 8].map((i) => site.faq[i])} /></div></section>
+  <Quote title="Tell us what you saw" intro="Tap through a few questions. We call back with a price or a time to come and look." />
+</Base>

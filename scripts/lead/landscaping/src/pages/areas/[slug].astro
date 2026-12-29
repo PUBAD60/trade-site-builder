@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro'; import Coverage from '@core/components/Coverage.astro';
+import { crumbs } from '@core/lib/schema'; import site from '../../../site.config'; import { services } from '../../lib';
+export const getStaticPaths = () => site.areas.map((a, i) => ({ params: { slug: a.slug }, props: { a, i } }));
+const { a, i } = Astro.props, L = site.extra!.lead;
+---
+<Base title={`Landscaping in ${a.name}, ${site.contact.region} | ${site.brand.name}`} description={`${services.slice(0, 4).map((s) => s.name).join(', ')} in ${a.name}.`} schema={[crumbs(site, [['Areas', '/areas/'], [a.name, `/areas/${a.slug}/`]])]}>
+  <section class="wrap page-top split"><div><nav class="crumb" aria-label="Breadcrumb"><a href="/areas/">Areas</a></nav><h1>Yard work in {a.name}</h1><p class="lede">Tell us the street and what the yard needs: worn lawn, wet corner, bare bed. A photo or two is a good start.</p><a class="btn" href={a.zips[0] ? `${site.cta.href}?zip=${a.zips[0]}` : site.cta.href}>Get a quote in {a.name}</a></div><div class="split-pic"><Pic id={services[i % services.length].image} priority /></div></section>
+  <section class="sec stone"><div class="wrap two top-align"><div><h2>What we do here</h2><ul class="inc" style="margin-top:18px">{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div><div><h2>Check your street</h2><div style="margin-top:22px"><Coverage site={site} label="Your ZIP code" no={L.zipNo} /></div></div></div></section>
+  <Closing title={`Got a yard in ${a.name}?`} />
+</Base>

@@ -1,0 +1,17 @@
+---
+import site from '../../site.config';
+const s = site.extra!.local.seasons as { pest: string; slug: string; m: number[] }[], months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const word = ['Quiet', 'Some', 'Busy'];
+---
+<table class="season">
+  <caption class="sr">How busy each pest is by month in {site.contact.city}</caption>
+  <thead><tr><td></td>{months.map((m) => <th scope="col"><span class="m-long">{m}</span><span class="m-short" aria-hidden="true">{m[0]}</span></th>)}</tr></thead>
+  <tbody>{s.map((r) => <tr><th scope="row"><a href={`/pests/${r.slug}/`}>{r.pest}</a></th>{r.m.map((v, i) => <td data-v={v} data-month={i}><span class="sr">{word[v]}</span></td>)}</tr>)}</tbody>
+</table>
+<p class="season-key"><i data-v="1"></i>Some <i data-v="2"></i>Busy <span data-now></span></p>
+<script>
+  const n = new Date().getMonth(), t = document.querySelector('.season');
+  t?.querySelectorAll('thead th')[n]?.setAttribute('data-current', '');
+  const busy = [...(t?.querySelectorAll('tbody tr') ?? [])].filter((r) => r.querySelector<HTMLElement>(`[data-month="${n}"]`)?.dataset.v === '2').map((r) => r.querySelector('a')!.textContent!.toLowerCase());
+  const out = document.querySelector('[data-now]'); if (out && busy.length) out.textContent = `Busy this month: ${busy.join(', ')}.`;
+</script>

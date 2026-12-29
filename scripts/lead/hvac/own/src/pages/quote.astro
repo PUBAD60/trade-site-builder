@@ -1,0 +1,11 @@
+---
+import site from '../../site.config';
+import Base from '../layouts/Base.astro';
+import QuotePanel from '../components/QuotePanel.astro';
+---
+<Base title={`Get a quote | ${site.brand.name}`} description="Tap through a few questions about your heating or cooling. Contact details come last." trail={[['Quote', '/quote/']]}>
+  <section class="wrap q"><div class="q-l"><h1>Tell us what you need.</h1><p class="lead">A few taps. Your contact details come last.</p>
+    <div class="rows q-n"><p><strong>In a hurry?</strong> <a class="go" href={`tel:${site.contact.tel}`}>Call {site.contact.phone}</a></p><p>Smell gas or hear a CO alarm? Get outside and call 911 first.</p></div></div>
+    <QuotePanel /></section>
+</Base>
+<style>.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4.5vw,72px);align-items:start;padding-block:clamp(16px,2vw,28px) var(--sec)}.q h1{font-size:clamp(2.3rem,1.5rem + 2.6vw,3.6rem)}.q .lead{margin-top:18px}.q-n{margin-top:32px}.q :global(.qp){background:var(--surface);min-height:520px}@media (max-width:980px){.q{grid-template-columns:minmax(0,1fr)}.q-n{display:none}}</style>

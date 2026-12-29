@@ -1,0 +1,12 @@
+---
+/** One town for a lead. Only towns from brief.json, with advice that is true anywhere. The ZIP line shows only when the town has ZIP codes. */
+import Page from '../../layouts/Page.astro'; import site from '../../../site.config'; import Shot from '../../components/Shot.astro'; import Coverage from '@core/components/Coverage.astro';
+export const getStaticPaths = () => site.areas.map((a: any) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props; const d = (site.extra as any).areaDetails[a.slug], pics = ['farmhouse', 'bluehouse', 'porchhouse', 'sidinghouse', 'greyhouse', 'nightcorner'];
+const pic = pics[site.areas.findIndex((b) => b.slug === a.slug) % pics.length];
+---
+<Page title={`Windows and doors in ${a.name}, ${site.contact.region} | ${site.brand.name}`} description={`${site.brand.name} works in ${a.name}. What to check before you change or repair windows, and how to reach us.`} crumbs={[['Service areas', '/service-areas/'], [a.name, `/service-areas/${a.slug}/`]]}>
+  <section class="phead"><div class="wrap split wide-l"><div class="stack"><h1>Windows in {a.name}</h1><p class="lead">{d.title}</p>{a.note && <p>{a.note}</p>}<a class="btn" href={a.zips[0] ? `/quote/?zip=${a.zips[0]}` : '/quote/'}>{site.cta.label}</a></div><Shot id={pic} casing priority /></div></section>
+  <section class="sec tight"><div class="wrap split wide-l top-al"><div class="stack measure">{d.body.map((p: string) => <p class="lead">{p}</p>)}</div><div><h2 style="font-size:1.6rem;margin-bottom:8px">Worth checking</h2><ul class="tick">{d.check.map((c: string) => <li>{c}</li>)}</ul></div></div></section>
+  <section class="sec tight"><div class="wrap two">{a.zips.length > 0 ? <div><h2 style="font-size:1.6rem">ZIP codes</h2><p>{a.zips.join(', ')}</p></div> : <div><h2 style="font-size:1.6rem">Check your ZIP code</h2><Coverage site={site} label="Your ZIP code" yes="Yes, we work in {area}." no="We are not sure about that ZIP. Call and we will tell you straight." /></div>}<div><h2 style="font-size:1.6rem">Nearby</h2><ul class="cols2">{site.areas.filter((b) => b.slug !== a.slug).map((b) => <li><a href={`/service-areas/${b.slug}/`}>{b.name}</a></li>)}</ul></div></div></section>
+</Page>

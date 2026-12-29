@@ -1,0 +1,11 @@
+---
+import AreaMap from '@core/components/AreaMap.astro';
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import PageHead from '../../components/PageHead.astro'; import Closing from '../../components/Closing.astro'; import Coverage from '@core/components/Coverage.astro';
+---
+<Layout title={`Tree service areas around ${site.contact.city}`} description={`Towns and ZIP codes we cover around ${site.contact.city}, with the trees and the jobs that come up most in each.`} crumbs={[['Areas', '/areas/']]}>
+  <PageHead title="Where we work"><Coverage site={site} label="Type your ZIP and we will tell you now" yes="Yes, we work in {area}." /></PageHead>
+  <section class="white"><div class="wrap rows">{site.areas.map((a: any) => <article><h2><a href={`/areas/${a.slug}/`}>{a.name}</a></h2><p><b>{a.trees}</b></p><p class="muted">ZIP codes {a.zips.join(', ')}</p></article>)}</div></section>
+  <Closing title="Just outside the list?" text="Call and ask. If we cannot get to you we will say so on the phone." />
+  <section class="sec"><AreaMap site={site} title="On the map" towns={false} /></section>
+</Layout>
+<style>.rows{padding-block:12px 40px}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:8px 40px;align-items:baseline;padding-block:26px;border-bottom:1px solid var(--line)}article:last-child{border:0}h2{font-size:1.5rem}h2 a{display:inline-block;min-height:40px}b{font-weight:600}@media(max-width:760px){article{grid-template-columns:1fr}}</style>

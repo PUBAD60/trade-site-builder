@@ -1,0 +1,163 @@
+{
+ "top": {
+  "src": "https://images.unsplash.com/photo-1644308852777-c129f2182388",
+  "page": "https://unsplash.com/photos/ka9CiTCVrD8",
+  "author": "jimmynilssonmasth on Unsplash",
+  "alt": "Climber roped high in a tall pine, chainsaw on the harness, against a blue sky",
+  "ratio": "3:2",
+  "max": 2400
+ },
+ "top-tall": {
+  "src": "https://images.unsplash.com/photo-1644308852777-c129f2182388",
+  "page": "https://unsplash.com/photos/ka9CiTCVrD8",
+  "author": "jimmynilssonmasth on Unsplash",
+  "alt": "Climber roped high in a tall pine, chainsaw on the harness, against a blue sky",
+  "ratio": "13:9",
+  "max": 1560,
+  "note": "photos-raw/top-tall.jpg is cut by hand around the climber from the same photo"
+ },
+ "hero": {
+  "src": "https://images.unsplash.com/photo-1644308852777-c129f2182388",
+  "page": "https://unsplash.com/photos/ka9CiTCVrD8",
+  "author": "jimmynilssonmasth on Unsplash",
+  "alt": "Climber roped to a tall pine against a blue sky",
+  "ratio": "5:6",
+  "focus": "right",
+  "max": 2000
+ },
+ "pole": {
+  "src": "https://images.unsplash.com/photo-1643702261466-ed7780e3d4d5",
+  "page": "https://unsplash.com/photos/VlgJ-xyfIdE",
+  "author": "jimmynilssonmasth on Unsplash",
+  "alt": "Climber taking down a bare trunk in sections",
+  "ratio": "4:3",
+  "focus": "right",
+  "max": 1600
+ },
+ "prune": {
+  "src": "https://images.unsplash.com/photo-1754321902809-5c21cbc67228",
+  "page": "https://unsplash.com/photos/gD3RgatPHsE",
+  "author": "masters25 on Unsplash",
+  "alt": "Climber in a harness pruning inside a live oak",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1600
+ },
+ "roof": {
+  "src": "https://images.unsplash.com/photo-1754321889123-0485c7fea5f1",
+  "page": "https://unsplash.com/photos/SAgO9i9Mzvo",
+  "author": "masters25 on Unsplash",
+  "alt": "Oak limbs over a brick house with cut branches on the lawn",
+  "ratio": "1:1",
+  "focus": "top",
+  "max": 1600
+ },
+ "grinder": {
+  "src": "https://images.unsplash.com/photo-1754321895426-68b04ba453e3",
+  "page": "https://unsplash.com/photos/fhLeC-CUOUg",
+  "author": "masters25 on Unsplash",
+  "alt": "Worker running a stump grinder beside a garden fence",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1600
+ },
+ "chipper": {
+  "src": "https://images.unsplash.com/photo-1794761760052-9222c19b474b",
+  "page": "https://unsplash.com/photos/f6wIsragWwE",
+  "author": "cheesy_daniel on Unsplash",
+  "alt": "Wood chipper parked on a driveway",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1600
+ },
+ "street": {
+  "src": "https://images.unsplash.com/photo-1769340051050-3caa4e4b5baf",
+  "page": "https://unsplash.com/photos/iPKoGMksfAE",
+  "author": "danielmiksha on Unsplash",
+  "alt": "Chipper and cut branches on a street, seen from above",
+  "ratio": "16:9",
+  "focus": "centre",
+  "max": 1600
+ },
+ "ground": {
+  "src": "https://images.unsplash.com/photo-1754527914275-dd96e98a65b7",
+  "page": "https://unsplash.com/photos/Eb0UiRgSk0k",
+  "author": "allvar on Unsplash",
+  "alt": "Worker in helmet and high-visibility gear cutting a trunk on the ground",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ },
+ "car": {
+  "src": "https://images.unsplash.com/photo-1591497108596-436c1a1a5c8e",
+  "page": "https://unsplash.com/photos/XTZHvQ9MUKI",
+  "author": "rocinante_11 on Unsplash",
+  "alt": "Fallen tree resting on a parked car in a wet street",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "uproot": {
+  "src": "https://images.unsplash.com/photo-1645466996104-22f4b160331b",
+  "page": "https://unsplash.com/photos/KA93LuTHhpI",
+  "author": "jccards on Unsplash",
+  "alt": "Uprooted tree lying across a lawn",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "split": {
+  "src": "https://images.unsplash.com/photo-1771247819125-70e50cb354b8",
+  "page": "https://unsplash.com/photos/e1Ry8FdZME0",
+  "author": "ueruko on Unsplash",
+  "alt": "Trunk split and bent over at the break",
+  "ratio": "16:9",
+  "focus": "centre",
+  "max": 1600
+ },
+ "torn": {
+  "src": "https://images.unsplash.com/photo-1787141720405-dd58665828a8",
+  "page": "https://unsplash.com/photos/MBZRRi8qnuI",
+  "author": "liliantruong2603 on Unsplash",
+  "alt": "Torn wood fibres where a limb broke away",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ },
+ "stump": {
+  "src": "https://images.unsplash.com/photo-1608682783991-ca8bd491fad2",
+  "page": "https://unsplash.com/photos/LRk3LdwAaEc",
+  "author": "fssevero on Unsplash",
+  "alt": "Fresh stump on a green lawn",
+  "ratio": "4:3",
+  "focus": "south",
+  "max": 1600
+ },
+ "garage": {
+  "src": "https://images.unsplash.com/photo-1758680475983-9bd68d8c3cc2",
+  "page": "https://unsplash.com/photos/gfjJPPi-k3c",
+  "author": "viv_v96 on Unsplash",
+  "alt": "Large spreading tree over a garage and driveway",
+  "ratio": "4:3",
+  "focus": "centre",
+  "max": 1600
+ },
+ "crown": {
+  "src": "https://images.unsplash.com/photo-1768162486605-7a97b337e877",
+  "page": "https://unsplash.com/photos/vhe6gnf07UA",
+  "author": "who0ne on Unsplash",
+  "alt": "Full green crown against a clear blue sky",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "clearing": {
+  "src": "https://images.unsplash.com/photo-1774087178364-b1c5b89a1d7a",
+  "page": "https://unsplash.com/photos/_GYJEaSNHao",
+  "author": "optiny on Unsplash",
+  "alt": "Crew member clearing fallen branches behind a taped-off area",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ }
+}

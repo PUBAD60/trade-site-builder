@@ -1,0 +1,26 @@
+/* Hero look "studio": words and options on the left, the live 3D model on the right.
+ * Each 3D tool takes `hero` and marks its parts: st (grid), st-say (words), st-opt (options), st-view (model).
+ * Colour, card and scene background are set per site in its home.css. */
+.is-studio .hero-top{display:block;min-height:0;padding:0;overflow:visible}
+.is-studio{--cut:148px}.is-studio.hero-row{--cut:104px}
+.st.st{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);grid-template-areas:"say view" "opt view";grid-template-rows:auto 1fr;gap:0;margin:0;padding:0;border:0;border-radius:0;max-width:none;width:auto;overflow:visible;background:none;min-height:clamp(620px,calc(100svh - 78px),860px)}
+.st .st-say{grid-area:say;align-self:end;display:grid;gap:clamp(16px,1.4vw,22px);justify-items:start;padding:clamp(28px,3.4vw,60px) clamp(20px,2.4vw,40px) 0 var(--side)}
+.st .st-opt.st-opt{grid-area:opt;align-self:start;min-width:0;margin:clamp(20px,2vw,30px) clamp(20px,2.4vw,40px) calc(var(--cut) + clamp(20px,2.4vw,36px)) var(--side)}
+.st .st-view.st-view{grid-area:view;position:relative;min-width:0;min-height:0;height:auto;aspect-ratio:auto;max-height:none;border-radius:0;margin:0}
+.is-studio .st .h1{font-size:clamp(2.5rem,1rem + 3.05vw,4.375rem);line-height:1.02}
+.is-studio .hp{max-width:27em}
+.st .hproof{gap:14px 20px}.is-studio .hcall.hcall{padding:0 24px}
+@media(min-width:1280px){.st .hproof{flex-wrap:nowrap}.st .hproof>*{flex:none}}
+@media(min-width:1001px){.st-right.st-right{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-areas:"view say" "view opt"}.st-right .st-say{padding:clamp(28px,3.4vw,60px) var(--side) 0 clamp(20px,2.4vw,40px)}.st-right .st-opt.st-opt{margin-inline:clamp(20px,2.4vw,40px) var(--side)}}
+@media(max-width:1000px){
+  .is-studio,.is-studio.hero-row{--cut:44px}
+  .st.st{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "view" "opt";grid-template-rows:none;min-height:0}
+  .st .st-say{padding:32px var(--gut) 24px}
+  .st .st-view.st-view{height:clamp(300px,82vw,600px)}
+  .st .st-opt.st-opt{margin:16px var(--gut) calc(var(--cut) + 24px)}
+}
+/* Controls that float on the model stay above the quote strip. */
+.is-studio{--st-b:calc(var(--cut) + 20px)}
+@media(max-width:1000px){.is-studio{--st-b:14px}}
+/* The options card. */
+.st-card.st-card,.st .st-opt.st-opt{background:var(--card,#fff);color:var(--card-ink,var(--ink));border-radius:var(--card-r,var(--r-lg));padding:var(--card-p,16px)}

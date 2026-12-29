@@ -1,0 +1,97 @@
+---
+import { rooms } from '../content/finder'; import Answer from './Answer.astro';
+// Position of each tappable room on the 1000 x 740 plan, in percent.
+const pos: Record<string, [number, number, number, number]> = { kitchen: [4, 4, 31, 33.8], laundry: [4, 37.8, 31, 20.3], heater: [4, 58.1, 31, 25.7], whole: [35, 4, 21, 79.8], bath: [56, 4, 24, 31], yard: [81.2, 4, 17.2, 91] };
+const P: Record<string, { cold: string; hot?: string; drain?: string }> = {
+  kitchen: { cold: 'M905 700V640H290V88', hot: 'M112 560V652H302V88', drain: 'M314 88V664H935V740' },
+  laundry: { cold: 'M905 700V640H290V340H150', hot: 'M112 560V652H302V352H150', drain: 'M150 364H314V664H935V740' },
+  heater: { cold: 'M905 700V640H88V560', hot: 'M112 560V652H302' },
+  bath: { cold: 'M905 700V640H584V88', hot: 'M112 560V652H596V88', drain: 'M608 88V664H935V740' },
+  yard: { cold: 'M905 700V640H800', drain: 'M800 664H935V740' },
+};
+const all = Object.values(P);
+---
+<div class="fp" data-fp>
+  <div class="fp-plan">
+    <svg viewBox="0 0 1000 740" aria-hidden="true" focusable="false">
+      <rect class="yard" x="0" y="0" width="1000" height="740" rx="26" />
+      <path class="walk" d="M440 622h70v118h-70z" /><path class="street" d="M0 716h1000" />
+      <g class="tree"><circle cx="850" cy="120" r="44" /><circle cx="916" cy="176" r="30" /><circle cx="868" cy="452" r="36" /></g>
+      <rect class="floor" x="40" y="30" width="760" height="590" />
+      <g class="furn">
+        <!-- kitchen --><path d="M52 42h286v46H52z" /><path d="M52 88h46v132H52z" /><rect x="262" y="48" width="66" height="34" rx="6" class="wet" /><rect x="58" y="126" width="34" height="56" rx="4" /><circle cx="68" cy="140" r="6" /><circle cx="82" cy="140" r="6" /><circle cx="68" cy="166" r="6" /><circle cx="82" cy="166" r="6" /><rect x="170" y="140" width="110" height="52" rx="8" />
+        <!-- laundry --><rect x="54" y="292" width="56" height="56" rx="5" /><circle cx="82" cy="320" r="19" class="wet" /><rect x="116" y="292" width="56" height="56" rx="5" /><circle cx="144" cy="320" r="19" />
+        <!-- garage: heater and car --><circle cx="100" cy="532" r="30" class="wet" /><circle cx="100" cy="532" r="9" /><rect x="176" y="452" width="146" height="70" rx="22" /><path d="M212 452v70M286 452v70" />
+        <!-- living --><rect x="378" y="60" width="164" height="54" rx="12" /><path d="M378 78h164" /><rect x="418" y="140" width="84" height="44" rx="6" /><circle cx="460" cy="500" r="46" /><path d="M446 440h28M446 560h28M400 486v28M520 486v28" />
+        <!-- bath --><rect x="574" y="42" width="46" height="18" rx="4" /><ellipse cx="597" cy="84" rx="19" ry="25" class="wet" /><rect x="644" y="42" width="66" height="40" rx="5" /><ellipse cx="677" cy="62" rx="20" ry="12" class="wet" /><rect x="732" y="42" width="56" height="150" rx="10" class="wet" /><circle cx="760" cy="62" r="4" />
+        <!-- bedroom --><rect x="612" y="380" width="136" height="164" rx="10" /><path d="M612 430h136" /><rect x="624" y="390" width="50" height="28" rx="6" /><rect x="686" y="390" width="50" height="28" rx="6" />
+      </g>
+      <g class="runs">{all.map((p) => [p.cold, p.hot, p.drain].filter(Boolean).map((d) => <path d={d} />))}</g>
+      <path class="walls" d="M40 30h760v590H530M440 620H40z M350 30v90M350 180v130M350 370v50M350 480v140M40 280h230M330 280h20M40 430h310M560 30v110M560 200v170M560 430v190M560 260h240" />
+      <path class="win" d="M180 30h120M620 30h60M800 420v110M400 30h110M40 120v80M90 620h180" />
+      {Object.entries(P).map(([id, p]) => <g class="live" data-run={id}>{p.drain && <path class="drain" d={p.drain} />}<path class="cold" pathLength="1" d={p.cold} />{p.hot && <path class="hot" pathLength="1" d={p.hot} />}</g>)}
+      <g class="main" data-main><circle cx="818" cy="640" r="17" /><path d="M818 629v22M811 629h14" /></g>
+      <g class="meter"><rect x="884" y="684" width="42" height="32" rx="6" /><path d="M895 700h20" /></g>
+    </svg>
+    {rooms.map((r) => { const [x, y, w, h] = pos[r.id]; return <a class={`fp-room fp-${r.id}`} href={`/problems/#room-${r.id}`} data-room={r.id} style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}><span>{r.name}</span></a>; })}
+    <p class="fp-main" data-main-label hidden>Main shut-off</p>
+  </div>
+  <div class="fp-key" aria-hidden="true"><span class="k-cold">Cold</span><span class="k-hot">Hot</span><span class="k-drain">Drain</span></div>
+  <div class="fp-panel" data-panel>
+    <div data-view="start" class="fp-start"><h3>Tap the room with the problem</h3><p class="soft">Then pick what you see. You get what to do now, how soon it needs a plumber, and the price if it can be priced without looking.</p><ul class="fp-list two-up">{rooms.map((r) => <li><button type="button" data-back-to={r.id}>{r.name}</button></li>)}</ul><p><a href="/problems/">Prefer a list? Read every problem as text.</a></p></div>
+    {rooms.map((r) => <div data-view={r.id} hidden><h3 tabindex="-1">{r.name}: what do you see?</h3><ul class="fp-list">{r.symptoms.map((s) => <li><button type="button" data-symptom={s.id} data-shutoff={s.shutoff ? '' : undefined}>{s.label}</button></li>)}</ul></div>)}
+    {rooms.flatMap((r) => r.symptoms.map((s) => <div data-view={s.id} data-of={r.id} hidden><button type="button" class="fp-back" data-back-to={r.id}>Back to {r.name.toLowerCase()}</button><Answer room={r} s={s} /></div>))}
+    <p class="sr" role="status" data-say></p>
+  </div>
+</div>
+<style>
+  .fp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:14px clamp(24px,3.5vw,52px);align-items:start}
+  .fp-plan{position:relative;grid-column:1}.fp-plan svg{display:block;width:100%;height:auto}
+  .yard{fill:var(--surface)}.walk{fill:var(--bg)}.street{stroke:var(--line);stroke-width:6;stroke-dasharray:34 22}.tree circle{fill:color-mix(in srgb,var(--water,var(--accent)) 45%,var(--surface))}
+  .floor{fill:var(--bg)}.furn>*{fill:var(--bg);stroke:color-mix(in srgb,var(--muted) 45%,var(--bg));stroke-width:2.5}.furn .wet{fill:color-mix(in srgb,var(--water,var(--accent)) 60%,var(--bg))}
+  .walls{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:square}.win{stroke:var(--bg);stroke-width:4;fill:none}
+  .runs path{fill:none;stroke:color-mix(in srgb,var(--line) 80%,var(--bg));stroke-width:4}
+  .live path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.live[data-on] path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .25s var(--ease)}
+  .live .cold{stroke:var(--pipe-cold)}.live .hot{stroke:var(--pipe-hot)}.live .drain,.live[data-on] .drain{stroke:var(--pipe-drain);stroke-dasharray:16 9;stroke-dashoffset:0}
+  .main circle{fill:var(--bg);stroke:var(--ink);stroke-width:5}.main path{stroke:var(--ink);stroke-width:5;stroke-linecap:round}.main[data-on] circle{fill:var(--primary);stroke:var(--primary)}.main[data-on] path{stroke:var(--on-primary)}
+  .meter rect{fill:var(--bg);stroke:var(--ink);stroke-width:4}.meter path{stroke:var(--ink);stroke-width:4}
+  .fp-room{position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 3%;text-decoration:none;border:3px solid transparent;transition:background .16s,border-color .16s}
+  .fp-room span{background:var(--ink);color:var(--bg);font-weight:600;font-size:clamp(.8rem,1.25vw,1.05rem);line-height:1.2;text-align:center;padding:.5em .75em;border-radius:var(--r-sm);transition:background .16s,color .16s}
+  .fp-room:hover{background:color-mix(in srgb,var(--accent) 34%,transparent)}.fp-room[aria-pressed=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,transparent)}.fp-room[aria-pressed=true] span{background:var(--primary);color:var(--on-primary)}
+  .fp-whole{align-items:center}.fp-yard{align-items:center}.fp-heater{padding-bottom:5%;padding-left:8%}
+  .fp-room:focus-visible{z-index:2;outline-offset:-1px}
+  .fp-main{position:absolute;right:1%;top:77%;background:var(--primary);color:var(--on-primary);font-weight:600;font-size:clamp(.8rem,1.2vw,1rem);line-height:1.2;padding:.45em .7em;border-radius:var(--r-sm);pointer-events:none}
+  .fp-key{grid-column:1;display:flex;gap:22px;font-size:1rem;color:var(--muted)}.fp-key span{display:inline-flex;align-items:center;gap:8px}.fp-key span::before{content:"";width:26px;height:5px;border-radius:3px;background:var(--pipe-cold)}.fp-key .k-hot::before{background:var(--pipe-hot)}.fp-key .k-drain::before{background:none;border-top:5px dashed var(--pipe-drain);height:0;border-radius:0}
+  .fp-panel{grid-column:2;grid-row:1/3;min-height:480px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);padding:clamp(20px,2.4vw,34px)}
+  .fp-panel [hidden]{display:none}.fp-panel h3{font-size:clamp(1.6rem,2.4vw,2.05rem)}.fp-panel h3:focus{outline:none}.fp-start{display:grid;gap:14px}
+  .fp-list{margin-top:18px;display:grid;gap:8px}.fp-list button{width:100%;min-height:56px;text-align:left;font-weight:600;line-height:1.3;padding:12px 16px;background:var(--surface);border:2px solid transparent;border-radius:var(--r-md);transition:border-color .16s}.fp-list button:hover{border-color:var(--ink)}
+  .two-up{grid-template-columns:1fr 1fr;margin-top:4px}
+  .fp-back{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;margin:-8px 0 8px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media(max-width:940px){.fp{grid-template-columns:minmax(0,1fr)}.fp-panel{grid-column:1;grid-row:auto;min-height:0}}
+  @media(max-width:560px){.fp-plan{margin-inline:-8px}.fp-room{padding-inline:0;border-width:2px}.fp-room span{padding:.42em .5em}.fp-yard{justify-content:flex-end}.fp-yard span{flex:none;width:6.6em}.fp-key{gap:16px}}
+</style>
+<script>
+  import { prefill } from '../client/quote-extra';
+  const fp = document.querySelector<HTMLElement>('[data-fp]')!, panel = fp.querySelector<HTMLElement>('[data-panel]')!;
+  const views = [...panel.querySelectorAll<HTMLElement>('[data-view]')], links = [...fp.querySelectorAll<HTMLAnchorElement>('[data-room]')];
+  const main = fp.querySelector('[data-main]')!, mainLabel = fp.querySelector<HTMLElement>('[data-main-label]')!, say = fp.querySelector<HTMLElement>('[data-say]')!;
+  links.forEach((l) => { l.setAttribute('role', 'button'); l.setAttribute('aria-pressed', 'false'); });
+  function show(view: string, room: string, shutoff = false) {
+    views.forEach((v) => { v.hidden = v.dataset.view !== view; });
+    links.forEach((l) => l.setAttribute('aria-pressed', String(l.dataset.room === room)));
+    fp.querySelectorAll('[data-run]').forEach((g) => g.toggleAttribute('data-on', room === 'whole' || g.getAttribute('data-run') === room));
+    main.toggleAttribute('data-on', shutoff); mainLabel.hidden = !shutoff;
+    const h = views.find((v) => v.dataset.view === view)!.querySelector<HTMLElement>('h3')!; h.focus({ preventScroll: true }); say.textContent = h.textContent;
+    if (innerWidth <= 940) { const r = panel.getBoundingClientRect(); if (r.top > innerHeight * .55 || r.top < 70) scrollTo({ top: scrollY + r.top - 84, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  }
+  const symptom = (id: string) => { const b = fp.querySelector<HTMLElement>(`[data-symptom="${id}"]`), v = views.find((x) => x.dataset.view === id); if (!b || !v) return false; show(id, v.dataset.of!, 'shutoff' in b.dataset); return true; };
+  links.forEach((l) => { l.addEventListener('click', (e) => { e.preventDefault(); show(l.dataset.room!, l.dataset.room!); }); l.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); l.click(); } }); });
+  panel.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-symptom],[data-back-to],[data-prefill]'); if (!t) return;
+    if (t.dataset.symptom) symptom(t.dataset.symptom);
+    else if (t.dataset.backTo) show(t.dataset.backTo, t.dataset.backTo);
+    else if (document.querySelector('form[data-quote]')) { e.preventDefault(); prefill(JSON.parse(t.dataset.prefill!)); document.getElementById('quote-form')!.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-open-symptom]').forEach((a) => a.addEventListener('click', (e) => { if (symptom(a.dataset.openSymptom!)) { e.preventDefault(); (innerWidth <= 940 ? panel : fp).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }));
+</script>

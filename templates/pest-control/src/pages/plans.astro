@@ -1,0 +1,19 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+import Plans from '../components/Plans.astro'; import { estimate, usd } from '@core/lib/estimate';
+const e = site.estimator!, p = site.extra!.plans, r5 = (n: number) => usd(Math.round(n / 5) * 5), sizes = e.factors[0].options;
+const once = sizes.map((s) => { const x = estimate(e, 'onetime', 0, { size: s.value }); return [s.label, `${r5(x.low)} to ${r5(x.high)}`]; });
+const ranges = site.services.filter((s) => s.kind === 'range');
+---
+<Base title="Plans and prices" description={`Pest control prices in ${site.contact.city} by home size, what each plan covers, and the cancel terms next to the price.`}>
+  <div class="wrap"><Crumbs items={[]} here="Plans and prices" /></div>
+  <section class="head" style="padding-bottom:40px"><div class="wrap"><div class="head-in"><h1>Plans and prices</h1><p class="lead">Pick your home size. You can see the price without leaving a phone number, and it is the price we charge.</p></div></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><Plans full /></div></section>
+  <section class="sec is-tint"><div class="wrap split"><div class="split-head"><h2>How canceling works</h2></div>
+    <dl class="rows"><div><dt>Minimum</dt><dd>There is none. You pay for visits as they happen.</dd></div><div><dt>To stop</dt><dd>{p.notice}. You do not have to give a reason or talk to a sales team.</dd></div><div><dt>Fee</dt><dd>{p.cancelFee}. We do not claim back the first-visit price or any discount.</dd></div><div><dt>Price changes</dt><dd>We tell you in writing at least 30 days before. If you do not like it, cancel.</dd></div><div><dt>Renewal</dt><dd>Visits continue until you stop them. We message you before each one.</dd></div></dl></div></section>
+  <section class="sec"><div class="wrap price"><div><h2>Just one visit</h2><p class="lead">For one problem you want gone, with {p.returnWindow} to call us back. Fleas take two visits, $290 to $420.</p><p><a class="btn" href="/quote/?visit=once">Get a one-time quote</a></p></div>
+    <table class="tbl"><thead><tr><th scope="col">Home size</th><th scope="col">One visit</th></tr></thead><tbody>{once.map(([a, b]) => <tr><th scope="row">{a}</th><td data-l="One visit">{b}</td></tr>)}</tbody></table></div></section>
+  <section class="sec is-ruled"><div class="wrap"><div class="sec-head"><h2>Jobs we have to see first</h2><p>Anyone who gives you an exact price for these over the phone is guessing. These are usual ranges. {site.extra!.inspection}</p></div>
+    <table class="tbl"><thead><tr><th scope="col">Job</th><th scope="col">Usual range</th><th scope="col">What moves it</th></tr></thead><tbody>{ranges.map((s: any) => <tr><th scope="row"><a href={`/services/${s.slug}/`}>{s.name}</a></th><td data-l="Usual range">{s.price}</td><td data-l="What moves it">{s.movers.join('. ')}.</td></tr>)}</tbody></table></div></section>
+  <Cta title="Ready when you are" body="Choose a plan above, or tell us what you saw and we will suggest the cheapest thing that works." />
+</Base>

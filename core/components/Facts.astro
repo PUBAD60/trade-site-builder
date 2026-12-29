@@ -1,0 +1,6 @@
+---
+/** What people ask before they call: a short answer each, on the page grid. Pass 3 or 4. Empty answers are left out. */
+interface Props { items: { title: string; text?: string; href?: string }[] }
+const items = Astro.props.items.filter((i) => i.text);
+---
+<section class="hw hfacts" aria-label="Before you call"><dl>{items.map((i) => <div><dt>{i.title}</dt><dd>{i.href ? <a href={i.href}>{i.text}</a> : i.text}</dd></div>)}</dl></section>

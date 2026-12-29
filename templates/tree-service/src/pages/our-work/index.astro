@@ -1,0 +1,13 @@
+---
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import PageHead from '../../components/PageHead.astro'; import Jobs from '../../components/Jobs.astro'; import Closing from '../../components/Closing.astro';
+const work = site.extra!.work, names: Record<string, string> = { ...Object.fromEntries(site.services.map((s) => [s.slug, s.name])), 'storm-damage': 'Storm damage' };
+const used = [...new Set(work.map((j: any) => j.service))] as string[];
+---
+<Layout title="Tree jobs we have done" description={`Removals, pruning, stumps and storm work around ${site.contact.city}, with the problem, the method and the time each one took.`} crumbs={[['Our work', '/our-work/']]}>
+  <PageHead title="Jobs, written up properly" lead={site.demo ? 'Sample jobs with stock photos, to show the format. Each one says what was wrong, what was done and how long it took.' : 'What was wrong, what we did about it and how long it took.'} />
+  <section class="white sec tight"><div class="wrap"><fieldset class="filter"><legend class="small muted">Show</legend><div class="chips"><label><input type="radio" name="f" value="" checked /><span>Everything</span></label>{used.map((u) => <label><input type="radio" name="f" value={u} /><span>{names[u]}</span></label>)}</div></fieldset><div data-jobs><Jobs jobs={work} level="h2" /></div></div></section>
+  <Closing />
+</Layout>
+<style>.filter{border:0;padding:0;margin:0 0 36px}.filter legend{padding:0;margin-bottom:8px}[data-jobs] :global(h2){font-size:1.25rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600}.chips label:hover span{box-shadow:inset 0 0 0 1.5px var(--ink)}.chips input:checked+span{background:var(--primary);color:var(--on-primary)}.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}</style>
+<script>document.querySelectorAll<HTMLInputElement>('.filter input').forEach((i) => i.addEventListener('change', () => document.querySelectorAll<HTMLElement>('[data-jobs] .job').forEach((j) => { j.style.display = !i.value || j.dataset.service === i.value ? '' : 'none'; })));</script>

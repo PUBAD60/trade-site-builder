@@ -1,0 +1,204 @@
+---
+/** The 3D house. Works as four plain write-ups without JavaScript, and as eight stills without WebGL. */
+import site from '../../site.config';
+import { systems } from '../content/systems';
+import { estimate, usd } from '@core/lib/estimate';
+import pinsAt from '../content/pins.json'; import pinsTurned from '../content/pins-angles.json';
+interface Props { title?: string; lead?: string; h1?: boolean; start?: string; /** true when a price tool sits on the same page */ local?: boolean; /** home page: dark band, parts in a light card */ band?: boolean; id?: string }
+const { title = 'See what goes in your house, and what it does.', lead = 'Pick a system, switch the season, then tap a number. It turns if you drag it.', h1, start = 'ac-furnace', local, band, id } = Astro.props;
+const all = systems(site), H = h1 ? 'h1' : 'h2';
+const range = (id: string) => { const e = site.estimator!, j = e.jobs.find((x) => x.id === id)!; const p = (t: string) => estimate(e, id, j.unit?.start ?? 0, { size: 'm', tier: t }); return `${usd(p('good').low)} to ${usd(p('best').high)}`; };
+const unit = site.estimator!.jobs.find((x) => x.id === 'ductless')!.unit!;
+const Name = h1 ? 'h2' : 'h3';
+---
+<section class:list={['ex sec', band ? 'on-dark band' : 'fill']} id={id} data-explorer data-start={start} data-pins={JSON.stringify(pinsAt)} data-turned={JSON.stringify(pinsTurned)} data-local={local ? '' : undefined}>
+  <div class="wrap">
+    <div class="head row"><H>{title}</H><p class="lead">{lead}</p></div>
+    <fieldset class="chips ex-tabs"><legend class="sr">System</legend>{all.map((s) => <label class="chip"><input type="radio" name="ex-system" value={s.id} checked={s.id === start} /><span>{s.name}</span></label>)}</fieldset>
+    <div class="ex-grid">
+      <div class="ex-left">
+        <div class="stage" data-viewer>
+          <div class="view" data-scene><img src={`/house/${start}-summer.webp`} width="1200" height="960" alt={`Cutaway of a two-story house with a basement, set up for ${all.find((s) => s.id === start)!.name.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase())} in summer`} loading="lazy" decoding="async" data-still /></div>
+          <div class="pins" data-pinbox></div>
+          <fieldset class="season"><legend class="sr">Season</legend>
+            <label><input type="radio" name="ex-season" value="summer" checked /><span>Summer</span></label><label><input type="radio" name="ex-season" value="winter" /><span>Winter</span></label>
+          </fieldset>
+          <div class="turns"><button type="button" data-turn="-1" aria-label="Turn the house left"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-turn="1" aria-label="Turn the house right"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+        <p class="key small"><span class="k cool">Cooled air</span><span class="k warm">Warmed air</span><span class="k air">Room, outside or exhaust air</span></p>
+      </div>
+      <div class="ex-right">{all.map((s) => (
+        <article data-panel={s.id}>
+          <Name class="ex-name">{s.name}</Name>
+          <p class="ex-line">{s.line}</p>
+          <p data-season-text="summer"><strong>In summer.</strong> {s.summer}</p>
+          <p data-season-text="winter"><strong>In winter.</strong> {s.winter}</p>
+          <div class="parts" data-parts={s.id}>{s.parts.map((p, i) => (
+            <details name={`parts-${s.id}`} data-part={p.id}><summary><b>{i + 1}</b>{p.name}</summary><div><p>{p.what}</p>{p.life && <p><strong>Life.</strong> {p.life}</p>}{p.price && <p><strong>Cost.</strong> {p.price}</p>}</div></details>))}
+          </div>
+          <details class="ex-fit"><summary>Who it suits, and what to ask</summary><p><strong>Suits:</strong> {s.suits}</p><p><strong>Worth asking anyone who quotes:</strong> {s.ask}</p></details>
+          <div class="ex-price"><p class="muted small">{s.id === 'ductless' ? `Typical for ${unit.start} rooms, installed` : 'Typical for a mid-size home, installed'}</p><p class="display ex-range">{range(s.id)}</p>
+            <a class="btn" data-use={s.id} href={local ? '#range' : `/new-system/?system=${s.id}#range`}>Price this system</a></div>
+        </article>))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .ex-tabs{margin-bottom:20px}
+  .ex-grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);gap:clamp(28px,3.4vw,56px);align-items:start}
+  .ex-left{position:sticky;top:96px}
+  .stage{position:relative;aspect-ratio:5/4;border-radius:var(--r-lg);overflow:hidden;background:var(--bg)}
+  .view{position:absolute;inset:0}
+  .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .view:global([data-state=live]) img{visibility:hidden}
+  .pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .pins :global(button){position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;will-change:transform}
+  .pins :global(button span){display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:600;font-size:1rem;line-height:1;box-shadow:0 0 0 3px var(--surface);transition:transform .18s var(--ease),background-color .18s}
+  .pins :global(button:hover span){transform:scale(1.12)}
+  .pins :global(button[aria-pressed=true] span){background:var(--primary);color:var(--on-primary);transform:scale(1.2)}
+  .season{position:absolute;left:16px;bottom:16px;display:flex;margin:0;padding:5px;border:0;border-radius:var(--r-sm);background:var(--surface)}
+  .season label{position:relative}
+  .season input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+  .season span{display:flex;align-items:center;min-height:42px;padding:0 18px;border-radius:calc(var(--r-sm) - 3px);font-weight:600;transition:background-color .18s,color .18s}
+  .season input:checked+span{background:var(--primary);color:var(--on-primary)}
+  .season input[value=winter]:checked+span{background:var(--accent);color:var(--on-accent)}
+  .season input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+  .turns{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+  .turns button{width:50px;height:50px;border:0;border-radius:var(--r-sm);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:background-color .16s}
+  .turns button:hover{background:var(--tint)}
+  .stage:has(:global([data-state=still])) .turns{display:none}
+  .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;color:var(--muted)}
+  .k{display:inline-flex;align-items:center;gap:9px}.k::before{content:"";width:22px;height:6px;border-radius:6px;background:var(--c)}
+  .cool{--c:var(--primary)}.warm{--c:var(--accent)}.air{--c:color-mix(in srgb,var(--muted) 75%,var(--surface))}
+  .ex-right{display:grid;gap:56px}
+  article{display:grid;gap:16px}
+  .ex-name{font-size:clamp(1.6rem,1.4rem + .8vw,2.1rem)}
+  .ex-line{font-size:1.125rem;font-weight:600;line-height:1.4}
+  .parts{margin-top:4px;border-bottom:1px solid var(--line)}
+  .parts details{border-top:1px solid var(--line)}
+  .parts summary{display:flex;align-items:center;gap:14px;min-height:54px;font-weight:600;cursor:pointer;list-style:none}
+  .parts summary::-webkit-details-marker{display:none}
+  .parts b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--ink) 10%,var(--surface));font-size:1rem;font-weight:600;transition:background-color .18s,color .18s}
+  .parts summary:hover b,.parts [open] b{background:var(--primary);color:var(--on-primary)}
+  .parts details div{display:grid;gap:8px;padding:2px 0 20px 42px;font-size:1rem;color:var(--muted)}.parts details strong{color:var(--ink)}
+  .ex-fit{display:grid;gap:8px;font-size:1rem}
+  .ex-price{padding-top:4px;display:grid;gap:4px;justify-items:start}
+  .ex-range{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem)}
+  .ex-price .btn{margin-top:12px}
+  /* home page: dark band, the parts list in a light card beside the view */
+  .band .ex-right{padding:clamp(22px,2.4vw,34px);border-radius:var(--r-lg);background:var(--surface);color:var(--ink)}
+  .band .ex-right :global(.muted){color:var(--muted)}
+  .band .chip span{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--on-dark) 45%,transparent)}
+  .band .chip:hover span{box-shadow:inset 0 0 0 1.5px var(--on-dark)}
+  .band .chip input:checked+span{background:var(--on-dark);color:var(--dark);box-shadow:none}
+  .band .chip input:focus-visible+span{outline-color:var(--on-dark)}
+  .band .key{color:color-mix(in srgb,var(--on-dark) 85%,var(--dark))}
+  .band .season,.band .turns button{color:var(--ink)}
+  .band .ex-price .btn{background:var(--primary);color:var(--on-primary)}
+  /* phones: the house stays in sight while you tap systems, seasons and numbers */
+  @media (min-width:761px) and (max-width:980px) and (min-height:640px) and (orientation:portrait){.band .ex-left{position:sticky;top:56px;z-index:3;padding-bottom:10px;background:var(--dark)}}
+  /* who it suits: folded, so the card is no taller than the view */
+  .ex-fit summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none}.ex-fit summary::-webkit-details-marker{display:none}
+  .ex-fit summary::after{content:"+";font-size:1.4rem;line-height:1;font-weight:500}.ex-fit[open] summary::after{content:"\2013"}
+  .ex-fit p{margin-top:8px;color:var(--muted)}.ex-fit strong{color:var(--ink)}
+  :global(.js) [data-parts]:not([data-on]){display:none}
+  @media (min-width:981px){
+    .band .ex-grid{align-items:stretch}.band .ex-left{position:static}
+    .band .ex-right{display:block}.band article{gap:12px}.band .ex-line{font-size:1.0625rem}
+    .band .parts{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-bottom:0}.band .parts details{border-bottom:1px solid var(--line);border-top:0}.band .parts summary{min-height:48px}
+    .band .parts details div{padding-left:0}
+    .band .ex-price{grid-template-columns:1fr auto;align-items:end;column-gap:16px}.band .ex-price .muted{grid-column:1/-1}.band .ex-price .btn{margin-top:0}
+  }
+  /* phones on the home band: one sheet with tabs (System, Season, Parts) right under the house */
+  @media (max-width:760px){
+    .band .stage:has(+ :global(.ex-sheet)){margin-bottom:0}:global(.ex-sheet) .season{position:static;display:flex;background:var(--tint,var(--bg));width:100%}:global(.ex-sheet) .season label{flex:1}:global(.ex-sheet) .season span{justify-content:center}
+    .band .stage:has(+ :global(.ex-sheet)) .turns{bottom:36px;right:clamp(20px,4vw,56px)}.band .turns button{background:var(--surface)}
+    :global(.band .ex-sheet){position:relative;z-index:4;margin:-24px calc(-1*clamp(20px,4vw,56px)) 0;padding:4px 16px 18px;background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0}
+    :global(.band .ex-sheet-tabs){display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
+    :global(.band .ex-sheet-tabs button){flex:1;min-height:50px;border:0;background:none;color:var(--muted);font:500 1rem/1 inherit;cursor:pointer}
+    :global(.band .ex-sheet-tabs button[aria-selected=true]){color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--primary)}
+    :global(.band .ex-set){display:none;min-height:112px}:global(.band .ex-set.on){display:block}
+    :global(.ex-sheet) .ex-tabs{margin:0}:global(.ex-sheet) .ex-tabs .chip span{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}:global(.ex-sheet) .ex-tabs .chip input:checked+span{background:var(--primary);color:var(--on-primary)}
+    :global(.ex-sheet) .parts{margin:0}:global(.ex-sheet) .parts summary{min-height:48px}
+    .band .key{margin-top:0;padding:12px 0 0}
+    .band .ex-right{margin-top:8px}
+  }
+  :global(.js) article:not([data-on]){display:none}
+  :global(.js) [data-season-text]:not([data-on]){display:none}
+  @media (max-width:980px){.ex-grid{grid-template-columns:minmax(0,1fr)}.ex-left{position:static}}
+  @media (max-width:620px){
+    .ex-tabs{display:grid;grid-template-columns:1fr 1fr}.ex-tabs .chip span{width:100%;justify-content:center;padding-inline:8px}
+    .stage{margin-inline:calc(-1*clamp(20px,4vw,56px));border-radius:0}
+    .pins :global(button){width:40px;height:40px;margin:-20px 0 0 -20px}.pins :global(button span){width:23px;height:23px;font-size:1rem;box-shadow:0 0 0 2px var(--surface)}
+    .season,.turns{position:static}.stage{overflow:visible;margin-bottom:66px}.view{border-radius:0;overflow:hidden}
+    .season{position:absolute;bottom:-58px;left:clamp(20px,4vw,56px);background:var(--bg)}.turns{position:absolute;bottom:-58px;right:clamp(20px,4vw,56px)}.turns button{background:var(--bg)}
+    .ex-price .btn{width:100%}
+  }
+</style>
+<script>
+  type MountScene = typeof import('@core/client/scene').mountScene;
+  type Sys = 'ac-furnace' | 'heat-pump' | 'dual-fuel' | 'ductless';
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((ex) => {
+    const q = <T extends HTMLElement>(s: string) => ex.querySelector<T>(s)!, view = q('[data-scene]'), box = q('[data-pinbox]'), still = q<HTMLImageElement>('[data-still]');
+    const fixed = JSON.parse(ex.dataset.pins!) as Record<string, Record<string, [number, number]>>;
+    const asked = new URLSearchParams(location.search).get('system') as Sys | null;
+    let sys = (asked && fixed[asked] ? asked : ex.dataset.start) as Sys, sea: 'summer' | 'winter' = 'summer', house: any = null, pins: Record<string, HTMLElement> = {};
+    // Phones and tablets never start WebGL: they get ready-made pictures from three angles (scripts/pictures.mjs).
+    const phone = matchMedia('(max-width: 980px), (pointer: coarse)').matches, turned = JSON.parse(ex.dataset.turned || '{}') as typeof fixed;
+    let angle = 1, job = 0, near = false;
+    const pic = () => `/house/p/${sys}-${sea}-${angle}.webp`;
+    async function showPic() { if (!near) return; const id = ++job, src = pic(), i = new Image(); i.src = src; try { await i.decode(); } catch { if (id === job) view.dataset.missing = src; return; } if (id !== job) return; still.src = src; view.dataset.shown = src; place(); }
+    const panel = () => q(`[data-panel="${sys}"]`), partsOf = () => q(`[data-parts="${sys}"]`);
+    const put = (at: Record<string, [number, number]>) => { const w = box.clientWidth, h = box.clientHeight; for (const id in pins) { const p = at[id]; if (p) pins[id].style.transform = `translate(${(p[0] * w) / 100}px,${(p[1] * h) / 100}px)`; } };
+    const place = () => put(house ? house.pins() : phone ? turned[`${sys}-${angle}`] ?? fixed[sys] : fixed[sys]);
+    function open(id: string) { const d = partsOf().querySelector<HTMLDetailsElement>(`[data-part="${id}"]`)!; const was = d.open; partsOf().querySelectorAll('details').forEach((x) => (x.open = false)); d.open = !was; }
+    function mark() { partsOf().querySelectorAll<HTMLDetailsElement>('[data-part]').forEach((d) => pins[d.dataset.part!]?.setAttribute('aria-pressed', String(d.open))); }
+    function show(newSys: boolean) {
+      ex.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => p.toggleAttribute('data-on', p.dataset.panel === sys)); ex.querySelectorAll<HTMLElement>('[data-parts]').forEach((p) => p.toggleAttribute('data-on', p.dataset.parts === sys));
+      ex.querySelectorAll<HTMLElement>('[data-season-text]').forEach((p) => p.toggleAttribute('data-on', p.dataset.seasonText === sea));
+      if (newSys) { box.replaceChildren(); pins = {}; partsOf().querySelectorAll<HTMLDetailsElement>('[data-part]').forEach((d, i) => { const b = document.createElement('button'), name = d.querySelector('summary')!.lastChild!.textContent!.trim(); b.type = 'button'; b.setAttribute('aria-label', `Part ${i + 1}: ${name}`); b.innerHTML = `<span>${i + 1}</span>`; b.addEventListener('click', () => { open(d.dataset.part!); if (d.open && innerWidth < 981) d.scrollIntoView({ block: 'nearest' }); }); pins[d.dataset.part!] = b; box.append(b); }); mark(); }
+      const label = q<HTMLInputElement>(`input[value="${sys}"]`).nextElementSibling!.textContent!; still.alt = `Cutaway of a two-story house with a basement, set up for ${label.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase())} in ${sea}`; view.setAttribute('role', 'img'); view.setAttribute('aria-label', still.alt);
+      if (phone) showPic(); else if (view.dataset.state !== 'live' && (newSys || sea)) still.src = `/house/${sys}-${sea}.webp`;
+      house?.set(sys, sea); place();
+    }
+    ex.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', mark));
+    ex.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'ex-system') { sys = i.value as Sys; show(true); document.dispatchEvent(new CustomEvent('house:system', { detail: sys })); } if (i.name === 'ex-season') { sea = i.value as typeof sea; show(false); } });
+    ex.querySelectorAll<HTMLElement>('[data-use]').forEach((a) => a.addEventListener('click', () => document.dispatchEvent(new CustomEvent('house:system', { detail: a.dataset.use }))));
+    // Phones (home band): system, season and parts go into one sheet with tabs right under the house, so the picture stays in sight.
+    // The controls move into the sheet below 761px and back to their places above it (a turned tablet, a resized window).
+    if (ex.classList.contains('band')) {
+      const tabs = q('.ex-tabs'), season = q('.season'), parts = [...ex.querySelectorAll<HTMLElement>('[data-parts]')];
+      const home = [[tabs, tabs.nextElementSibling!], [season, season.nextElementSibling!], ...parts.map((p) => [p, p.nextElementSibling!])] as [HTMLElement, Element][];
+      const sheet = document.createElement('div'), bar = document.createElement('div'); sheet.className = 'ex-sheet'; bar.className = 'ex-sheet-tabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'What to change');
+      const sets: [string, HTMLElement[]][] = [['System', [tabs]], ['Season', [season]], ['Parts', parts]];
+      const boxes = sets.map(([name]) => { const d = document.createElement('div'); d.className = 'ex-set'; d.dataset.set = name.toLowerCase(); return d; });
+      const pick = (n: number) => { boxes.forEach((b, i) => b.classList.toggle('on', i === n)); [...bar.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === n))); };
+      bar.append(...sets.map(([name], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = name; b.addEventListener('click', () => pick(i)); return b; }));
+      sheet.append(bar, ...boxes);
+      const mq = matchMedia('(max-width: 760px)');
+      const fit = () => { if (mq.matches) { sets.forEach(([, els], i) => boxes[i].append(...els)); q('.stage').after(sheet); pick(0); } else if (sheet.isConnected) { home.forEach(([el, next]) => next.before(el)); sheet.remove(); } };
+      fit(); mq.addEventListener('change', fit);
+    }
+    q<HTMLInputElement>(`input[value="${sys}"]`).checked = true; q<HTMLInputElement>('input[value="summer"]').checked = true; show(true);
+    new ResizeObserver(place).observe(box);
+    // The still picture does the job until the visitor does something, so the page itself opens fast.
+    if (phone) {
+      view.dataset.state = 'pictures'; still.removeAttribute('loading'); still.draggable = false;
+      const turn = (d: number) => { const n = Math.max(0, Math.min(2, angle + Math.sign(d))); if (n !== angle) { angle = n; showPic(); } };
+      ex.querySelectorAll<HTMLElement>('[data-turn]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn))));
+      let x = 0, on = false; view.style.touchAction = 'pan-y';
+      view.addEventListener('pointerdown', (e) => { on = true; x = e.clientX; }); view.addEventListener('pointercancel', () => { on = false; }); view.addEventListener('pointerup', () => { on = false; });
+      view.addEventListener('pointermove', (e) => { if (on && Math.abs(e.clientX - x) > 36) { turn(e.clientX > x ? -1 : 1); x = e.clientX; on = false; } });
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); near = true; showPic(); } }, { rootMargin: '400px' }); io.observe(view);
+      return;
+    }
+    const awake = new Promise<void>((go) => ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'].forEach((t) => addEventListener(t, () => go(), { once: true, passive: true })));
+    awake.then(() => import('@core/client/scene')).then(({ mountScene }: { mountScene: MountScene }) => mountScene(view, { fov: 27, distance: 25.5, height: 3.2, target: [1.0, 2.5, -1.2], startAngle: 0.2, swing: 0.55 }, async (kit) => {
+      const { buildHouse } = await import('../client/house'); const css = getComputedStyle(document.documentElement), c = (n: string) => css.getPropertyValue(n).trim();
+      const mix = new kit.THREE.Color(c('--muted')).lerp(new kit.THREE.Color(c('--surface')), 0.15);
+      return buildHouse(kit, { cool: c('--primary'), warm: c('--accent'), air: `#${mix.getHexString()}`, sky: c('--bg') });
+    })).then((h) => { if (!h) { show(false); return; } house = h; (view as any).house = h; // used by scripts/stills.mjs
+      h.watch(place); h.set(sys, sea); place(); });
+  });
+</script>

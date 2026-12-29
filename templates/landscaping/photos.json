@@ -1,0 +1,459 @@
+{
+ "hero": {
+  "src": "https://images.unsplash.com/photo-1790426540560-081e8c62c563",
+  "page": "https://unsplash.com/photos/tSHGvi1rk54",
+  "author": "Jason Gooljar",
+  "alt": "Stepping stones leading through planted beds to a round brick terrace",
+  "ratio": "16:9",
+  "max": 2000
+ },
+ "hero-tall": {
+  "src": "https://images.unsplash.com/photo-1790426540560-081e8c62c563",
+  "page": "https://unsplash.com/photos/tSHGvi1rk54",
+  "author": "Jason Gooljar",
+  "alt": "Stepping stones leading through planted beds to a round brick terrace",
+  "ratio": "5:4",
+  "max": 540
+ },
+ "moss": {
+  "src": "https://images.unsplash.com/photo-1551394846-d03c5a4bc4bc",
+  "page": "https://unsplash.com/photos/QgttfNe-dIE",
+  "author": "toinane",
+  "alt": "Square stone pavers with green joints",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "flagwork": {
+  "src": "https://images.unsplash.com/photo-1707655536176-a2bc5e00cba9",
+  "page": "https://unsplash.com/photos/Y9xZc0PSTvo",
+  "author": "nikkan Navidi",
+  "alt": "Hands setting irregular flagstones with a trowel",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "paverwork": {
+  "src": "https://images.unsplash.com/photo-1734079692087-91bac04efcd1",
+  "page": "https://unsplash.com/photos/pDz-sTDOdp0",
+  "author": "FRAEM GmbH",
+  "alt": "Worker lowering a paver into place",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "barrow": {
+  "src": "https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96",
+  "page": "https://unsplash.com/photos/LVJnIiIeyO0",
+  "author": "FRAEM GmbH",
+  "alt": "Crew member pushing a wheelbarrow across a lawn",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "turfhands": {
+  "src": "https://images.unsplash.com/photo-1734079692079-aae7e24a7035",
+  "page": "https://unsplash.com/photos/5xML_2EClnA",
+  "author": "FRAEM GmbH",
+  "alt": "Hands pressing the edge of new turf into place",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "wallblock": {
+  "src": "https://images.unsplash.com/photo-1761637823941-0ffae96ec487",
+  "page": "https://unsplash.com/photos/f7poIvVWtfg",
+  "author": "Sergej",
+  "alt": "Stone block retaining wall with a cap course and planting below",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "boulder": {
+  "src": "https://images.unsplash.com/photo-1780478243212-22537df4d319",
+  "page": "https://unsplash.com/photos/z0nVDGXMkZI",
+  "author": "Wolfgang Weiser",
+  "alt": "Dry-stacked boulder wall holding back a planted slope",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "terrace": {
+  "src": "https://images.unsplash.com/photo-1718235988649-c911c6de9eaf",
+  "page": "https://unsplash.com/photos/_mXUxyrbgTs",
+  "author": "Ch Photography",
+  "alt": "Curved stone terraces stepping down to a lawn",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "trim": {
+  "src": "https://images.unsplash.com/photo-1689728318937-17d24bc0a65c",
+  "page": "https://unsplash.com/photos/xWAsrLw_1hk",
+  "author": "Michael Kahn",
+  "alt": "Gardener trimming a lawn edge beside a flowering border",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "mow": {
+  "src": "https://images.unsplash.com/photo-1779636489740-6077a4198be6",
+  "page": "https://unsplash.com/photos/BKBRtbcjlxI",
+  "author": "Kenny Perez",
+  "alt": "Two crew members mowing beside a brick house",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "frontbed": {
+  "src": "https://images.unsplash.com/photo-1738193830098-2d92352a1856",
+  "page": "https://unsplash.com/photos/IBJAFSXmBhw",
+  "author": "MowCow Lawn & Landscape",
+  "alt": "Front yard with a clean lawn edge, clipped shrubs and fresh mulch",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "lightpath": {
+  "src": "https://images.unsplash.com/photo-1594353162824-a8b237f9adae",
+  "page": "https://unsplash.com/photos/R_c77Rx9UzM",
+  "author": "Cee",
+  "alt": "Curved brick path at night lit by low path lights",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "dusk": {
+  "src": "https://images.unsplash.com/photo-1762811054947-605b20298615",
+  "page": "https://unsplash.com/photos/eLG6MsOeupk",
+  "author": "Retrato Inmobiliario",
+  "alt": "House entrance at dusk with a lit slab walkway and clipped shrubs",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "stringlights": {
+  "src": "https://images.unsplash.com/photo-1714381633320-e5c3fd0f14db",
+  "page": "https://unsplash.com/photos/jg-mSwMobak",
+  "author": "Akshat Jhingran",
+  "alt": "Back patio in the evening under string lights",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "drip": {
+  "src": "https://images.unsplash.com/photo-1718565524318-b58b8b86b813",
+  "page": "https://unsplash.com/photos/-aoS5-3k060",
+  "author": "Benjamin Lehman",
+  "alt": "Drip line watering a shrub in a mulched bed",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "sprinkler": {
+  "src": "https://images.unsplash.com/photo-1622122123829-e0490a288d04",
+  "page": "https://unsplash.com/photos/-zbcx0Lvsfw",
+  "author": "Paul Moody",
+  "alt": "Sprinkler head watering a lawn",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "sprinklers": {
+  "src": "https://images.unsplash.com/photo-1787080181155-ada01ab07d53",
+  "page": "https://unsplash.com/photos/qo-b_CFngso",
+  "author": "Ksenia Obukhova",
+  "alt": "Lawn sprinklers running in early light",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "rake": {
+  "src": "https://images.unsplash.com/photo-1634081727680-fa43e3237d5a",
+  "page": "https://unsplash.com/photos/xsAj4IwTYik",
+  "author": "Wendell Shinn",
+  "alt": "Rake and a pile of autumn leaves on a driveway",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "blower": {
+  "src": "https://images.unsplash.com/photo-1733286125300-b4c5563295ad",
+  "page": "https://unsplash.com/photos/20Xibv0RrDo",
+  "author": "Zhen Yao",
+  "alt": "Worker clearing leaves under large trees",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "hands": {
+  "src": "https://images.unsplash.com/photo-1555955207-b96159c16808",
+  "page": "https://unsplash.com/photos/-rl4m0icZo4",
+  "author": "Quilia",
+  "alt": "Gloved hands planting flowers in a mulched bed",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "perennial": {
+  "src": "https://images.unsplash.com/photo-1695616827909-6f147f22d40f",
+  "page": "https://unsplash.com/photos/NkPdYb8ZMig",
+  "author": "Martina Jorden",
+  "alt": "Path between full perennial beds and boulders",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "wild": {
+  "src": "https://images.unsplash.com/photo-1690404946138-f12ca2497d36",
+  "page": "https://unsplash.com/photos/z0LpUqr9ngY",
+  "author": "Jani-Petteri Tammi",
+  "alt": "Dry-climate flower bed with stone among the plants",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "lavender": {
+  "src": "https://images.unsplash.com/photo-1578236651579-35a1b6c6fcf1",
+  "page": "https://unsplash.com/photos/PqIUda5Q-kg",
+  "author": "Mitchell Luo",
+  "alt": "Lavender in flower beside a house",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "winter": {
+  "src": "https://images.unsplash.com/photo-1768744844240-85e7509ce670",
+  "page": "https://unsplash.com/photos/qIixtA2XFQU",
+  "author": "Sergej",
+  "alt": "Ornamental grasses standing in light snow",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "grasses": {
+  "src": "https://images.unsplash.com/photo-1779565145497-eab15834d0c4",
+  "page": "https://unsplash.com/photos/NePTxOx1lrs",
+  "author": "Tatyana Rubleva",
+  "alt": "Ornamental grass and catmint beside a paved path",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "daisy": {
+  "src": "https://images.unsplash.com/photo-1784067580800-f5ede54cad97",
+  "page": "https://unsplash.com/photos/tCh-kOSvFuE",
+  "author": "Dokyung Kim",
+  "alt": "Orange coneflowers in a bed with a stone edge",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "susan": {
+  "src": "https://images.unsplash.com/photo-1790426540559-9b31d4419237",
+  "page": "https://unsplash.com/photos/_bQW1Razsh8",
+  "author": "Jason Gooljar",
+  "alt": "Black-eyed Susans growing against a boulder",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "sod": {
+  "src": "https://images.unsplash.com/photo-1660807694431-44a4e62c5904",
+  "page": "https://unsplash.com/photos/Utyw0NO7f5U",
+  "author": "Ihtisham Ahmed",
+  "alt": "Newly laid sod with the seams still showing",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "plan": {
+  "src": "https://images.unsplash.com/photo-1786477949562-a4f175faff89",
+  "page": "https://unsplash.com/photos/5BQFKcQrciI",
+  "author": "Christian Agbede",
+  "alt": "Pencil garden layout on a drawing board",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "plan2": {
+  "src": "https://images.unsplash.com/photo-1630476504698-f718b6ee0d7c",
+  "page": "https://unsplash.com/photos/vZtJIjiqGD8",
+  "author": "Markus Spiske",
+  "alt": "Site plan being checked on a table",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "shovel": {
+  "src": "https://images.unsplash.com/photo-1637531347055-4fa8aa80c111",
+  "page": "https://unsplash.com/photos/ppTZiBwULsw",
+  "author": "Noorulabdeen Ahmad",
+  "alt": "Gardener carrying a shovel through a planted bed",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "steps": {
+  "src": "https://images.unsplash.com/photo-1796152479674-01fb6dbe01ca",
+  "page": "https://unsplash.com/photos/UK8SeJ60fzY",
+  "author": "Alef Morais",
+  "alt": "Irregular stepping stones set into a lawn",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "denver": {
+  "src": "https://images.unsplash.com/photo-1648441095877-90406e6ba04d",
+  "page": "https://unsplash.com/photos/Q9X_p5dDq_8",
+  "author": "Bill Griepenstroh",
+  "alt": "Denver skyline over tree-lined neighborhoods",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "bungalow": {
+  "src": "https://images.unsplash.com/photo-1695755045417-6304b476c525",
+  "page": "https://unsplash.com/photos/K39ncY0WmDY",
+  "author": "Aspen Metzger",
+  "alt": "Small white house with a flowering tree and a picket fence",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "mulch": {
+  "src": "https://images.unsplash.com/photo-1786550028419-2f6696405f60",
+  "page": "https://unsplash.com/photos/xSk8BLliYho",
+  "author": "David Billington",
+  "alt": "Wood mulch between boulders and flowers",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "fire0": {
+  "src": "https://images.unsplash.com/photo-1778869290979-6f09567a0eee",
+  "page": "https://unsplash.com/photos/0Dw2xI3GLbI",
+  "author": "Julia A. Keirns",
+  "alt": "Chairs around a fire table on a curved concrete patio with gravel beds",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "eli1": {
+  "src": "https://images.unsplash.com/photo-1787491581073-5092d753e225",
+  "page": "https://unsplash.com/photos/iKQzPI3pwV4",
+  "author": "Eli Chamoun",
+  "alt": "Stone patio with wooden chairs beside a timber and stone house",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "eli2": {
+  "src": "https://images.unsplash.com/photo-1787491581076-2e4362a3eb56",
+  "page": "https://unsplash.com/photos/6sqGAB49fRA",
+  "author": "Eli Chamoun",
+  "alt": "Lawn meeting the raised terrace of the same house",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "eli3": {
+  "src": "https://images.unsplash.com/photo-1787491581136-9aa210574b49",
+  "page": "https://unsplash.com/photos/PjjFLsAmWu8",
+  "author": "Eli Chamoun",
+  "alt": "Narrow seating area along the window wall",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "tile1": {
+  "src": "https://images.unsplash.com/photo-1719324923613-ff0884b031ed",
+  "page": "https://unsplash.com/photos/hMnON34Y-yo",
+  "author": "Tile Merchant Ireland",
+  "alt": "Pale porcelain patio with seating, a garden shed and climbing plants",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "tile2": {
+  "src": "https://images.unsplash.com/photo-1719324924230-63781a3f18b9",
+  "page": "https://unsplash.com/photos/wd3L9AMXcUU",
+  "author": "Tile Merchant Ireland",
+  "alt": "Small back yard with lawn, planting pocket and pale patio",
+  "ratio": "3:2",
+  "max": 1200
+ },
+ "tile3": {
+  "src": "https://images.unsplash.com/photo-1719324923413-ba0a066465c9",
+  "page": "https://unsplash.com/photos/bMOwrJLFQJY",
+  "author": "Tile Merchant Ireland",
+  "alt": "Clean line where the patio slabs meet the lawn",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "modern": {
+  "src": "https://images.unsplash.com/photo-1633330948542-0b3bdeefcdb3",
+  "page": "https://unsplash.com/photos/yP02OVtq-Ig",
+  "author": "Tile Merchant Ireland",
+  "alt": "Sunken dining terrace with raised beds, steps and a green wall",
+  "ratio": "3:2",
+  "max": 1600
+ },
+ "ich1": {
+  "src": "https://images.unsplash.com/photo-1782914674090-e137795d8dc3",
+  "page": "https://unsplash.com/photos/oQxH0SApzZw",
+  "author": "Ichsan Chairul",
+  "alt": "Round fire pit on gravel in front of a stone retaining wall",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "ich2": {
+  "src": "https://images.unsplash.com/photo-1782914550645-bfe5e5e54bff",
+  "page": "https://unsplash.com/photos/orByFqF4NrA",
+  "author": "Ichsan Chairul",
+  "alt": "Stone fire pit burning at night",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "ich3": {
+  "src": "https://images.unsplash.com/photo-1782914562530-62a07748d4e6",
+  "page": "https://unsplash.com/photos/uogD1DUUYXI",
+  "author": "Ichsan Chairul",
+  "alt": "Stone steps lit by small recessed lights",
+  "ratio": "4:5",
+  "max": 1200
+ },
+ "denver-wide": {
+  "src": "https://images.unsplash.com/photo-1648441095877-90406e6ba04d",
+  "page": "https://unsplash.com/photos/Q9X_p5dDq_8",
+  "author": "Bill Griepenstroh",
+  "alt": "Denver skyline over tree-lined neighborhoods",
+  "ratio": "21:9",
+  "max": 1600
+ },
+ "t-patio": {
+  "src": "https://images.unsplash.com/photo-1787491581073-5092d753e225",
+  "page": "https://unsplash.com/photos/iKQzPI3pwV4",
+  "author": "Eli Chamoun",
+  "alt": "Stone patio with wooden chairs beside a timber and stone house",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-wall": {
+  "src": "https://images.unsplash.com/photo-1761637823941-0ffae96ec487",
+  "page": "https://unsplash.com/photos/f7poIvVWtfg",
+  "author": "Sergej",
+  "alt": "Stone block retaining wall with a cap course and planting below",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-planting": {
+  "src": "https://images.unsplash.com/photo-1784067580800-f5ede54cad97",
+  "page": "https://unsplash.com/photos/tCh-kOSvFuE",
+  "author": "Dokyung Kim",
+  "alt": "Orange coneflowers in a bed with a stone edge",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-lighting": {
+  "src": "https://images.unsplash.com/photo-1594353162824-a8b237f9adae",
+  "page": "https://unsplash.com/photos/R_c77Rx9UzM",
+  "author": "Cee",
+  "alt": "Curved brick path at night lit by low path lights",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-irrigation": {
+  "src": "https://images.unsplash.com/photo-1622122123829-e0490a288d04",
+  "page": "https://unsplash.com/photos/-zbcx0Lvsfw",
+  "author": "Paul Moody",
+  "alt": "Sprinkler head watering a lawn",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-lawn": {
+  "src": "https://images.unsplash.com/photo-1734079692079-aae7e24a7035",
+  "page": "https://unsplash.com/photos/5xML_2EClnA",
+  "author": "FRAEM GmbH",
+  "alt": "Hands pressing the edge of new turf into place",
+  "ratio": "1:1",
+  "max": 200
+ },
+ "t-upkeep": {
+  "src": "https://images.unsplash.com/photo-1689728318937-17d24bc0a65c",
+  "page": "https://unsplash.com/photos/xWAsrLw_1hk",
+  "author": "Michael Kahn",
+  "alt": "Gardener trimming a lawn edge beside a flowering border",
+  "ratio": "1:1",
+  "max": 200,
+  "focus": "top"
+ },
+ "t-cleanup": {
+  "src": "https://images.unsplash.com/photo-1634081727680-fa43e3237d5a",
+  "page": "https://unsplash.com/photos/xsAj4IwTYik",
+  "author": "Wendell Shinn",
+  "alt": "Rake and a pile of autumn leaves on a driveway",
+  "ratio": "1:1",
+  "max": 200
+ }
+}

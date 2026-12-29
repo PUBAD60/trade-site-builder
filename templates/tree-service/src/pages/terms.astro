@@ -1,0 +1,13 @@
+---
+import site from '../../site.config'; import Layout from '../components/Layout.astro'; import PageHead from '../components/PageHead.astro';
+---
+<Layout title="Terms" description={`Terms for using this website and for quotes from ${site.brand.name}.`} crumbs={[['Terms', '/terms/']]}>
+  <PageHead title="Terms" />
+  <section class="white sec tight"><div class="wrap prose">{site.demo && <p><b>Template text.</b> A lawyer should check this page before the site goes live.</p>}
+    <h2>Prices on this site</h2><p>Ranges are typical figures. They are not an offer. The price you pay is the one in your written quote.</p>
+    <h2>Quotes</h2><p>A written quote holds for 30 days unless it says otherwise. If we find something that changes the job, we stop and agree it with you first.</p>
+    <h2>Payment</h2><p>Payment is due when the work is finished and you have looked it over.</p>
+    <h2>Permits and ownership</h2><p>You confirm the tree is yours to have cut. Permits and HOA approval are the property owner's to obtain. We supply tree details to help.</p>
+    <h2>Advice on this site</h2><p>The pages here are general. They do not replace an arborist looking at your tree.</p>
+    <h2>The 3D tree</h2><p>It shows one example oak. Your tree will look different.</p></div></section>
+</Layout>

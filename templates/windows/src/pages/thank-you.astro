@@ -1,0 +1,8 @@
+---
+import Page from '../layouts/Page.astro'; import site from '../../site.config';
+---
+<Page title={`Thank you | ${site.brand.name}`} description="Your request has been received. Here is what happens next." noindex bar={false} endCta={false}>
+  <section class="phead" style="padding-top:clamp(56px,8vw,110px)"><div class="wrap split wide-l top-al"><div class="stack"><h1>{site.quote.success.title}</h1><p class="lead" data-usual>{site.quote.success.body}</p><p class="lead" data-far hidden>Your ZIP is outside our usual area. We will call or email to say whether we can come, before anything else.</p>{!site.quote.endpoint && <p class="note">This is a sample site, so nothing was sent.</p>}<p>Need to add something? Call <a class="tel" href={`tel:${site.contact.tel}`}>{site.contact.phone}</a>.</p></div>
+    <div><h2 style="font-size:1.6rem;margin-bottom:8px">While you wait</h2><ul class="lines">{[['Check a sill', 'Press a screwdriver in at the corner', '/insert-or-full-frame/'], ['Get the house ready', 'What to move and take down', '/how-it-works/'], ['Try colors', 'Put them on the wall planner', '/design/']].map(([a, b, h]) => <li><a href={h}><b>{a}</b><span class="quiet">{b}</span></a></li>)}</ul></div></div></section>
+</Page>
+<script>if (new URLSearchParams(location.search).get('area') === 'check') { document.querySelector<HTMLElement>('[data-usual]')!.hidden = true; document.querySelector<HTMLElement>('[data-far]')!.hidden = false; }</script>

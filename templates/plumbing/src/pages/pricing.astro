@@ -1,0 +1,24 @@
+---
+import site, { rates } from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; import Bill from '../components/Bill.astro'; import Table from '../components/Table.astro'; import QuotePanel from '../components/QuotePanel.astro'; import { tripFee, hourly, afterRate, priceOf, hasFlat } from '../content/price'; import { crumbs } from '@core/lib/schema';
+const cap = rates.afterHoursLabel.charAt(0).toUpperCase() + rates.afterHoursLabel.slice(1);
+---
+<Base title={`Plumbing prices and fees in ${site.contact.city} | ${site.brand.name}`} description={`Trip fee ${tripFee}, ${hourly} an hour, ${afterRate} after hours. See how a plumbing bill is built and which jobs need a visit before we price them.`} schema={[crumbs(site, [['Home', '/'], ['Pricing', '/pricing/']])]}>
+  <PageHead title="Pricing and fees" lead="Three numbers and one rule. You get the price in writing before work starts, and nothing is added without a new one." />
+  <section class="rates"><div class="wrap"><dl class="num">
+    <div><dt>Trip fee</dt><dd>{tripFee}</dd><dd class="soft why">Per visit. Covers the drive and finding the problem.</dd></div>
+    <div><dt>Normal hours</dt><dd>{hourly}<small> an hour</small></dd><dd class="soft why">{site.contact.hours.map((h) => `${h.days}, ${h.time}`).join('. ')}.</dd></div>
+    <div><dt>After hours</dt><dd>{afterRate}<small> an hour</small></dd><dd class="soft why">{cap}. We tell you on the phone.</dd></div>
+  </dl></div></section>
+  <section class="band ice"><div class="wrap"><div class="head"><h2>Build an example bill</h2><p class="lead">Move the hours and watch the lines change.</p></div><Bill /></div></section>
+  <section class="band"><div class="wrap"><div class="head"><h2>Job by job</h2><p class="lead">If a price could mislead you, there is no price. A visit costs the trip fee, and you leave with a number on paper.</p></div>
+    <Table caption="Price by service" head={['Service', 'Price', 'Why']} rows={site.services.map((s) => [s.name, priceOf(s.slug), hasFlat(s.slug) ? `${rates.flat[s.slug].label}. Trip fee is separate.` : ({ 'leak-repair': 'We have to find it first.', 'water-heaters': 'Size, fuel, venting and code items change it.', tankless: 'Depends on the gas line and vent route.', toilets: 'Tank parts and a lifted toilet are different jobs.', 'faucets-fixtures': 'Depends on the fixture and the valves under it.', 'sewer-lines': 'Depends on depth and what the camera shows.', repiping: 'Counted by fixture and route, room by room.' } as Record<string, string>)[s.slug] ?? 'We need to see it.'])} />
+  </div></section>
+  <section class="band dark"><div class="wrap two"><div><h2>What is on your written price</h2><ul class="wl"><li>Labor and parts for the job described</li><li>Any permit the city asks for</li><li>What is left out, such as drywall or paint</li><li>What happens to the old parts</li></ul></div><div><h2>What can change it</h2><ul class="wl"><li>You ask for something extra</li><li>We open a wall and find a second problem</li><li>The part you chose is no longer sold</li></ul><p class="soft" style="margin-top:20px">In each case we stop, show you, and write a new price. You can say no.</p></div></div></section>
+  <section class="band"><div class="wrap two"><h2>Where the ranges come from</h2><div class="prose"><p>{rates.source.text}</p><p><a href={rates.source.url} rel="noopener">Read the Modernize guide</a></p>{site.demo && <p class="sample">Sample rates. The business owner replaces them with real ones before launch.</p>}</div></div></section>
+  <QuotePanel title="Get a price for your job" />
+</Base>
+<style>
+  .rates{background:var(--surface);padding-bottom:clamp(44px,6vw,80px)}.rates dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:var(--r-lg)}.rates dl div{padding:clamp(24px,3vw,40px)}.rates dl div+div{border-left:1px solid var(--line)}dt{font-weight:600}dd{margin:6px 0 10px;font:700 clamp(2.6rem,5vw,4.2rem)/1 var(--font-display);letter-spacing:-.03em}.why{margin:0;font:400 1.0625rem/1.6 var(--font-body);letter-spacing:0}small{font:400 1.05rem/1 var(--font-body);letter-spacing:0}
+  .wl{margin-top:24px}.wl li{padding:15px 0;border-top:1px solid var(--dark-line);font-size:1.1rem}
+  @media(max-width:760px){.rates dl{grid-template-columns:1fr}.rates dl div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>

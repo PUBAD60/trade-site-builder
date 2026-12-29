@@ -1,0 +1,12 @@
+---
+interface Props { label: string; id: string; value: number; min?: number; max?: number; name?: string }
+const { label, id, value, min = 0, max = 30, name } = Astro.props;
+---
+<div class="step" data-stepper><button type="button" data-d="-1" aria-label={`One fewer: ${label}`}>−</button><input type="number" inputmode="numeric" id={id} name={name} value={value} min={min} max={max} aria-label={label} /><button type="button" data-d="1" aria-label={`One more: ${label}`}>+</button></div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((s) => {
+    const i = s.querySelector('input')!, fix = () => { const v = Math.round(Number(i.value)) || 0; i.value = String(Math.max(Number(i.min), Math.min(Number(i.max), v))); };
+    s.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { i.value = String((Number(i.value) || 0) + Number(b.dataset.d)); fix(); i.dispatchEvent(new Event('input', { bubbles: true })); }));
+    i.addEventListener('change', () => { fix(); i.dispatchEvent(new Event('input', { bubbles: true })); });
+  });
+</script>

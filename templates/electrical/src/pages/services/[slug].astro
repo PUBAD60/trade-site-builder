@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import Transfer from '../../components/Transfer.astro';
+import LightRoom from '../../components/LightRoom.astro';
+import { serviceSchema, crumbs } from '@core/lib/schema';
+import { site, x, photos, tel, phone, city } from '../../lib/site';
+import { pages } from '../../content/services';
+export const getStaticPaths = () => site.services.map((s) => ({ params: { slug: s.slug } }));
+const { slug } = Astro.params, s = site.services.find((o) => o.slug === slug)!, p = pages[slug!], urgent = s.job === 'trouble';
+const job = x.projects.find((o: any) => o.service === slug), quote = `/quote/?job=${s.job}`;
+const others = site.services.filter((o) => o.slug !== slug).slice(0, 4);
+---
+<Base title={`${s.name} in ${city} | ${site.brand.name}`} description={p.desc} image={`/photos/${s.image}-1200.webp`} schema={[serviceSchema(site, s.name, p.desc), crumbs(site, [['Home', '/'], ['Services', '/services/'], [s.name, `/services/${slug}/`]])]}>
+  <section class="phead"><div class="wrap">
+    <Crumbs items={[['Services', '/services/']]} here={s.name} />
+    <div class="two">
+      <div class="stack"><h1>{p.h1}</h1><p class="lead">{p.lead}</p>
+        <dl class="dl" style="width:100%"><div><dt>{/visit/i.test(s.price!) && urgent ? 'Visit fee' : 'Price'}</dt><dd>{s.price}{s.price === 'After a visit' && <span class="muted" style="font-weight:400">. The quote visit is free</span>}</dd></div>{site.trust.warranty && <div><dt>Warranty</dt><dd>{site.trust.warranty}</dd></div>}</dl>
+        <div class="btns">{urgent ? <><a class="btn btn-main" href={tel}>Call {phone}</a><a class="btn btn-line" href={quote}>Book online</a></> : <><a class="btn btn-main" href={quote}>{site.cta.label}</a><a class="btn btn-line" href={tel}>Call {phone}</a></>}</div>
+      </div>
+      <Photo photos={photos} id={s.image!} sizes="(min-width:900px) 560px, 92vw" priority class="svc-photo" />
+    </div>
+  </div></section>
+  {p.blocks.map((b) => b.type === 'lighting' ? <section class="sec deep" id="lights"><div class="wrap"><div class="deep-head"><h2>Try it before we cut a hole</h2><p>Switch each kind of light on and off, and pick the warmth and the dimmer. A picture to help you choose, not a lighting design.</p></div><LightRoom href={quote} /></div></section> : b.type === 'transfer' ? (
+    <section class="sec-tight"><div class="wrap two wide-r"><div class="stack"><h2>One switch keeps it legal</h2><p class="lead">The house can be connected to the street or to the generator, never both. Press the button to see it change over.</p></div><Transfer /></div></section>
+  ) : (
+    <section class:list={['sec-tight', { grey: 'grey' in b && b.grey }]}><div class="wrap">
+      {b.type === 'table' && <><div class="head" style="margin-bottom:1.5rem"><h2>{b.title}</h2>{b.body && <p class="lead">{b.body}</p>}</div><table class="tbl"><thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead><tbody>{b.rows.map((r) => <tr>{r.map((c, i) => i ? <td data-l={b.head[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>)}</tbody></table></>}
+      {b.type === 'signs' && <div class="two wide-r"><div class="stack"><h2>{b.title}</h2>{b.body && <p class="lead">{b.body}</p>}{b.image && <Photo photos={photos} id={b.image} sizes="(min-width:900px) 440px, 92vw" />}</div><ul class={b.plain ? "ticks plain" : "ticks"}>{b.items.map((i) => <li>{i}</li>)}</ul></div>}
+      {b.type === 'steps' && <div class="two wide-r"><div class="stack"><h2>{b.title}</h2>{b.body && <p class="lead">{b.body}</p>}{b.image && <Photo photos={photos} id={b.image} sizes="(min-width:900px) 440px, 92vw" />}</div><ol class="steps">{b.items.map(([t, d]) => <li><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol></div>}
+      {b.type === 'text' && <div class:list={['two', b.image ? 'wide-l' : 'wide-r']}>{b.image ? <><div class="stack"><h2>{b.title}</h2>{b.body.map((t) => <p>{t}</p>)}{b.link && <a class="link" href={b.link.href}>{b.link.label}</a>}</div><Photo photos={photos} id={b.image} sizes="(min-width:900px) 460px, 92vw" /></> : <><h2>{b.title}</h2><div class="stack">{b.body.map((t) => <p>{t}</p>)}</div></>}</div>}
+    </div></section>
+  ))}
+  {job && <section class="sec-tight"><div class={`wrap two ${job.image === s.image ? "wide-r" : "wide-l"}`}>{job.image === s.image ? <h2>{job.title}</h2> : <Photo photos={photos} id={job.image} sizes="(min-width:900px) 680px, 92vw" />}<div class="stack">{job.image !== s.image && <h2>{job.title}</h2>}<p class="lead">{job.ask}</p><p>{job.result}</p><a class="link" href={`/projects/${job.slug}/`}>See how we did it</a></div></div></section>}
+  <section class="sec-tight"><div class="wrap two wide-r"><h2>Questions about {s.name.toLowerCase().replace('ev ', 'EV ')}</h2><Faq items={p.faq} /></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap"><h2 style="font-size:1.6rem;margin-bottom:.75rem">Other work we do</h2><ul class="alist">{others.map((o) => <li><a href={`/services/${o.slug}/`}>{o.name}</a></li>)}<li><a href="/services/">All services</a></li></ul></div></section>
+  <Cta title={p.end.title} body={p.end.body} href={p.end.href ?? quote} label={p.end.label} />
+</Base>

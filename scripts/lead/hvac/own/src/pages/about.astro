@@ -1,0 +1,9 @@
+---
+// Plain starter. scripts/lead/hvac/src/pages/about.astro replaces it.
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Close from '../components/Close.astro';
+const l = site.extra!.lead, c = site.contact;
+---
+<Base title={`About ${site.brand.name} | ${c.city} heating and cooling`} description={`${site.brand.name} in ${c.city}, ${c.region}.`} trail={[['About', '/about/']]}>
+  <section class="wrap pagehead"><h1>About {site.brand.name}.</h1>{l.story && <p class="lead">{l.story}</p>}{l.slogan && <p class="muted" style="margin-top:14px">{l.slogan}</p>}</section>
+  <Close />
+</Base>

@@ -1,0 +1,25 @@
+---
+/* The phone menu icon, and the phone header it sits in: the name on the left, this button on the right.
+   Put it inside a <summary> or <button> with class "nav-tgl" and aria-label="Menu". */
+---
+<span class="ni" aria-hidden="true"></span>
+<style is:global>
+  header summary.nav-tgl.nav-tgl,header button.nav-tgl.nav-tgl{flex:none;width:46px;height:46px;min-height:46px;margin:0 0 0 auto;padding:0;border:0;box-shadow:none;background:none;color:var(--ink);cursor:pointer;list-style:none;border-radius:var(--r-sm,8px)}
+  header summary.nav-tgl.nav-tgl{display:grid;place-content:center}
+  header summary.nav-tgl::-webkit-details-marker{display:none}
+  header .nav-tgl .ni,header .nav-tgl .ni::before,header .nav-tgl .ni::after{display:block;width:24px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s cubic-bezier(.23,1,.32,1),background-color .2s}
+  header .nav-tgl .ni{position:relative;margin:auto}
+  header .nav-tgl .ni::before,header .nav-tgl .ni::after{content:"";position:absolute;left:0}
+  header .nav-tgl .ni::before{transform:translateY(-7px)}
+  header .nav-tgl .ni::after{transform:translateY(7px)}
+  header details[open]>summary.nav-tgl .ni,header .nav-tgl[aria-expanded="true"] .ni{background:transparent}
+  header details[open]>summary.nav-tgl .ni::before,header .nav-tgl[aria-expanded="true"] .ni::before{transform:rotate(45deg)}
+  header details[open]>summary.nav-tgl .ni::after,header .nav-tgl[aria-expanded="true"] .ni::after{transform:rotate(-45deg)}
+  @media (max-width:760px){
+    header .hdr-end{display:none!important}
+    header .wrap:has(.nav-tgl){display:flex;align-items:center;justify-content:space-between}
+    header .menu{margin-left:auto}
+    header .brand{min-width:0;margin-right:0;white-space:normal;line-height:1.15;text-wrap:balance}
+  }
+  @media (prefers-reduced-motion:reduce){header .nav-tgl .ni,header .nav-tgl .ni::before,header .nav-tgl .ni::after{transition:none}}
+</style>

@@ -1,0 +1,6 @@
+---
+import Photo from '@core/components/Photo.astro';
+import { photos } from '../lib';
+const { id, sizes = '(min-width: 900px) 50vw, 100vw', priority = false, class: cls, alt } = Astro.props;
+---
+<Photo photos={photos} id={id} sizes={sizes} priority={priority} class={cls} alt={alt} />

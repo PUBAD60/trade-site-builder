@@ -1,0 +1,26 @@
+{
+  "name": "trade-templates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "preview": "node scripts/site.mjs preview",
+    "photos": "node scripts/photos.mjs",
+    "qa": "node scripts/qa.mjs",
+    "publish-site": "node scripts/publish.mjs",
+    "site-maker": "node site-maker/server.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/three": "^0.188.0",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

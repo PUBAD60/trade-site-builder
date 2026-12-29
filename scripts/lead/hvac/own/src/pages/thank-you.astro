@@ -1,0 +1,9 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Phone from '../components/Phone.astro';
+---
+<Base title={`Request received | ${site.brand.name}`} description="What happens after you send a request." noindex bar={false}>
+  <section class="wrap pagehead ty"><h1>Thanks. We have your request.</h1><p class="lead">Here is what to expect.</p>
+    <ol class="rows"><li><h3>We call to confirm</h3><p class="muted">Someone will call from {site.contact.phone}. Save the number so you recognize it.</p></li><li><h3>We talk through what is wrong</h3><p class="muted">So we know what to bring and what to look at first.</p></li><li><h3>You hear the price before work starts</h3><p class="muted">Nothing is fixed or ordered until you have said yes.</p></li></ol>
+    <div class="btns"><a class="btn" href={`tel:${site.contact.tel}`}><Phone />{site.contact.phone}</a><a class="btn line" href="/">Back to the home page</a></div></section>
+</Base>
+<style>.ty ol{margin-top:36px;max-width:760px}.ty li p{margin-top:4px}</style>

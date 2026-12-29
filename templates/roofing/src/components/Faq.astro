@@ -1,0 +1,5 @@
+---
+import site from '../../site.config';
+const { items = site.faq } = Astro.props as { items?: { q: string; a: string }[] };
+---
+<div class="faq rows">{items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>

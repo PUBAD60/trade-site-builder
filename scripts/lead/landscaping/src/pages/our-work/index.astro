@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro'; import site from '../../../site.config';
+const work = site.extra!.lead.work;
+---
+<Base title={`Our work | ${site.brand.name}`} description={`Photos of yards ${site.brand.name} has worked on in and around ${site.contact.city}.`}>
+  <div class="wrap page-top"><h1>Our work</h1><p class="lede">Every photo on this page is our own work.</p></div>
+  <section class="wrap" style="padding-bottom:clamp(64px,8vw,112px)"><div class="tiles">{work.map((w: any) => <div class="tile"><Pic id={w.id} sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw" />{w.title && <h2>{w.title}</h2>}<p>{w.alt}</p></div>)}</div></section>
+  <Closing title="Seen something close to your yard?" />
+</Base>

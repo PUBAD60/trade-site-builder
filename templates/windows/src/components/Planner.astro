@@ -1,0 +1,49 @@
+---
+import '@core/styles/home.css';
+/** The wall planner. Works as a drawing with no 3D; "See it in 3D" loads the real model on tap. */
+import type { SiteConfig } from '@core/lib/config';
+import { wall, describe, START } from '../lib/wall';
+interface Props { site: SiteConfig; heading?: 'h2' | 'h3'; hero?: boolean }
+const { site, hero = false } = Astro.props; const o = site.extra!.planner;
+const hex = (list: any[], id: string) => list.find((x) => x.id === id).hex;
+const c = { out: hex(o.outside, START.out), in: hex(o.inside, START.in), trim: hex(o.trim, START.trim), siding: hex(o.siding, START.siding) };
+const swatches = [['out', 'Frame color, outside', o.outside], ['in', 'Frame color, inside', o.inside], ['trim', 'Outside trim', o.trim], ['siding', 'Siding', o.siding]] as const;
+const data = { o, est: site.estimator, min: site.extra!.projectMinimum, start: START };
+---
+<div class:list={['planner', hero && 'st']} data-planner data-viewer data-hero={hero ? '' : undefined}>
+  {hero && <div class="st-say"><slot /></div>}
+  <div class="pl-stage st-view">
+    <div class="pl-draw" data-draw set:html={wall(START, c)} />
+    <div class="pl-three" data-three aria-label="3D view of the wall. Drag to turn, or use the turn buttons." role="img" hidden></div>
+    <p class="pl-load" data-load role="status" hidden></p>
+  </div>
+  <div class="pl-bar">
+    <div class="seg" role="group" aria-label="Side of the wall"><button type="button" data-view="out" aria-pressed="true">Outside</button><button type="button" data-view="in" aria-pressed="false">Inside</button></div>
+    <button type="button" class="btn-line" data-open aria-pressed="false">Open the windows</button>
+    <button type="button" class="btn-line" data-3d hidden>See it in 3D</button>
+    <span class="pl-turn" data-turns hidden><button type="button" class="btn-line" data-turn="-1">Turn left</button><button type="button" class="btn-line" data-turn="1">Turn right</button></span>
+  </div>
+  <form class="pl-controls st-opt" data-controls data-tabset autocomplete="off">
+    <div class="htabs" data-tabs></div>
+    <div class="pl-sets">
+      <div data-tab="Style" class="pl-two">
+        <fieldset><legend>Which window?</legend><div class="chips">{[['all', 'All three'], ['0', 'Left'], ['1', 'Center'], ['2', 'Right']].map(([v, l], i) => <label class="chip"><input type="radio" name="which" value={v} checked={i === 0} /><span>{l}</span></label>)}</div></fieldset>
+        <fieldset><legend>How it opens</legend><div class="chips">{o.sashes.map((s: any) => <label class="chip"><input type="radio" name="style" value={s.id} /><span>{s.label}</span></label>)}</div></fieldset>
+      </div>
+      {swatches.map(([name, label, list]) => <fieldset data-tab={({ out: hero ? 'Frame' : 'Frame outside', in: hero ? 'Inside' : 'Frame inside', trim: 'Trim', siding: 'Siding' })[name]}><legend class="sr">{label}</legend><div class="swatches">{list.map((s: any) => <label class="sw"><input type="radio" name={name} value={s.id} checked={START[name] === s.id} /><span class="sw-c" style={`background:${s.hex}`}></span><span>{s.label}</span></label>)}</div></fieldset>)}
+      <fieldset data-tab="Grid"><legend class="sr">Grid pattern</legend><div class="chips">{o.grids.map((s: any) => <label class="chip"><input type="radio" name="grid" value={s.id} checked={START.grid === s.id} /><span>{s.label}</span></label>)}</div></fieldset>
+    </div>
+    <div class="pl-sum"><div><p class="pl-price" data-price></p><p data-sum aria-live="polite">{describe(START, o)}</p><p class="sr" data-opens></p></div><a class="btn" href="/quote/?job=replace" data-add>Add this to my quote</a></div>
+  </form>
+  <script type="application/json" data-json set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</div>
+<style is:global>
+  .planner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  .planner.planner{margin:0;background:#dfe9ee;border-radius:var(--r-lg);overflow:hidden}.planner .pl-stage{border:0;height:clamp(400px,44vw,640px);overflow:hidden;display:grid;place-items:center}.planner .pl-draw{width:100%}.planner .pl-draw svg{max-height:640px}
+  .planner .pl-bar{margin:0;padding:0 20px 20px;gap:8px;justify-content:center;background:transparent}.planner :is(.pl-bar .btn-line,.seg){background:#fff;border:0;color:var(--ink);box-shadow:none}.planner .pl-bar .btn-line:hover{background:var(--ink);color:#fff}.planner .seg button+button{border:0}
+  .planner .pl-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;background:#fff;padding:26px 0 0}.planner .htabs{border:0;gap:4px}.planner .pl-sets{min-height:96px;display:grid;align-items:start}.pl-two{display:flex;flex-wrap:wrap;gap:20px 64px}
+  .planner .chip span{border:0;background:var(--surface);min-height:50px;padding:0 20px;border-radius:var(--r-sm)}.planner .chip input:checked+span{background:var(--ink);color:#fff}.planner .swatches{display:flex;flex-wrap:wrap;gap:12px 30px}.planner .sw{border:0}.planner .sw-c{width:52px;height:52px}
+  .planner .pl-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;border:0;background:var(--surface);padding:20px 20px 20px 28px;border-radius:var(--r-lg)}.planner .pl-price{font-size:1.5rem;letter-spacing:-.02em;margin:0}.planner .pl-sum [data-sum]{color:var(--muted);margin:4px 0 0}
+  @media(max-width:700px){.planner .pl-stage{height:78vw}.planner .pl-bar{padding:0 12px 14px;gap:6px}.planner .pl-sum{padding:18px}.planner .pl-sum .btn{width:100%}}
+</style>
+<script>import '@core/client/tabs.ts'; import '../client/planner.ts';</script>

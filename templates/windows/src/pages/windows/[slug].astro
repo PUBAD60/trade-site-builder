@@ -1,0 +1,5 @@
+---
+import site from '../../../site.config'; import Service from '../../components/Service.astro';
+export const getStaticPaths = () => site.services.filter((s) => s.group === 'windows').map((s) => ({ params: { slug: s.slug }, props: { s } }));
+---
+<Service s={Astro.props.s} />

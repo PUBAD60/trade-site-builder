@@ -1,0 +1,49 @@
+---
+import Burger from '@core/components/Burger.astro';
+import '../styles/global.css';
+import site, { gas } from '../../site.config';
+import Head from '@core/components/Head.astro'; import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+interface Props { title: string; description: string; schema?: object[]; noindex?: boolean; image?: string }
+const { title, description, schema, noindex, image = '/photos/homes-1200.webp' } = Astro.props;
+const here = Astro.url.pathname, c = site.contact;
+const lic = site.trust.licences ?? [];
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={title} description={description} schema={schema} noindex={noindex} image={image} /></head>
+<body style={site.extra?.waterColor ? `--water:${site.extra.waterColor}` : undefined}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="safety"><p class="wrap"><span>Smell gas? Leave first. Then call 911 or</span> <a href={`tel:${gas.tel}`}>{gas.utility}, {gas.phone}</a></p></div>
+  <header class="top"><div class="wrap">
+    <Brand site={site} />
+    <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <div class="hdr-end"><a class="top-call num" href={`tel:${c.tel}`}>{c.phone}</a>
+    <a class="btn" href={site.cta.href}>{site.cta.label}</a></div>
+    <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav aria-label="Menu">{site.nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/problems/">Common problems</a><a href="/areas/">Service areas</a><a href="/faq/">Questions</a><a href={`tel:${c.tel}`}>Call {c.phone}</a></nav></details>
+  </div></header>
+  <main id="main"><slot /></main>
+  <footer class="foot"><div class="wrap">
+    <div class="foot-grid">
+      <div><Brand site={site} onDark /><p class="soft" style="margin:10px 0 18px;max-width:34ch">Plumbing in {c.city} and nearby. The price is on paper before work starts.</p><a class="foot-call num" href={`tel:${c.tel}`}>{c.phone}</a>
+        <p class="soft"><a href={`mailto:${c.email}`}>{c.email}</a></p></div>
+      <div><h2>Services</h2><ul>{site.services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+      <div><h2>Areas</h2><ul>{site.areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.name}</a></li>)}</ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about/">About and licensing</a></li><li><a href="/work/">Our work</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/pricing/">Pricing and fees</a></li><li><a href="/problems/">Common problems</a></li><li><a href="/faq/">Questions</a></li><li><a href="/emergency/">Emergency steps</a></li></ul></div>
+    </div>
+    <div style="margin-top:36px" class="soft">{c.hours.map((h) => <p>{h.days}, {h.time}</p>)}{c.emergency && <p>{c.emergency}</p>}</div>
+    <div class="foot-end">
+      <span>© {new Date().getFullYear()} {site.brand.name}, {c.city}, {c.region}</span>
+      {lic.map((l) => <span>{l.label} {l.number}</span>)}
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      {site.demo && <strong>Sample site. The business, reviews and jobs are not real.</strong>}
+    </div>
+  </div></footer>
+  <PhoneBar site={site} /><Chat site={site} /><QuoteDialog />
+  <script>
+    const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+    addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+  </script>
+</body>
+</html>

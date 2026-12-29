@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Estimator from '../components/Estimator.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { site, x, name, city } from '../lib/site';
+const later = [['Panel upgrades', 'The meter, the grounding, the utility and the permit'], ['Generators', 'Which circuits, the fuel line and where the unit can sit'], ['Rewiring', 'What is in the walls, and how we reach it'], ['Repairs', 'We do not know the cause until we test']];
+---
+<Base title={`What an electrician costs in ${city} | ${name}`} description="Price ranges for EV chargers, recessed lights, ceiling fans and outlets, plus the visit fee and what cannot be priced without a visit.">
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Pricing" /><div class="stack"><h1>What it costs</h1><p class="lead">Four jobs we can price from here. No name or number needed.</p></div></div></section>
+  <section class="sec-tight" style="padding-top:0"><div class="wrap"><Estimator />{site.demo && <p class="sample" style="margin-top:1rem">Sample prices. Each business sets its own.</p>}</div></section>
+  <section class="sec-tight grey"><div class="wrap two wide-l"><div><h2 style="margin-bottom:1.5rem">What we will not guess at</h2><table class="tbl"><thead><tr><th scope="col">Job</th><th scope="col">What decides the price</th></tr></thead><tbody>{later.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table></div>
+    <div class="stack"><h2>The visit fee</h2><p class="est-price">{x.visitFee}</p><p>For repairs, it {x.visitFeeNote}. You get a price for the fix before we do it.</p><p>For planned work such as a panel, a charger or lighting, the quote visit is free.</p></div></div></section>
+  <section class="sec-tight"><div class="wrap two wide-r"><h2>About the bill</h2><Faq items={[
+    { q: 'Can the price change once you start?', a: 'Only if you change the job, or we open something up and find a problem nobody could see. Then we stop, show you and agree a new price in writing.' },
+    { q: 'Is the permit included?', a: 'Yes. If the job needs one, it is on your written price as its own line.' },
+    { q: 'Do you charge more after hours?', a: 'Yes. We tell you the after-hours fee on the phone, before anyone drives out.' },
+    { q: 'Can I supply my own parts?', a: 'Lights, fans and chargers, yes. We supply breakers, cable and boxes, because we stand behind them.' },
+  ]} /></div></section>
+  <Cta title="Ready for a real number?" body="Tell us the job and we will come and look. To send a range with it, use the button in the price guide." />
+</Base>

@@ -1,0 +1,49 @@
+---
+import site from '../../../site.config';
+import photos from '../../photos.manifest.json';
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Phone from '../../components/Phone.astro';
+import Faq from '../../components/Faq.astro';
+import Close from '../../components/Close.astro';
+import { serviceSchema } from '@core/lib/schema';
+import { usd } from '@core/lib/estimate';
+import { pages } from '../../content/services';
+export const getStaticPaths = () => site.services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props, install = s.group === 'replace';
+const p = pages[s.slug] ?? { title: s.name, desc: s.short, h1: s.name, lead: s.short, photo: s.image!, cta: site.cta, blocks: [], faq: [] };
+const x = site.extra!, others = site.services.filter((o) => o.group === s.group && o.slug !== s.slug).concat(site.services.filter((o) => o.group !== s.group)).slice(0, 3);
+---
+<Base title={`${p.title} | ${site.brand.name}`} description={p.desc} schema={[serviceSchema(site, s.name, p.desc)]} trail={[['Services', '/services/'], [s.name, `/services/${s.slug}/`]]}>
+  <section class="wrap sh"><div><h1>{p.h1}</h1><p class="lead">{p.lead}</p><div class="btns">{p.urgent && <a class="btn" href={`tel:${site.contact.tel}`}><Phone />{site.contact.phone}</a>}<a class:list={['btn', p.urgent && 'line']} href={p.cta.href}>{p.cta.label}</a></div></div>
+    <div class="pic"><Photo photos={photos} id={p.photo} sizes="(max-width:860px) 100vw, 46vw" priority /></div></section>
+  {p.blocks.map((b, i) => (
+    <section class:list={['sec', 'bl', b.type === 'prices' || b.type === 'compare' || b.type === 'readings' && i % 2 === 0 ? 'fill' : '']}><div class="wrap">
+      {b.type === 'checks' && <div class:list={['bg', b.photo && 'has']}><div><h2>{b.title}</h2>{b.photo && <div class="pic bp"><Photo photos={photos} id={b.photo} sizes="(max-width:860px) 100vw, 40vw" /></div>}</div><div class="rows">{b.items.map((n) => <div><h3>{n.t}</h3><p class="muted">{n.d}</p></div>)}</div></div>}
+      {b.type === 'steps' && <><div class="head"><h2>{b.title}</h2>{b.lead && <p class="lead">{b.lead}</p>}</div><ol class="steps" style={`--n:${b.items.length}`}>{b.items.map((n, k) => <li><b class="display">{k + 1}</b><h3>{n.t}</h3><p class="muted">{n.d}</p></li>)}</ol></>}
+      {b.type === 'prices' && <div class="bg"><div><h2>{b.title}</h2><p class="lead">{b.lead} The {usd(x.fees.visit)} visit comes off the bill if we do the work.</p>{site.demo && <p class="small muted" style="margin-top:14px">Sample prices.</p>}</div><table class="table"><caption class="sr">{b.title}</caption><thead><tr><th scope="col">Part</th><th scope="col">Usual range</th></tr></thead><tbody>{x.repairs.filter((r: any) => r.system === b.system || r.system === 'both').map((r: any) => <tr><th scope="row">{r.part}<small>{r.plain}</small></th><td>{usd(r.low)} to {usd(r.high)}</td></tr>)}</tbody></table></div>}
+      {b.type === 'compare' && <><div class="head"><h2>{b.title}</h2>{b.lead && <p class="lead">{b.lead}</p>}</div><table class="cmp"><caption class="sr">{b.title}</caption><thead><tr><td></td>{b.cols.map((c) => <th scope="col" class="display">{c}</th>)}</tr></thead><tbody>{b.rows.map((r) => <tr><th scope="row">{r[0]}</th><td data-l={b.cols[0]}>{r[1]}</td><td data-l={b.cols[1]}>{r[2]}</td></tr>)}</tbody></table></>}
+      {b.type === 'still' && <div class="two"><a class="pic house" href={b.link.href}><img src={`/house/${b.img}.webp`} width="1200" height="960" alt={b.alt} loading="lazy" decoding="async" /></a><div class="stack"><h2>{b.title}</h2>{b.text.map((t) => <p>{t}</p>)}<a class="btn line" href={b.link.href}>{b.link.label}</a></div></div>}
+      {b.type === 'note' && <div class:list={b.photo ? 'two' : 'note'}>{b.photo && <div class="pic np"><Photo photos={photos} id={b.photo} sizes="(max-width:860px) 100vw, 50vw" /></div>}<div class="stack"><h2>{b.title}</h2><p class="lead">{b.text}</p>{b.list && <ul class="ticks">{b.list.map((t) => <li>{t}</li>)}</ul>}</div></div>}
+      {b.type === 'price' && <div class="amt"><div><h2>{b.title}</h2><p class="muted">{b.text}{site.demo && ' Sample price.'}</p></div><div><p class="display big">{b.amount}</p><a class="btn line" href={b.link.href}>{b.link.label}</a></div></div>}
+      {b.type === 'readings' && <div class="bg"><div><h2>{b.title}</h2><p class="lead">{b.lead}</p></div><dl class="rows rd">{b.rows.map(([a, c]) => <div><dt>{a}</dt><dd class="muted">{c}</dd></div>)}</dl></div>}
+    </div></section>))}
+  {p.faq.length > 0 && <section class="sec"><div class="wrap bg"><h2>Questions we get</h2><Faq items={p.faq} /></div></section>}
+  <section class="sec oth"><div class="wrap"><h2>Also on the list</h2><ul>{others.map((o) => <li><a href={`/services/${o.slug}/`}><h3>{o.name}</h3><p class="muted">{o.short}</p></a></li>)}</ul></div></section>
+  {install ? <Close title="Three options, one written page." text="Quotes for new systems are free. So is saying no." cta={p.cta} /> : <Close cta={p.cta} />}
+</Base>
+<style>
+  .sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(16px,2vw,30px) clamp(56px,7vw,100px)}
+  .sh h1{font-size:clamp(2.35rem,1.3rem + 3.5vw,4rem)}.sh .lead{margin-block:22px 30px}.sh .pic{aspect-ratio:5/4}
+  .bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,88px);align-items:start}.bg .lead{margin-top:16px}
+  .bp{margin-top:32px;aspect-ratio:4/3}.bl .rows p{margin-top:6px}
+  .steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(24px,3vw,48px)}.steps b{display:block;font-size:2.4rem;color:var(--primary);margin-bottom:12px}.steps p{margin-top:8px}
+  .stack{display:grid;gap:18px;justify-items:start}.note{max-width:860px}.np{aspect-ratio:4/3}
+  .house{display:block;background:var(--bg)}
+  .amt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);align-items:center;padding-block:clamp(28px,3vw,44px);border-block:2px solid var(--ink)}.amt h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin-bottom:8px}.amt>div:last-child{display:grid;gap:16px;justify-items:end}.amt p.muted{max-width:52ch}.big{font-size:clamp(1.9rem,1.2rem + 2.6vw,3.3rem)}
+  .rd>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px}.rd dt{font-weight:600}
+  .cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{text-align:left;padding:18px 20px 18px 0;border-top:1px solid var(--line);vertical-align:top;width:37%}.cmp thead th{font-size:1.4rem;border-top:0}.cmp thead td{border-top:0}.cmp tbody th{width:26%;font-weight:600}.cmp thead td{width:26%}
+  .oth h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);margin-bottom:24px}.oth ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.oth a{display:block;text-decoration:none;border-top:1px solid var(--line);padding-top:18px}.oth a:hover h3{text-decoration:underline}.oth p{margin-top:6px}
+  @media (max-width:860px){.sh,.bg,.oth ul{grid-template-columns:minmax(0,1fr)}.sh{gap:28px}.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr)}.steps b{grid-row:span 2;font-size:1.9rem}.amt{grid-template-columns:minmax(0,1fr)}.amt>div:last-child{justify-items:start}}
+  @media (max-width:640px){.rd>div{grid-template-columns:minmax(0,1fr);gap:4px}.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}.cmp tbody tr{border-top:1px solid var(--line);padding-block:16px}.cmp tbody th,.cmp tbody td{border:0;padding:3px 0}.cmp td::before{content:attr(data-l) ": ";color:var(--muted)}.cmp tbody th{font-size:1.125rem}}
+</style>

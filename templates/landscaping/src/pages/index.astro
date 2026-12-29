@@ -1,0 +1,38 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import AreaMap from '@core/components/AreaMap.astro';
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import Opening from '@core/components/Opening.astro'; import GoogleRating from '@core/components/GoogleRating.astro'; import Services from '../components/Services.astro'; import YardPeek from '../components/YardPeek.astro'; import Work from '../components/Work.astro'; import Estimator from '../components/Estimator.astro'; import Quotes from '../components/Quotes.astro'; import Faq from '../components/Faq.astro'; import Closing from '../components/Closing.astro';
+import Coverage from '@core/components/Coverage.astro';
+import site from '../../site.config'; import { photos, projects, services, fill } from '../lib';
+const x = site.extra!, c = site.contact, shot = (id: string) => ({ id, ...photos[id] });
+---
+<Base title={`${site.brand.name}: garden design, patios and upkeep in ${c.city}, ${c.region}`} description={`Patios, planting, walls, lighting and lawn upkeep for ${c.city} homes. See your yard in 3D and get a written scope after one visit.`}>
+  <Opening site={site} title={fill(x.hero.title)} text={fill(x.hero.text)} second={{ label: 'Try it in 3D', href: '#yard', icon: 'turn' }}
+    photo={shot('hero')} tall={shot('hero-tall')} focusPhone="50% 45%" picks={x.picker.map((q: any) => ({ value: q.job, label: q.label, media: `<img src="/photos/t-${q.job}-200.webp" width="56" height="56" alt="" />` }))} facts={x.facts} />
+
+  <section class="sec deep" id="yard"><div class="wrap"><div class="deep-head"><h2>Try it on a yard first</h2><p>Pick a patio, plants, trees and lights, and see it by day or at dusk. Your choices go into the quote.</p></div><YardPeek /></div></section>
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>One crew for the stone, the plants and the water</h2></div><Services items={services.slice(0, 6)} brief /><p class="all"><a class="btn btn-soft" href="/services/">All services</a></p></div></section>
+
+
+  <section class="sec"><div class="wrap run">
+    <div class="run-pics"><Pic id="flagwork" sizes="(min-width: 900px) 27vw, 60vw" /><Pic id="plan" sizes="(min-width: 900px) 18vw, 40vw" /></div>
+    <div><h2>How a job runs</h2><ol class="steps">
+      <li><h3>We walk the yard with you</h3><p>We measure, check levels and ask how you use the space. The visit is {x.visitFee}, and it comes off the job if you go ahead.</p></li>
+      <li><h3>You get a written scope</h3><p>Every line says what goes in, how much of it, and what it costs. If something changes, you approve the new line first.</p></li>
+      <li><h3>We build, then walk it again</h3><p>Same crew start to finish. We leave when you have checked the list, not when the truck is full.</p></li>
+    </ol></div>
+  </div></section>
+
+  <section class="sec stone"><div class="wrap"><div class="head"><h2>Recent yards</h2>{site.demo && <p><span class="sample">Sample projects shown with stock photos</span></p>}</div><Work items={projects.filter((p) => p.photos[0] !== 'hero').slice(0, 4)} sizes={['wide', '', '', 'wide']} /><p class="all"><a class="btn btn-soft" href="/our-work/">See all our work</a></p></div></section>
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>What would upkeep cost?</h2><p class="lede">Upkeep is the one job we can price before we see it. No phone number needed.</p></div><Estimator /></div></section>
+
+  <section class="sec stone"><div class="wrap ask"><div><h2>What customers say</h2>{site.demo && <p style="margin-top:16px"><span class="sample">Sample reviews</span></p>}<p style="margin-top:20px"><GoogleRating site={site} /></p></div><ReviewCards site={site} items={site.reviews.slice(0, 2)} /></div></section>
+
+  <section class="sec"><AreaMap site={site} areaBase="/areas/"><Coverage site={site} label="Your ZIP code" /></AreaMap></section>
+
+  <section class="sec stone"><div class="wrap ask"><div><h2>Asked before most jobs</h2><p style="margin-top:12px"><a class="more" href="/faq/">All questions</a></p></div><Faq items={site.faq.slice(0, 5)} /></div></section>
+  <Closing />
+</Base>
+<script>import { heroSwap } from '@core/client/heroswap'; heroSwap();</script>

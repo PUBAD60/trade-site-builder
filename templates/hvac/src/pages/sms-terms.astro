@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; const n = site.brand.name, c = site.contact;
+---
+<Base title={`Text message terms | ${n}`} description={`How ${n} uses text messages and how to stop them.`} trail={[['Text message terms', '/sms-terms/']]}>
+  <section class="wrap pagehead"><h1>Text message terms</h1><p class="lead">Draft wording for the owner’s lawyer to check before launch.</p>
+  <div class="prose" style="margin-top:40px"><h2>What we send</h2><p>If you tick the box on a form, {n} may text you about that request: confirming a time, saying the tech is on the way, or sending a quote. Usually 1 to 4 messages per job.</p><h2>What it costs</h2><p>We do not charge for texts. Message and data rates from your carrier may apply.</p><h2>How to stop</h2><p>Reply STOP to any message. We send one reply to confirm, then no more. Reply HELP for help, or call {c.phone}.</p><h2>It is optional</h2><p>You do not need to agree to texts to get service. We do not share your number or your consent with third parties for marketing. See our <a href="/privacy/">privacy page</a>.</p></div></section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import { phone } from '../content/price';
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import PageHead from '../components/PageHead.astro'; const c = site.contact;
+---
+<Base title={`Terms of use | ${site.brand.name}`} description={`Terms for using the ${site.brand.name} website, its price examples and its problem finder.`}>
+  <PageHead title="Terms of use" lead="These cover the website. The work itself is covered by your signed written price.">{site.demo && <p class="sample">Draft text for a sample site. Have a lawyer check it before launch.</p>}</PageHead>
+  <section class="band"><div class="wrap prose">
+    <h2 style="margin-top:0">Prices on this site</h2><p>Ranges and example bills are there to help you plan. They are not offers. The price that counts is the written one you sign before work starts.</p>
+    <h2>The house plan and problem list</h2><p>They suggest a likely cause from what you pick. They cannot see your house, and a plumber may find something else. In an emergency, follow the advice of 911, your gas utility or your city first.</p>
+    <h2>Sending a request</h2><p>The form asks us to call you. It does not book a visit or create a contract.</p>
+    <h2>Photos you send</h2><p>We use them to understand the job. We will ask before showing them to anyone else.</p>
+    <h2>Links</h2><p>We link to other sites when they are useful. We do not control what they say.</p>
+    <h2>Contact</h2><p>{site.brand.name}, {c.city}, {c.region}. {phone}, <a href={`mailto:${c.email}`}>{c.email}</a>.</p>
+  </div></section>
+</Base>

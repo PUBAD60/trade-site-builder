@@ -1,0 +1,58 @@
+---
+/** The living room in 3D: switch lights on and off, pick the warmth and the dimmer, see it by day or in the evening.
+ *  A still picture shows first. Computers load the live room when it comes near; phones get ready-made pictures (src/room/pictures.ts). */
+import { LIGHTS, WARMTH, DIM, START } from '../room/shared';
+import '../styles/room.css';
+interface Props { href?: string }
+const { href = '/quote/?job=lighting&start=job' } = Astro.props;
+const sets = [
+  ['lights', 'Lights', 'Which lights are on', 'checkbox', LIGHTS.map((l) => [l.id, l.label, START.lights.includes(l.id)])],
+  ['warmth', 'Color', 'Light color', 'radio', Object.entries(WARMTH).map(([k, v]) => [k, v.label, k === START.warmth, v.k])],
+  ['dim', 'Dimmer', 'Dimmer', 'radio', Object.entries(DIM).map(([k, v]) => [k, v.label, k === START.dim, `${Math.round(v.level * 100)}%`])],
+] as const;
+---
+<div class="room y3" data-room data-viewer data-href={href}>
+  <div class="view y3-view">
+    <div class="stage y3-stage" data-scene><img src="/room/still.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Living room in the evening, lit by recessed ceiling lights and two wall lights beside a painting" /></div>
+    <p class="hint" data-hint>Drag to look around</p>
+    <div class="tools y3-tools">
+      <fieldset class="pill"><legend class="sr">Time of day</legend>{[['night', 'Evening'], ['day', 'Day']].map(([v, l]) => <label><input type="radio" name="room-time" value={v} checked={v === START.time} autocomplete="off" /><span>{l}</span></label>)}</fieldset>
+      <div class="turn"><button type="button" data-turn="-1" aria-label="Turn the view left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-turn="1" aria-label="Turn the view right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+    </div>
+  </div>
+  <div class="panel y3-panel">
+    <div class="y3-tabs" data-y3-tabs role="tablist" aria-label="What to change">{sets.map(([k, l], i) => <button type="button" role="tab" data-key={k} aria-controls={`room-set-${k}`} aria-selected={String(i === 0)}>{l}</button>)}</div>
+    {sets.map(([k, , legend, type, opts]) => (
+      <fieldset class="set" data-set={k} id={`room-set-${k}`}><legend>{legend}</legend><div class:list={['opts', k === 'lights' && 'opts-sw']}>{opts.map((o: any) => (
+        <label><input type={type} name={`room-${k}`} value={o[0]} checked={o[2]} autocomplete="off" /><span>{k === 'lights' && <i class="rk" aria-hidden="true"></i>}{o[1]}{o[3] && <small>{o[3]}</small>}</span></label>
+      ))}</div></fieldset>
+    ))}
+    <p class="note" data-note aria-live="polite"></p>
+    <a class="btn btn-main" data-use href={href}>Get a price for these lights</a>
+  </div>
+</div>
+<script>
+  import '../room/tabs';
+  import { LIGHTS, startRoom, type Room, type LightId } from '../room/shared';
+  import type { RoomApi } from '../room/scene';
+  import { attach } from '../lib/attach';
+  document.querySelectorAll<HTMLElement>('[data-room]').forEach(async (root) => {
+    const stage = root.querySelector<HTMLElement>('[data-scene]')!, hint = root.querySelector('[data-hint]')!, note = root.querySelector('[data-note]')!;
+    const all = (n: string) => [...root.querySelectorAll<HTMLInputElement>(`[name="room-${n}"]`)], val = (n: string) => all(n).find((i) => i.checked)!.value;
+    const read = (): Room => ({ lights: all('lights').filter((i) => i.checked).map((i) => i.value as LightId), warmth: val('warmth') as Room['warmth'], dim: val('dim') as Room['dim'], time: val('time') as Room['time'] });
+    const say = () => { const r = read(), n = r.lights.length; note.textContent = n ? `${n === 1 ? 'One kind' : n === 2 ? 'Two kinds' : 'All three kinds'} of light on${r.time === 'day' ? ', in daylight' : ''}.` : 'Every light is off. Switch one on.'; };
+    let api: RoomApi | null = null;
+    root.addEventListener('change', () => { say(); api?.set(read()); });
+    if (matchMedia('(max-width:760px)').matches) hint.textContent = 'Swipe to look around';
+    const done = () => hint.classList.add('done'); stage.addEventListener('pointerdown', done); root.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', done));
+    root.querySelector<HTMLAnchorElement>('[data-use]')!.addEventListener('click', (e) => {
+      const r = read(), on = LIGHTS.filter((l) => r.lights.includes(l.id)), fixtures = [...on.map((l) => l.fixture), ...(r.dim === 'full' ? [] : ['dimmer'])];
+      e.preventDefault();
+      attach({ title: 'Your lighting picks are attached', text: `Lighting picked in the 3D room: ${on.length ? on.map((l) => l.long.toLowerCase()).join(', ') : 'no lights chosen yet'}. Color ${val('warmth')}, dimmer ${val('dim')}.`, fill: { job: 'lighting', ...(fixtures.length ? { fixtures } : {}) } }, root.dataset.href!);
+    });
+    say();
+    // The room code waits until the section is close.
+    await new Promise<void>((ok) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); ok(); } }, { rootMargin: '400px' }); io.observe(root); });
+    api = await startRoom(stage, read()); (root as any).room = api; // qa-out/electrical-pictures.mjs uses this
+  });
+</script>

@@ -1,0 +1,28 @@
+---
+/** Header and footer brand for a lead that has its own mark: the real mark file next to the name set as live text.
+ *  Without a mark it falls back to the shared brand. On dark the mark sits on a light plate, because the file has a transparent background. */
+import config from '../../site.config';
+import Brand from '@core/components/Brand.astro';
+import type { SiteConfig } from '@core/lib/config';
+interface Props { site?: SiteConfig; onDark?: boolean; class?: string }
+const { site = config, onDark, class: cls } = Astro.props;
+const mark = (site.extra as any)?.lead?.mark ? '/logo.png' : ''; // the 160 px copy of the mark
+---
+{mark ? (
+  <a href="/" class:list={['lb', cls, { dark: onDark }]} aria-label={`${site.brand.name}, home`}>
+    <span class="lb-mark"><img src={mark} alt="" width="36" height="44" /></span>
+    {!(site.extra as any).lead.logoHasName && <span class="lb-name">{site.brand.name}</span>}
+  </a>
+) : <Brand site={site} onDark={onDark} class={cls} />}
+<style>
+  .lb{display:inline-flex;align-items:center;gap:11px;min-height:48px;text-decoration:none;color:var(--primary)}
+  .lb-mark{display:flex;flex:none}
+  .lb-mark img{display:block;height:44px;width:auto}
+  .lb-name{font-family:var(--font-display);font-weight:700;font-size:1.45rem;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+  .lb.dark{color:inherit}
+  .lb.dark .lb-mark{padding:5px 7px;background:#fff;border-radius:var(--r-sm)}
+  .lb.dark .lb-mark img{height:42px}
+  .lb:hover .lb-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+  @media (max-width:560px){.lb{gap:9px}.lb-mark img{height:38px}.lb-name{font-size:1.15rem}}
+  @media (max-width:430px){.lb-name{white-space:normal;font-size:1.1rem;line-height:1.02;max-width:5.6em}}
+</style>

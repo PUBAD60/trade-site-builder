@@ -1,0 +1,12 @@
+---
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import PageHead from '../../components/PageHead.astro'; import Photo from '@core/components/Photo.astro'; import { jobs } from '../../content/jobs'; import { crumbs } from '@core/lib/schema';
+export const getStaticPaths = () => jobs.map((j, i) => ({ params: { slug: j.slug }, props: { j, next: jobs[(i + 1) % jobs.length] } }));
+const { j, next } = Astro.props; const s = site.services.find((x) => x.slug === j.service);
+---
+<Base title={`${j.title}, ${j.place} | ${site.brand.name}`} description={j.summary} image={`/photos/${j.photo}-1200.webp`} schema={[crumbs(site, [['Home', '/'], ['Our work', '/work/'], [j.title, `/work/${j.slug}/`]])]}>
+  <PageHead title={j.title} lead={j.summary} trail={[['Our work', '/work/']]}>{site.demo && <p class="sample">Sample job with a stock photo.</p>}</PageHead>
+  <div class="wrap shot"><div class="pic"><Photo photos={photos} id={j.photo} sizes="(max-width:1300px) 100vw, 1240px" priority /></div></div>
+  <section class="band"><div class="wrap two"><div><h2>What was wrong</h2><p class="lead" style="margin-top:18px">{j.problem}</p></div><div><h2>What was done</h2><ul class="ticks" style="margin-top:22px">{j.did.map((d) => <li>{d}</li>)}</ul></div></div></section>
+  <section class="band ice"><div class="wrap two"><div><h2>Looking after it</h2><p class="lead" style="margin-top:18px">{j.care}</p></div><div class="btns" style="align-self:end">{s && <a class="btn" href={`/services/${s.slug}/`}>About {s.name.toLowerCase()}</a>}<a class="btn line" href={`/work/${next.slug}/`}>Next job</a></div></div></section>
+</Base>
+<style>.shot{margin-top:-28px;background:none}.shot .pic{aspect-ratio:2/1}@media(max-width:700px){.shot .pic{aspect-ratio:4/3}}</style>

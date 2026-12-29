@@ -1,0 +1,256 @@
+{
+ "kitchen2": {
+  "alt": "Large kitchen with a row of recessed lights, lantern pendants and under-cabinet lighting",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/modern-kitchen-with-wooden-cabinets-and-island-36777538/",
+  "author": ""
+ },
+ "kitchen": {
+  "alt": "Grey kitchen with recessed ceiling lights, under-cabinet lights and two brass pendants over the island",
+  "width": 1800,
+  "height": 1200,
+  "color": "rgb(200 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ],
+  "page": "https://www.pexels.com/photo/a-kitchen-with-an-island-4800189/",
+  "author": ""
+ },
+ "hero": {
+  "alt": "Electrician working at an open breaker panel on a white wall in an older house",
+  "width": 2395,
+  "height": 1597,
+  "color": "rgb(232 232 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2395
+  ],
+  "page": "https://www.pexels.com/photo/electrician-inspecting-residential-fuse-box-area-32497160/",
+  "author": "Kathleen Austin Kuhn"
+ },
+ "porch": {
+  "alt": "Front porch of a stone and siding house at dusk with the porch and window lights on",
+  "width": 1800,
+  "height": 1200,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ],
+  "page": "https://www.pexels.com/photo/charming-stone-facade-house-at-dusk-36777965/",
+  "author": ""
+ },
+ "outlets": {
+  "alt": "New white American wall receptacles laid out before they are fitted",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 216 216)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/three-white-wall-sockets-978743/",
+  "author": ""
+ },
+ "fan": {
+  "alt": "Bedroom with a five-blade ceiling fan and light",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(184 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/ceiling-fan-above-a-bed-12119236/",
+  "author": ""
+ },
+ "beams": {
+  "alt": "Ceiling fan hung between dark beams in a tray ceiling",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 184 184)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/a-fan-in-a-room-10099328/",
+  "author": ""
+ },
+ "ev": {
+  "alt": "Wall-mounted EV charger on a block wall beside a driveway",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/an-electric-car-charger-on-a-wall-5391509/",
+  "author": ""
+ },
+ "street": {
+  "alt": "Quiet street at night with power lines and one street light on",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(8 8 24)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/foggy-street-of-a-town-with-power-lines-6495714/",
+  "author": ""
+ },
+ "evcar": {
+  "alt": "Man plugging a charger into a white electric car in a garage",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/man-charging-electric-vehicle-in-indoor-garage-34800930/",
+  "author": ""
+ },
+ "garden": {
+  "alt": "Back garden at dusk with low lights along the planting",
+  "width": 1200,
+  "height": 1500,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "page": "https://www.pexels.com/photo/cozy-backyard-garden-illuminated-at-night-37460233/",
+  "author": ""
+ },
+ "studs": {
+  "alt": "House interior with open wall studs, the easiest time to run new wiring",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/interior-of-house-during-construction-4642438/",
+  "author": ""
+ },
+ "site": {
+  "alt": "Two people going over the job on a tablet inside a house being renovated",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(248 248 248)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/man-in-blue-denim-jeans-standing-beside-woman-in-black-and-white-checkered-shirt-8961343/",
+  "author": ""
+ },
+ "pendant": {
+  "alt": "Fitting a wire-frame pendant light to a white ceiling",
+  "width": 1200,
+  "height": 1500,
+  "color": "rgb(200 200 200)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "page": "https://www.pexels.com/photo/man-installing-light-bulb-in-apartment-4792522/",
+  "author": ""
+ },
+ "meter": {
+  "alt": "Hands testing wiring with a multimeter",
+  "width": 1200,
+  "height": 1500,
+  "color": "rgb(8 8 8)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "page": "https://www.pexels.com/photo/electrician-diagnosing-electrical-panel-with-multimeter-34054464/",
+  "author": ""
+ },
+ "aerial": {
+  "alt": "Tree-lined street of houses seen from above",
+  "width": 1800,
+  "height": 1200,
+  "color": "rgb(56 120 56)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ],
+  "page": "https://www.pexels.com/photo/aerial-shot-of-houses-3997060/",
+  "author": ""
+ },
+ "brick": {
+  "alt": "Two-story brick and siding house with the front door light on in the evening",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(24 8 8)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/facade-of-house-17131036/",
+  "author": ""
+ },
+ "meters": {
+  "alt": "Electric meters, disconnects and conduit on a white painted brick wall",
+  "width": 1600,
+  "height": 1067,
+  "color": "rgb(216 232 232)",
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "page": "https://www.pexels.com/photo/electrical-boxes-on-white-brick-wall-in-chattanooga-30144993/",
+  "author": ""
+ }
+}

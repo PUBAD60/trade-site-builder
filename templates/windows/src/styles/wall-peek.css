@@ -1,0 +1,56 @@
+/* Home page wall: dark band, view and options side by side on computers; on phones the view on top and a sheet of tabs right under it. */
+.deep{background:#17222a;color:#fff;padding-block:clamp(72px,8vw,128px)}
+.deep-head{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}.deep-head h2{max-width:14ch;color:#fff}.deep-head p{color:#c9d3d9;font-size:1.125rem;line-height:1.55;max-width:34em;margin:0}
+@media(max-width:1000px){.deep-head{grid-template-columns:1fr}}
+.wp{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;color:var(--ink)}
+.wp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.wp-view{position:relative}
+.wp-stage{position:relative;aspect-ratio:3/2;width:100%;min-height:440px;border-radius:var(--r-lg);overflow:hidden;background:#dfe6e2;cursor:grab}
+.wp-stage>img,.wp-stage>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.wp-stage[data-state=live]>img{visibility:hidden}
+.wp-hint{position:absolute;top:16px;left:16px;margin:0;padding:8px 14px;border-radius:var(--r-btn);background:#fff;color:var(--ink);font-size:1rem;line-height:1.2;z-index:3;pointer-events:none;transition:opacity .3s}.wp-hint.done{opacity:0}
+.wp-tools{position:absolute;inset:auto 18px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none;z-index:4}.wp-tools>*{pointer-events:auto}
+.wp-seg{display:flex;background:#fff;border-radius:var(--r-btn);padding:4px;box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.wp-seg button{min-height:48px;padding:0 20px;border:0;border-radius:calc(var(--r-btn) - 4px);background:none;color:var(--ink);font:600 1rem/1 var(--font-body);cursor:pointer}
+.wp-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.wp-more{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.wp-turn{display:flex;gap:8px}.wp-turn[hidden]{display:none}
+.wp-btn{min-height:56px;padding:0 20px;border:0;border-radius:var(--r-btn);background:#fff;color:var(--ink);font:600 1rem/1 var(--font-body);cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0/.12);white-space:nowrap}
+.wp-btn:hover{background:var(--surface)}.wp-btn:disabled{color:var(--muted);cursor:default}.wp-btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.wp-sq{width:56px;padding:0;display:grid;place-items:center}.wp-sq svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+.wp :focus-visible{outline:3px solid #4d90c7;outline-offset:2px}
+.wp-panel{display:flex;flex-direction:column;gap:20px;background:#fff;border-radius:var(--r-lg);padding:26px 24px 24px}
+.wp fieldset{border:0;margin:0;padding:0;min-width:0}.wp legend{font-weight:600;margin-bottom:10px;padding:0}
+.wp .set[data-set=style]{display:grid;gap:18px}
+.wp label{position:relative;cursor:pointer}.wp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.wp .chips span{display:flex;align-items:center;min-height:46px;padding:0 15px;border-radius:var(--r-sm);background:var(--surface);font-weight:500;transition:background-color .18s,color .18s}
+@media(hover:hover){.wp .chips input:not(:checked):hover+span{background:var(--line)}}
+.wp .chips input:checked+span{background:var(--ink);color:#fff}.wp input:focus-visible+span,.wp input:focus-visible+i{outline:3px solid #4d90c7;outline-offset:2px}
+.wp .sws{display:flex;flex-wrap:wrap;gap:10px 14px}.wp .sws label{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:52px;font-size:1rem}
+.wp .sws i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.22)}.wp .sws input:checked+i{outline:3px solid var(--ink);outline-offset:3px}
+.wp .sws span{color:var(--muted)}.wp .sws input:checked~span{color:var(--ink);font-weight:600}
+.wp-sum{margin-top:auto;display:grid;gap:14px;padding-top:4px}.wp .pl-price{margin:0;font-size:1rem;line-height:1.45;color:var(--ink)}.wp-sum .hbtn{width:100%;justify-content:center}
+html:not(.js) .wp-panel,html:not(.js) .wp-tools{display:none}
+/* One group at a time, picked from a row of tabs, on every screen. Without script every group shows. */
+.wp .y3-tabs{display:none}
+.js .wp .y3-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:-8px -4px 0}
+.wp .y3-tabs button{flex:1 1 0;min-width:0;min-height:50px;padding:0 2px;border:0;background:none;color:var(--muted);font:500 1rem/1 var(--font-body);cursor:pointer}
+.wp .y3-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--ink)}
+.js .wp [data-set]{display:none;min-height:150px;align-content:start}.js .wp [data-set].on{display:grid}
+@media(max-width:1080px){.wp{grid-template-columns:minmax(0,1fr);gap:12px}.wp-stage{height:auto;min-height:0}}
+@media(max-width:760px){
+  .wp-view{margin-inline:calc(var(--gut,16px)*-1)}
+  .wp-stage{aspect-ratio:3/2;min-height:0;border-radius:0}
+  /* Phones: the arrows sit at the sides of the picture; the side switch and Open in a row under it, so nothing covers the windows. */
+  .wp-tools{position:static;padding:12px 16px 30px;flex-wrap:nowrap;align-items:center}.wp-more{position:static}
+  .wp-turn{position:absolute;top:calc(100vw * 2 / 3 - 56px);right:12px;gap:8px;pointer-events:none}.wp-turn>*{pointer-events:auto}
+  .wp-seg button{min-height:46px;padding:0 16px}.wp-btn{min-height:50px;padding:0 14px}.wp-sq{width:46px;min-height:46px;opacity:.94}
+  .wp-hint{top:10px;left:10px;padding:6px 12px}
+  .wp-panel{position:relative;z-index:6;margin:0 calc(var(--gut,16px)*-1) 0;padding:6px 16px 18px;border-radius:24px 24px 0 0;gap:14px}
+  .js .wp .y3-tabs{margin:0 -4px}.js .wp [data-set]{min-height:104px}
+  .js .wp .set:not([data-set=style])>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .wp .sws{justify-content:space-between;gap:10px 6px}.wp .sws i{width:48px;height:48px}
+  .wp .chips span{padding:0 13px}
+}
+@media(max-width:380px){.wp-tools{gap:8px;padding-inline:12px}.wp-seg button{padding:0 12px}.wp-more .wp-btn[data-open]{padding:0 10px}}
+@media(max-width:760px){.wp-tools{min-width:0}.wp-more{min-width:0;flex:1 1 auto}.wp-more .wp-btn[data-open]{white-space:normal;line-height:1.15;text-align:center;width:100%}}

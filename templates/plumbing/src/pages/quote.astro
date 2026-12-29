@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import QuotePanel from '../components/QuotePanel.astro'; import { tripFee } from '../content/price';
+---
+<Base title={`Get a quote or a call back | ${site.brand.name}`} description="A few taps, no account. Tell us what is wrong, add a photo if you have one, and we call you back.">
+  <QuotePanel title="Get a quote" level={1} />
+  <section class="band"><div class="wrap two"><h2>What happens after you send it</h2><ol class="steps"><li><div class="t"><h3>We call you</h3><p class="soft">To check the details and agree a time.</p></div></li><li><div class="t"><h3>We come out</h3><p class="soft">The visit costs {tripFee}. After-hours work costs more per hour, and we say so first.</p></div></li><li><div class="t"><h3>You get a written price</h3><p class="soft">Work starts when you say yes.</p></div></li></ol></div></section>
+</Base>

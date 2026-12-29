@@ -1,0 +1,12 @@
+---
+/** The first screen's action row: a call button, then stars and years in business. Figures come from trust.proof in site.config.ts. Leave one out and it hides. */
+import type { SiteConfig } from '../lib/config';
+import Stars from './Stars.astro';
+interface Props { site: SiteConfig; /** Look of the call button: hbtn class names. */ look?: string }
+const { site, look = '' } = Astro.props; const p = site.trust?.proof, c = site.contact;
+const years = p?.since ? new Date().getFullYear() - p.since : 0;
+---
+<div class="hproof">
+  <a class:list={['hbtn', 'hcall', look]} href={`tel:${c.tel}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.200 3.500l2.600 5-2.300 2c1.300 2.700 3.300 4.700 6 6l2-2.300 5 2.600v3.200a1.500 1.500 0 0 1-1.600 1.500C10.500 21 3 13.500 2.500 5.100A1.500 1.500 0 0 1 4 3.500z" /></svg>Call {c.phone}</a>
+  {p && <p>{p.rating && p.count && <a href="/reviews/"><Stars rating={p.rating} /><b>{p.rating}</b> from {p.count.toLocaleString('en-US')} reviews</a>}{years > 0 && <span>{years} years in {c.city}</span>}</p>}
+</div>

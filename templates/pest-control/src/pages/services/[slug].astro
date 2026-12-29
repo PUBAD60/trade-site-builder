@@ -1,0 +1,18 @@
+---
+import site from '../../../site.config'; import Base from '../../layouts/Base.astro'; import Crumbs from '../../components/Crumbs.astro'; import Cta from '../../components/Cta.astro'; import Faq from '../../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../../photos.manifest.json'; import { t, tel, service } from '../../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+export const getStaticPaths = () => site.services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: any };
+const q = `/quote/?pest=${s.pest}${s.kind === 'once' ? '&visit=once' : ''}`;
+---
+<Base title={`${s.name} in ${site.contact.city}`} description={`${s.short} ${s.price}. What is included, what is not, and how the visit goes.`} schema={[serviceSchema(site, s.name, s.short), crumbs(site, [['Home', '/'], ['Services', '/services/'], [s.name, `/services/${s.slug}/`]])]}>
+  <div class="wrap"><Crumbs items={[['Services', '/services/']]} here={s.name} /></div>
+  <section class="head has-photo"><div class="wrap"><div class="head-grid"><div class="head-in"><h1>{s.name}</h1><p class="lead">{s.lead}</p><div class="btns"><a class="btn" href={q}>{s.kind === 'range' ? 'Book an inspection' : 'Get a quote'}</a><a class="btn is-line" href={tel}>Call {site.contact.phone}</a></div></div><Photo photos={photos} id={s.image} sizes="(min-width: 900px) 42vw, 100vw" priority class="head-photo" /></div></div></section>
+  <section class="sec is-tint"><div class="wrap price">
+    <div>{s.kind === 'range' ? <><h2>Usual price range</h2><p class="price-num">{s.price}</p><p>We confirm the figure after an inspection. {site.extra!.inspection}</p></> : <><h2>Price</h2><p class="price-num">{s.price}</p><p>{s.kind === 'plan' ? 'No minimum term and no fee to cancel.' : 'Set by home size and confirmed by phone before we drive out.'} <a href="/plans/">See prices by home size</a></p></>}</div>
+    {s.movers ? <div><h3>What moves the price</h3><ul class="ticks">{s.movers.map((x: string) => <li><span>{x}</span></li>)}</ul></div> : <div><h3>If it comes back</h3><p>{s.kind === 'once' ? `Same pest within ${site.extra!.plans.returnWindow}? We return at no charge.` : `Call between visits and we return within ${site.extra!.plans.responseTime} at no charge.`}</p><p><a class="link" href="/guarantee/">Read the guarantee</a></p></div>}
+  </div></section>
+  <section class="sec"><div class="wrap dodont"><div><h2>Included</h2><ul class="ticks">{s.includes.map((x: string) => <li><span>{x}</span></li>)}</ul></div><div><h2>Not included</h2><ul class="crosses">{s.excludes.map((x: string) => <li><span>{x}</span></li>)}</ul></div></div></section>
+  <section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>How it goes</h2><p><a class="link" href="/prepare/">How to get ready</a></p></div><ol class="steps">{s.steps.map(([a, b]: string[]) => <li><h3>{a}</h3><p>{t(b)}</p></li>)}</ol></div></section>
+  <section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>What people ask about this job</h2></div><Faq items={s.faq.map(([q, a]: string[]) => ({ q, a }))} /></div></section>
+  <Cta title={s.kind === 'range' ? 'Let us have a look' : 'Get it on the calendar'} body="Tap through a few questions. We call back during business hours, usually within a couple of hours." href={q} />
+</Base>

@@ -1,0 +1,13 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Financing from '../components/Financing.astro'; import { terms } from '../content/financing'; import Close from '../components/Close.astro';
+const full = terms, today = new Date().toISOString().slice(0, 10), rebates = site.extra!.rebates.filter((r: any) => r.ends >= today);
+---
+<Base title={`Financing and rebates for new HVAC systems | ${site.brand.name}`} description="What paying over time really costs, with the total shown, and rebates listed only with their end dates." trail={[['Financing and rebates', '/financing/']]}>
+  <section class="wrap pagehead"><h1>Paying over time, with the total shown.</h1><p class="lead">A monthly figure on its own hides the real price. If we show you one, the total and the number of payments sit right beside it.</p></section>
+  <section class="sec fill" style="padding-block:clamp(44px,5vw,80px)"><div class="wrap">{full ? <Financing /> : <p class="lead">We do not have financing terms to publish right now. Ask us and the lender’s full terms will be sent to you in writing.</p>}</div></section>
+  <section class="sec"><div class="wrap two top"><h2>Before you sign.</h2><ul class="ticks big"><li>Ask for the cash price and the financed price. If they differ, ask why</li><li>“Same as cash” can charge interest from day one if you miss the end date</li><li>Check whether you can pay it off early for free</li><li>Compare it with your own bank or credit union</li></ul></div></section>
+  <section class="sec"><div class="wrap two top"><div><h2>Rebates.</h2><p class="lead">We only list offers we have checked, with the date they end.</p></div>
+    {rebates.length ? <ul class="rows">{rebates.map((r: any) => <li><h3><a href={r.url}>{r.name}</a></h3><p>{r.amount}. Ends {r.ends}.</p></li>)}</ul> : <div class="sheet"><h3>Nothing listed today</h3><p class="muted" style="margin-top:8px">State and utility programs open and close through the year. Check your electric and gas company’s rebate pages, or ask us when we quote. Your tax adviser can tell you about any tax credits.</p></div>}</div></section>
+  <Close title="See the price before the payment." text="Good, better and best ranges, without giving your details." cta={{ label: 'See price ranges', href: '/new-system/#range' }} />
+</Base>
+<style>.big{font-size:1.125rem;gap:16px}.two .lead{margin-top:14px}</style>

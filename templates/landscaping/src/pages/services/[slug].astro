@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Faq from '../../components/Faq.astro'; import Closing from '../../components/Closing.astro'; import Estimator from '../../components/Estimator.astro';
+import { serviceSchema, crumbs } from '@core/lib/schema';
+import site from '../../../site.config'; import { services, projects, quoteFor } from '../../lib';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props, c = site.contact, job = projects.find((p) => p.slug === s.project), yardable = ['patio', 'planting', 'lighting', 'design'].includes(s.job), est = s.slug === 'lawn-garden-upkeep';
+const others = services.filter((o) => o.slug !== s.slug && (yardable ? ['patio', 'planting', 'lighting', 'wall', 'irrigation'] : ['upkeep', 'cleanup', 'irrigation', 'lawn', 'wall']).includes(o.job)).slice(0, 4);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`${s.name} in ${c.city}, ${c.region} | ${site.brand.name}`} description={s.short} image={`/photos/${s.image}-800.webp`} schema={[serviceSchema(site, s.name, s.short), crumbs(site, [['Services', '/services/'], [s.name, `/services/${s.slug}/`]]), faqLd]}>
+  <section class="wrap page-top split">
+    <div><nav class="crumb" aria-label="Breadcrumb"><a href="/services/">Services</a></nav><h1>{s.headline}</h1><p class="lede">{s.intro}</p><p class="price-tag">{s.name}. {s.price}.</p><a class="btn" href={est ? '#estimate' : quoteFor(s.job)}>{est ? 'See my range' : 'Get this quoted'}</a></div>
+    <div class="split-pic"><Pic id={s.image} sizes="(min-width: 760px) 50vw, 100vw" priority /></div>
+  </section>
+  {est && <section class="sec stone" id="estimate"><div class="wrap"><div class="head"><h2>Price your upkeep</h2></div><Estimator /></div></section>}
+  <section class:list={['sec', !est && 'stone']}><div class="wrap two top-align">
+    <div><h2>What you get</h2><ul class="inc" style="margin-top:22px">{s.includes.map((i) => <li>{i}</li>)}</ul></div>
+    <div><h2>What moves the price</h2><div class="drv" style="margin-top:28px">{s.drivers.map((d) => <div><h3>{d.title}</h3><p>{d.body}</p></div>)}</div></div>
+  </div></section>
+  <section class:list={['sec', est && 'stone']}><div class="wrap split"><div class="split-pic"><Pic id={s.image2} sizes="(min-width: 760px) 50vw, 100vw" /></div><div><h2>{s.detail.title}</h2><div class="lede" style="margin-top:20px">{s.detail.body.map((b) => <p>{b}</p>)}</div>{yardable && <p style="margin-top:14px"><a class="more" href="/design-your-yard/">Try it in the 3D yard</a></p>}</div></div></section>
+  {job && <section class="sec-tight stone"><div class="wrap split"><div><h2>{job.name}</h2><p class="lede" style="margin-top:16px">{job.summary}</p>{site.demo && <p style="margin-top:14px"><span class="sample">Sample project</span></p>}<p style="margin-top:8px"><a class="more" href={`/our-work/${job.slug}/`}>See this project</a></p></div><div class="split-pic"><Pic id={job.photos.find((id) => id !== s.image && id !== s.image2) ?? job.photos[0]} /></div></div></section>}
+  <section class="sec"><div class="wrap ask"><h2>Questions about this</h2><Faq items={s.faq} /></div></section>
+  <section class="sec-tight stone"><div class="wrap"><h2>Often done at the same time</h2><div class="area-links">{others.map((o) => <a href={`/services/${o.slug}/`}>{o.name}</a>)}</div></div></section>
+  <Closing title={`Ready to talk about ${s.name.toLowerCase()}?`} job={s.job} />
+</Base>

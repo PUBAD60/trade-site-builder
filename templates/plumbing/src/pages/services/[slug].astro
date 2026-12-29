@@ -1,0 +1,50 @@
+---
+import { phone } from '../../content/price';
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Table from '../../components/Table.astro'; import QuotePanel from '../../components/QuotePanel.astro';
+import { details } from '../../content/services'; import { rooms, urgency } from '../../content/finder'; import { jobs } from '../../content/jobs'; import { priceOf, tripFee, hourly, hasFlat, NOT_YET } from '../../content/price'; import { crumbs, serviceSchema } from '@core/lib/schema';
+export const getStaticPaths = () => site.services.filter((s) => details[s.slug]).map((s) => ({ params: { slug: s.slug }, props: { s, d: details[s.slug] } }));
+const { s, d } = Astro.props; const c = site.contact;
+const found = rooms.flatMap((r) => r.symptoms.filter((x) => x.service === s.slug).map((x) => ({ ...x, room: r.name })));
+const related = d.related.map((r) => site.services.find((x) => x.slug === r)).filter((x) => !!x);
+const job = jobs.find((j) => j.service === s.slug && j.photo !== d.hero);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`${d.title} in ${c.city}, ${c.region} | ${site.brand.name}`} description={d.desc} image={`/photos/${d.hero}-1200.webp`} schema={[serviceSchema(site, d.title, d.desc), crumbs(site, [['Home', '/'], ['Services', '/services/'], [s.name, `/services/${s.slug}/`]]), faqLd]}>
+  <section class="sh ice"><div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li aria-current="page">{s.name}</li></ol></nav>
+    <div class="sh-grid"><div class="sh-copy"><h1>{d.title}</h1><p class="lead">{d.intro}</p>
+      <dl class="num"><div><dt>{hasFlat(s.slug) ? 'Typical range' : 'Price'}</dt><dd>{priceOf(s.slug)}</dd></div><div><dt>Trip fee</dt><dd>{tripFee}</dd></div>{!hasFlat(s.slug) && <div><dt>Hourly rate</dt><dd>{hourly}</dd></div>}</dl>
+      <div class="btns"><a class="btn" href="#quote">Get a quote</a><a class="btn line num" href={`tel:${c.tel}`}>Call {phone}</a></div></div>
+      <div class="pic"><Photo photos={photos} id={d.hero} sizes="(max-width:900px) 100vw, 600px" priority /></div></div>
+  </div></section>
+
+  <section class="band"><div class="wrap two"><div><h2>Signs you need this</h2><ul class="ticks" style="margin-top:28px">{d.signs.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="do"><h2>Do this first</h2><ol>{d.first.map((x) => <li>{x}</li>)}</ol>{found.some((f) => f.shutoff) && <a class="more" href="/emergency/#water">How to shut the main</a>}</div></div></section>
+
+  <section class="band ice"><div class="wrap"><div class="head"><h2>{d.extra.title}</h2><p class="lead">{d.extra.intro}</p></div>
+    {d.extra.kind === 'table' ? <Table head={d.extra.head!} rows={d.extra.rows} caption={d.extra.title} /> : d.extra.kind === 'steps' ? <ol class="steps four">{d.extra.rows.map(([t, x]) => <li><div class="t"><h3>{t}</h3><p class="soft">{x}</p></div></li>)}</ol> : <dl class="defs">{d.extra.rows.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>}
+  </div></section>
+
+  <section class="band"><div class="wrap two"><div><h2>How the job goes</h2><ol class="steps" style="margin-top:32px">{d.job.map((x) => <li><div class="t"><h3>{x.t}</h3><p class="soft">{x.d}</p></div></li>)}</ol></div>
+    <div class="side"><div class="pic"><Photo photos={photos} id={d.second} sizes="(max-width:860px) 100vw, 560px" /></div>
+      <h3>{hasFlat(s.slug) ? 'What moves the price in that range' : 'What decides the price'}</h3><ul class="ticks">{d.changes.map((x) => <li>{x}</li>)}</ul>
+      <p class="soft">{hasFlat(s.slug) ? `The range is for normal hours. The ${tripFee} trip fee is separate.` : `${NOT_YET}. You pay the ${tripFee} trip fee for the visit, get the price on paper, and decide.`} <a href="/pricing/">How we charge</a></p></div></div></section>
+
+  {found.length > 0 && <section class="band ice"><div class="wrap two"><div><h2>What people call about</h2><p class="lead" style="margin-top:16px">Tap one for the likely cause and what to do now.</p></div><ul class="calls">{found.map((f) => <li><a href={`/problems/#${f.id}`}><strong>{f.label}</strong><span class="soft">{f.room}. {urgency[f.urgency].label}.</span></a></li>)}</ul></div></section>}
+  {job && <section class="band dark"><div class="wrap two mid"><div class="pic"><Photo photos={photos} id={job.photo} sizes="(max-width:860px) 100vw, 580px" /></div><div class="jobbox"><h2>{job.title}</h2><p class="lead soft">{job.summary}</p><a class="more" href={`/work/${job.slug}/`}>Read about this job</a>{site.demo && <p class="soft">Sample job with a stock photo.</p>}</div></div></section>}
+  <section class="band"><div class="wrap two"><div><h2>Questions</h2>{related.length > 0 && <p class="soft" style="margin-top:18px">Close to this: {related.map((r, i) => <>{i > 0 && ', '}<a href={`/services/${r!.slug}/`}>{r!.name}</a></>)}.</p>}</div><div class="faq">{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div></section>
+  <div data-service-problem={s.problem as string}></div>
+  <QuotePanel title={`Ask about ${s.name.toLowerCase()}`} />
+</Base>
+<style>
+  .sh{padding-block:clamp(20px,2.4vw,32px) clamp(44px,6vw,80px)}.sh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:12px}.sh-copy{display:grid;gap:22px}.sh h1{font-size:clamp(2.2rem,4.3vw,3.7rem)}.sh .pic{aspect-ratio:5/4}
+  .sh dl{margin:0;display:flex;flex-wrap:wrap;gap:14px 40px}.sh dt{color:var(--muted);font-size:1rem}.sh dd{margin:0;font:700 1.55rem/1.2 var(--font-display)}
+  .do{background:var(--dark);color:var(--on-dark);border-radius:var(--r-lg);padding:clamp(26px,3.4vw,48px)}.do h2{font-size:clamp(1.7rem,2.6vw,2.2rem)}.do ol{list-style:decimal;padding-left:1.3em;margin:20px 0 14px;display:grid;gap:12px;font-size:1.1rem}.do li::marker{font-weight:600}.do :focus-visible{outline-color:var(--on-dark)}
+  .four{grid-template-columns:1fr 1fr;gap:32px clamp(28px,5vw,72px)}.defs{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,72px)}.defs div{border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));padding:18px 0 28px}.defs dt{font:700 1.4rem/1.2 var(--font-display)}.defs dd{margin:6px 0 0;color:var(--muted)}
+  .side{display:grid;gap:18px}.side h3{margin-top:12px}.calls a{display:grid;gap:2px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}.calls li:last-child a{border-bottom:1px solid var(--line)}.calls strong{font-size:1.2rem}.calls a:hover strong{text-decoration:underline}.jobbox{display:grid;gap:14px;justify-items:start}
+  @media(max-width:900px){.sh-grid{grid-template-columns:minmax(0,1fr)}.sh .pic{aspect-ratio:3/2}}@media(max-width:700px){.four,.defs{grid-template-columns:1fr}}
+</style>
+<script>
+  const p = document.querySelector<HTMLElement>('[data-service-problem]')!.dataset.serviceProblem!;
+  if (!new URLSearchParams(location.search).has('problem')) addEventListener('DOMContentLoaded', () => { document.dispatchEvent(new CustomEvent('quote:set', { detail: { id: 'problem', value: p } })); });
+</script>

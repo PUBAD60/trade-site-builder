@@ -1,0 +1,11 @@
+---
+/** Lead sites: the work page shows the business's own photos only. */
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import PageHead from '../../components/PageHead.astro'; import Photo from '@core/components/Photo.astro'; import QuotePanel from '../../components/QuotePanel.astro'; import { crumbs } from '@core/lib/schema';
+const work = ((site.extra as any).lead?.work ?? []) as { id: string; title: string; alt: string }[];
+---
+<Base title={`Our work | ${site.brand.name}`} description={`Photos of plumbing work by ${site.brand.name} in and around ${site.contact.city}.`} schema={[crumbs(site, [['Home', '/'], ['Our work', '/work/']])]}>
+  <PageHead title="Our work" lead="Every photo on this page is our own work." />
+  <section class="band"><div class="wrap list">{work.map((w, i) => <figure><div class="pic"><Photo photos={photos} id={w.id} sizes="(max-width:800px) 100vw, 580px" priority={i === 0} /></div><figcaption><strong>{w.title || w.alt}</strong></figcaption></figure>)}</div></section>
+  <QuotePanel title="Got something similar?" />
+</Base>
+<style>.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,3vw,40px)}figure{margin:0;display:grid;gap:12px}.pic{aspect-ratio:4/3}.pic :global(img){width:100%;height:100%;object-fit:cover}figcaption{font-size:1.15rem}</style>

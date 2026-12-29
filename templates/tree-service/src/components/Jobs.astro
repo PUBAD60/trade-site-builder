@@ -1,0 +1,6 @@
+---
+import Pic from './Pic.astro';
+interface Props { jobs: any[]; level?: 'h2' | 'h3' }
+const { jobs, level: H = 'h3' } = Astro.props;
+---
+<div class:list={['jobs', jobs.length === 1 && 'one']}>{jobs.map((j) => <a class="job" href={`/our-work/${j.slug}/`} data-service={j.service}><span class="pic"><Pic id={j.photo} sizes="(max-width:860px) 100vw, 600px" /><span class="tag">Job {j.no}</span></span><span class="txt"><H>{j.title}</H><p class="muted">{j.town}. {j.tree}.</p>{jobs.length === 1 && <p class="lead">{j.problem} {j.result}</p>}</span></a>)}</div>

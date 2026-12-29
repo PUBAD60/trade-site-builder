@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Estimator from '../../components/Estimator.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config'; import { services } from '../../lib';
+const rows = services.filter((s) => !['lawn-garden-upkeep', 'aeration-feeding'].includes(s.slug)), fee = site.extra!.visitFee;
+---
+<Base title={`Landscaping prices in ${site.contact.city} | ${site.brand.name}`} description="An instant range for lawn and garden upkeep, what a design visit costs, and what moves the price of patios, walls and planting.">
+  <div class="wrap page-top"><h1>What it costs, and why</h1><p class="lede">Upkeep gets a range right here. Everything we build gets a fixed written price after a visit, because the ground decides too much of it to guess.</p></div>
+  <section class="wrap" style="padding-bottom:clamp(56px,7vw,100px)"><h2 style="margin-bottom:24px">Upkeep</h2><Estimator /></section>
+  <section class="sec stone"><div class="wrap two top-align"><div><h2>The visit is {fee}</h2><p class="lede" style="margin-top:18px">That covers measuring, levels and an hour of our time in your yard. If you go ahead, it comes off the job.{site.demo && ' This is a sample fee.'}</p></div><ul class="inc"><li>You get a written scope, line by line</li><li>The price on the scope is the price of that scope</li><li>Any change is written down and approved by you first</li><li>Cleanups and small repairs can often be priced from photos, with no visit fee</li></ul></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>What moves the price of a project</h2></div><table class="table"><thead><tr><th scope="col">Job</th><th scope="col">What costs more</th><th scope="col">How it is priced</th></tr></thead><tbody>{rows.map((s) => <tr><th scope="row"><a href={`/services/${s.slug}/`}>{s.name}</a></th><td>{s.drivers[0].body} {s.drivers[1].body}</td><td>{s.price}</td></tr>)}</tbody></table></div></section>
+  <Closing title="Want a real number for your yard?" />
+</Base>

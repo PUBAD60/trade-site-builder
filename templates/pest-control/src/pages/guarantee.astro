@@ -1,0 +1,20 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+const p = site.extra!.plans;
+---
+<Base title="Our guarantee in plain English" description={`If pests come back between visits, we return within ${p.responseTime} at no charge. What is covered, what is not, and how to use it.`}>
+  <div class="wrap"><Crumbs items={[]} here="Guarantee" /></div>
+  <section class="head has-photo"><div class="wrap"><div class="head-grid"><div class="head-in"><h1>If they come back, so do we</h1><p class="lead">You are on a plan and the same pest shows up between visits. Call us. We return within {p.responseTime} and treat again. You pay nothing for that visit.</p></div><Photo photos={photos} id="porch" sizes="(min-width: 900px) 42vw, 100vw" priority class="head-photo" /></div></div></section>
+  <section class="sec is-tint"><div class="wrap"><div class="sec-head"><h2>What you get for each kind of job</h2></div>
+    <table class="tbl"><thead><tr><th scope="col">Job</th><th scope="col">If it comes back</th><th scope="col">For how long</th></tr></thead><tbody>
+      <tr><th scope="row">Any plan</th><td data-l="If it returns">Free return visit within {p.responseTime}</td><td data-l="How long">As long as you are on the plan</td></tr>
+      <tr><th scope="row">One-time visit</th><td data-l="If it returns">One free return for the same pest</td><td data-l="How long">{p.returnWindow}</td></tr>
+      <tr><th scope="row">Bed bugs</th><td data-l="If it returns">Two follow-up visits are included. A third is free if we still find live bugs</td><td data-l="How long">60 days from the last visit</td></tr>
+      <tr><th scope="row">Rodent closing up</th><td data-l="If it returns">We reopen and repair any gap we closed</td><td data-l="How long">12 months</td></tr>
+      <tr><th scope="row">Termites</th><td data-l="If it returns">Free retreatment while the yearly check is kept up</td><td data-l="How long">Written on your agreement</td></tr>
+    </tbody></table></div></section>
+  <section class="sec"><div class="wrap dodont"><div><h2>What it does not cover</h2><ul class="crosses"><li><span>Damage the pest has already done, including wood and wiring</span></li><li><span>A different pest from the one we treated on a one-time visit</span></li><li><span>New gaps opened by construction or storms</span></li><li><span>Rooms that were not cleared, so we could not treat them</span></li></ul></div>
+    <div><h2>How to use it</h2><ol class="steps two"><li><h3>Call, text or email</h3><p>Say what you saw and where. A photo helps.</p></li><li><h3>Pick a time</h3><p>Within {p.responseTime}, during business hours.</p></li><li><h3>We treat again</h3><p>And look for the reason it came back.</p></li></ol></div></div></section>
+  <section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>Changed your mind at the door?</h2></div><div class="ready"><p class="lead">If you sign up at home for $25 or more, federal rules usually give you three business days to cancel for a full refund. We leave the cancellation form with you.</p><p><a class="link" href="https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help" rel="noopener">Read the FTC page on the Cooling-Off Rule</a></p></div></div></section>
+  <Cta title="Already a customer?" body="Tell us what came back. You do not need to fill in a form if you would rather call." label="Tell us what came back" href="/quote/?notes=Return+visit%3A+" />
+</Base>

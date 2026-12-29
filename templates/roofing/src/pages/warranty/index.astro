@@ -1,0 +1,12 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Band from '../../components/Band.astro';
+const w = site.extra!.warranties;
+---
+<Base title="Roof warranty: ours and the manufacturer’s" description="What the shingle manufacturer covers, what our workmanship warranty covers, and what neither one does." crumbs={[['Warranty', '/warranty/']]}>
+  <Title title="Two warranties. Here is which one you need." lede={`One covers the product and one covers the people who installed it.${site.trust.warranty ? ` Ours is a ${site.trust.warranty}, in writing.` : ''}`} />
+  <section class="wrap end"><div class="cols">{[w.ours, w.maker].map((x: any) => <div><h2>{x.title}</h2><ul class="ticks">{x.points.map((p: string) => <li>{p}</li>)}</ul><p class="muted">{x.not}</p></div>)}</div></section>
+  <section class="sec sec-tint"><div class="wrap two two-57"><h2>If it leaks</h2><div class="stack"><p class="lede">Call {site.contact.phone}. We come and look first, and sort out whose warranty it is second.</p><p>If it is our work, we fix it at no charge. If the shingle failed, we help you with the photos and paperwork the manufacturer asks for. If it was a storm or a fallen limb, we tell you that and quote the repair.</p><p>Keep three papers together: your quote, the warranty certificate and the product registration. We email you all three after the final walk.</p></div></div></section>
+  <Band />
+</Base>
+<style>.end{padding-bottom:var(--sec)}.cols{display:grid;border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg)}.cols>div{padding:clamp(22px,3.4vw,48px)}.cols h2{font-size:clamp(1.5rem,1.3rem + 1vw,2.1rem);margin-bottom:16px}.cols p{margin-top:18px}.cols>div+div{border-top:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}@media (min-width:800px){.cols{grid-template-columns:1fr 1fr}.cols>div+div{border-top:0;border-left:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg))}}</style>

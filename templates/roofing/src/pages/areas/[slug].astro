@@ -1,0 +1,14 @@
+---
+import site from '../../../site.config';
+import Base from '../../layouts/Base.astro'; import Title from '../../components/Title.astro'; import Pic from '../../components/Pic.astro'; import Band from '../../components/Band.astro';
+import { areaText } from '../../data/areas';
+export const getStaticPaths = () => site.areas.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props, t = areaText[a.slug], p = (site.extra!.projects as any[]).find((x) => x.area === a.slug);
+---
+<Base title={`Roofing in ${a.name}, ${site.contact.region}`} description={`${a.note} Repairs and new roofs in ${a.name} from ${site.brand.name}.`} crumbs={[['Service areas', '/areas/'], [a.name, `/areas/${a.slug}/`]]}>
+  <Title title={`Roofing in ${a.name}`} lede={a.note ?? ''}><p class="small muted zips num">ZIP codes {a.zips.join(', ')}</p></Title>
+  {t && <section class="wrap two two-57 body"><div class="stack">{t.p.map((x) => <p class="lede">{x}</p>)}</div><div><h2>What we check here</h2><dl class="rows">{t.watch.map(([k, v]) => <div><dt><b>{k}</b></dt><dd class="muted">{v}</dd></div>)}</dl></div></section>}
+  {p && <section class="sec sec-tint"><div class="wrap two two-75"><Pic id={p.photo} sizes="(min-width:900px) 56vw, 100vw" /><div class="stack mid"><h2>A roof we did here</h2><p>{p.reason} {p.found}</p><p class="muted">{p.material}, {p.squares} squares.</p>{site.demo && <p class="small muted">Sample project.</p>}<p><a class="go" href={`/projects/${p.slug}/`}>See the project</a></p></div></div></section>}
+  <Band title={`Need a roofer in ${a.name}?`} />
+</Base>
+<style>.zips{margin-top:14px}.body{padding-bottom:var(--sec)}h2{margin-bottom:18px}dl div{padding:15px 0}.mid{align-self:center}</style>

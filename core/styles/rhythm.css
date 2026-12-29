@@ -1,0 +1,15 @@
+/* Home page: light sections below the hero take turns between white and the tint, so two neighbours never run together,
+   even when a lead has no photos or reviews and a section drops out. Dark sections keep their own color.
+   Inside a tinted section, --surface turns white, so cards and fields still stand out. */
+:root{--rhy-tint:var(--surface);--rhy-base:var(--bg)}
+main:has(>.op,>.hero)>:nth-child(odd of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){background:var(--rhy-base);--surface:var(--rhy-tint)}
+main:has(>.op,>.hero)>:nth-child(even of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){background:var(--rhy-tint);--surface:var(--rhy-base)}
+main:has(>.op,>.hero)>.hw:not(.op,.op-facts,.hero,.facts){box-shadow:0 0 0 100vmax var(--rhy-base);clip-path:inset(0 -100vmax)}
+main:has(>.op,>.hero)>.hw:nth-child(even of :not(.op,.op-facts,.hero,.facts,script,style)){box-shadow:0 0 0 100vmax var(--rhy-tint)}
+/* Every section keeps its own room, also where a template used to join two of one color. */
+main:has(>.op,>.hero)>section:nth-child(n of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){padding-block:clamp(60px,7vw,104px)!important}
+/* White cards on the tint hold tinted rows; question rows show on white and on tint. */
+main .half,main .card{--surface:var(--rhy-tint)}
+main:has(>.hero)>section .faq-item{background:var(--surface)!important}
+/* The section has the room already, so a padded wrapper inside it must not add the same again. */
+main:has(>.op)>.htint>.hs.hw,main:has(>.op)>.hrev>.hs.hw{padding-block:0}

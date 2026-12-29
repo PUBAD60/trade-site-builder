@@ -1,0 +1,52 @@
+---
+import Burger from '@core/components/Burger.astro';
+import '../styles/site.css';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro';
+import QuotePop from '@core/components/QuotePop.astro'; import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro';
+import Brand from '@core/components/Brand.astro';
+interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean; bar?: boolean }
+const { title, description, schema, image = '/photos/hero-1200.webp', noindex, bar = true } = Astro.props;
+const c = site.contact, path = Astro.url.pathname, year = new Date().getFullYear();
+const on = (h: string) => (path.startsWith(h) ? 'page' : undefined);
+const licenses = (site.trust.licences ?? []).filter((l) => l.number);
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={title} description={description} schema={schema} image={image} noindex={noindex} /></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <Brand site={site} />
+      <nav class="top-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} class="top-link" aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <div class="hdr-end"><a class="top-tel" href={`tel:${c.tel}`}>{c.phone}</a>
+      <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
+      <details class="menu">
+        <summary class="nav-tgl" aria-label="Menu"><Burger /></summary>
+        <nav aria-label="Mobile">{site.nav.map((n) => <a href={n.href} class="menu-link" aria-current={on(n.href)}>{n.label}</a>)}<a class="menu-link" href="/areas/">Service areas</a><a class="menu-link" href="/faq/">Questions</a><a class="menu-link" href={`tel:${c.tel}`}>Call {c.phone}</a></nav>
+      </details>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-lead"><Brand site={site} onDark /><p>Garden design, building and upkeep in {c.city} and nearby.</p><p><a class="foot-tel" href={`tel:${c.tel}`}>{c.phone}</a></p><p><a href={`mailto:${c.email}`}>{c.email}</a></p>
+        {c.hours.map((h) => <p class="foot-hours">{h.days}, {h.time}</p>)}
+        {licenses.map((l) => <p class="foot-hours">{l.label} {l.number}</p>)}
+      </div>
+      <nav aria-label="Services"><h2>Services</h2>{site.services.map((s) => <a class="foot-link" href={`/services/${s.slug}/`}>{s.name}</a>)}</nav>
+      <nav aria-label="Areas"><h2>Areas</h2>{site.areas.map((a) => <a class="foot-link" href={`/areas/${a.slug}/`}>{a.name}</a>)}</nav>
+      <nav aria-label="More"><h2>More</h2><a class="foot-link" href="/design-your-yard/">Design your yard</a><a class="foot-link" href="/our-work/">Our work</a><a class="foot-link" href="/pricing/">Prices</a><a class="foot-link" href="/about/">About</a><a class="foot-link" href="/reviews/">Reviews</a><a class="foot-link" href="/faq/">Questions</a></nav>
+    </div>
+    <div class="wrap foot-base"><p>© {year} {site.brand.name}</p><p><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>{site.demo && <p class="foot-demo">Sample site. The business, reviews, projects and prices are examples.</p>}</div>
+  </footer>
+  {bar && <><PhoneBar site={site} /><Chat site={site} /></>}
+  <QuotePop />
+  <script>
+    const m = document.querySelector<HTMLDetailsElement>('.menu');
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.open) { m.open = false; m.querySelector('summary')!.focus(); } });
+    document.addEventListener('click', (e) => { if (m?.open && !m.contains(e.target as Node)) m.open = false; });
+  </script>
+</body>
+</html>

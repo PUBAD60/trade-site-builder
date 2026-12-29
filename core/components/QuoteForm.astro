@@ -1,0 +1,54 @@
+---
+/** Tap-first quote form. One question per step with JS, one plain long form without it.
+ *  Look: core/styles/form.css, coloured by the site theme.
+ *  Fires `quote:change` {id, value, answers} and `quote:step` {id} on document; listens for `quote:set` {id, value}. */
+import type { SiteConfig } from '../lib/config';
+import '../styles/form.css';
+/** choiceNext adds a Continue button to single-choice questions, for keyboard users and pre-filled answers. */
+/** For a home hero, where the first tap happens right on the page:
+ *  hero    hides the counter until the first tap, and makes a pick-many first question move on with one tap
+ *  order   step ids to ask first
+ *  show    options of the first question to show; the rest wait behind "Something else"
+ *  labels  shorter wording for those options
+ *  media   small icon or drawing per option (HTML)
+ *  ask     shorter wording for the first question */
+interface Props { site: SiteConfig; id?: string; choiceNext?: boolean; hero?: boolean; order?: string[]; show?: string[]; labels?: Record<string, string>; media?: Record<string, string>; ask?: string; more?: string }
+const { site, id = 'quote', choiceNext = false, hero = false, order = [], show, labels = {}, media = {}, ask, more = 'Something else' } = Astro.props;
+const all = site.quote.steps, front = order.map((o) => { const s = all.find((x) => x.id === o); if (!s) throw new Error(`QuoteForm: no step "${o}"`); return s; });
+const q = { ...site.quote, steps: [...front, ...all.filter((s) => !order.includes(s.id))] };
+if (hero && show) { const f = q.steps[0], picks = show.map((v) => { const o = f.options!.find((x) => x.value === v); if (!o) throw new Error(`QuoteForm: no "${v}" in "${f.id}"`); return o; }); q.steps[0] = { ...f, question: ask ?? f.question, hint: undefined, options: [...picks, ...f.options!.filter((o) => !show.includes(o.value))] }; }
+const rest = (i: number, n: number) => !!(hero && show && i === 0 && n >= show.length);
+---
+<form class:list={['qf', hero && 'qf-hero']} id={id} data-quote data-at="0" data-demo={q.endpoint ? undefined : ''} action={q.endpoint || undefined} method="post" enctype="multipart/form-data">
+  <div class="qf-top" data-top hidden><button type="button" class="qf-back" data-back>Back</button><p class="qf-count" data-count aria-live="polite"></p><progress class="qf-bar" data-bar max="100" value="0" aria-label="Quote progress"></progress></div>
+  {q.steps.map((s, i) => (
+    <fieldset class={`qf-step qf-${s.type}`} data-step={s.id} data-type={s.type} data-tap={hero && i === 0 ? '' : undefined} data-optional={s.optional ? '' : undefined} data-showif={s.showIf ? JSON.stringify(s.showIf) : undefined}>
+      <legend tabindex="-1">{s.question}</legend>
+      {s.hint && <p class="qf-hint">{s.hint}</p>}
+      {(s.type === 'choice' || s.type === 'multi') && <div class="qf-options">{s.options!.map((o, n) => (
+        <label class:list={['qf-option', rest(i, n) && 'qf-rest']}><input type={s.type === 'multi' ? 'checkbox' : 'radio'} name={s.id} value={o.value} data-stop={o.stop ? JSON.stringify(o.stop) : undefined} />{hero && i === 0 && media[o.value] && <span class="qf-media" aria-hidden="true" set:html={media[o.value]} />}{o.image && !(hero && i === 0) && <img src={o.image} alt="" loading="lazy" width="160" height="120" />}<span class="qf-label">{hero && i === 0 && labels[o.value] || o.label}{o.hint && !(hero && i === 0) && <small>{o.hint}</small>}</span></label>
+      ))}{hero && i === 0 && show && show.length < s.options!.length && <button type="button" class="qf-option qf-more" data-more>{media.other && <span class="qf-media" aria-hidden="true" set:html={media.other} />}<span class="qf-label">{more}</span></button>}</div>}
+      {s.type === 'text' && <input class="qf-input" name={s.id} aria-label={s.question} />}
+      {s.type === 'longtext' && <textarea class="qf-input" name={s.id} rows="4" aria-label={s.question}></textarea>}
+      {s.type === 'zip' && (site.contact.tel.startsWith('+44') ? <input class="qf-input" name={s.id} data-uk autocomplete="postal-code" autocapitalize="characters" maxlength="8" placeholder="Postcode" aria-label={s.question} /> : <input class="qf-input" name={s.id} inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="5-digit ZIP" aria-label={s.question} />)}
+      {s.type === 'photo' && <input class="qf-file" type="file" name={s.id} accept="image/*" multiple aria-label={s.question} />}
+      {s.type === 'contact' && <div class="qf-contact">
+        <label>Name<input class="qf-input" name="name" autocomplete="name" required /></label>
+        <label>Phone<input class="qf-input" name="phone" type="tel" autocomplete="tel" required /></label>
+        <label>Email <small>(optional)</small><input class="qf-input" name="email" type="email" autocomplete="email" /></label>
+        {q.smsConsent && <label class="qf-consent"><input type="checkbox" name="sms_consent" value="yes" /><span>{q.smsConsent}</span></label>}
+      </div>}
+      <p class="qf-error" data-error role="alert" hidden></p>
+      {!(hero && i === 0) && (s.type !== 'choice' || choiceNext) && s.type !== 'contact' && <button type="button" class="qf-next" data-next hidden>{s.optional ? 'Skip' : 'Continue'}</button>}
+    </fieldset>
+  ))}
+  <p class="qf-trap" aria-hidden="true"><label>Leave empty<input name="company_site" tabindex="-1" autocomplete="off" /></label></p>
+  <button type="submit" class="qf-submit" data-submit>{q.submitLabel}</button>
+  <div class="qf-stop" data-stopbox tabindex="-1" role="alert" hidden></div>
+  <div class="qf-done" data-done tabindex="-1" hidden><h3>{q.success.title}</h3><p>{q.success.body}</p>{!q.endpoint && <p class="qf-demo">Demo form: nothing was sent.</p>}</div>
+</form>
+<style is:global>
+  .qf fieldset{border:0;margin:0;padding:0;min-width:0}.qf legend{padding:0}.qf legend:focus,.qf-stop:focus,.qf-done:focus{outline:none}
+  .qf [hidden]{display:none!important}.qf-trap{position:absolute;left:-9999px}.qf-option,.qf-next,.qf-back,.qf-submit,.qf-input{min-height:44px}.qf-input{font-size:max(16px,1rem);width:100%}
+</style>
+<script>import '../client/quote.ts';</script>

@@ -1,0 +1,266 @@
+{
+  "hero": {
+    "src": "https://images.unsplash.com/photo-1469730268873-dc89e712948a",
+    "page": "https://unsplash.com/photos/9hCoIC4qkRc",
+    "author": "@steinart",
+    "alt": "White lap-sided house with slate window casings and flowers on the sills",
+    "max": 2000
+  },
+  "farmhouse": {
+    "src": "https://images.unsplash.com/photo-1782852634404-972610f87807",
+    "page": "https://unsplash.com/photos/iAnpbETyLO0",
+    "author": "@rstar50",
+    "alt": "White farmhouse with dark shutters and double-hung windows",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "bluehouse": {
+    "src": "https://images.unsplash.com/photo-1787094410381-733537cad4a7",
+    "page": "https://unsplash.com/photos/vbuR2ahidq0",
+    "author": "@rstar50",
+    "alt": "Blue-gray two-story house with white double-hung windows and a yellow front door",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "greyhouse": {
+    "src": "https://images.unsplash.com/photo-1784932328897-ba9e9df97a93",
+    "page": "https://unsplash.com/photos/CO052Aw0Z54",
+    "author": "@willhaddock",
+    "alt": "Gray lap-sided house with tall dark-framed casement windows and white trim",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "porchhouse": {
+    "src": "https://images.unsplash.com/photo-1779588000947-d1fe6adab784",
+    "page": "https://unsplash.com/photos/LUdiEvMAyQ8",
+    "author": "@rstar50",
+    "alt": "Dark cottage with a timber porch and white-framed front windows",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "sidinghouse": {
+    "src": "https://images.unsplash.com/photo-1787094523866-2556cb09110f",
+    "page": "https://unsplash.com/photos/KP6jM2TUz1g",
+    "author": "@rstar50",
+    "alt": "Tan two-story house with a front porch and shuttered windows",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "twowalls": {
+    "src": "https://images.unsplash.com/photo-1727449220231-165d58d529c6",
+    "page": "https://unsplash.com/photos/--VYqNpE-Ro",
+    "author": "@ele1010",
+    "alt": "A tall double-hung window on red siding beside a wide gridded window on green siding",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "livingroom": {
+    "src": "https://images.unsplash.com/photo-1713283391486-b92cda2562e8",
+    "page": "https://unsplash.com/photos/nL2CbhdingE",
+    "author": "@claybanks",
+    "alt": "Living room with two picture windows and a black glazed door standing open to the woods",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "livingpair": {
+    "src": "https://images.unsplash.com/photo-1721932423849-e9033192b190",
+    "page": "https://unsplash.com/photos/7pvC_d2iXSE",
+    "author": "@claybanks",
+    "alt": "Living room with a pair of black-framed windows looking onto a green bank",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "picturewall": {
+    "src": "https://images.unsplash.com/photo-1758315417336-38777d626815",
+    "page": "https://unsplash.com/photos/0zSTCagno1I",
+    "author": "@francotheshooter",
+    "alt": "Wide picture window between two casement windows above a white sofa, with evergreens outside",
+    "ratio": "3:2",
+    "max": 2400
+  },
+  "talllight": {
+    "src": "https://images.unsplash.com/photo-1775359924001-9cf0e5d3adf5",
+    "page": "https://unsplash.com/photos/olbACVWiIgo",
+    "author": "@francotheshooter",
+    "alt": "Tall white-framed windows filling a wall, with snow and pines outside",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "bigroom": {
+    "src": "https://images.unsplash.com/photo-1771371097061-3befd4b71b59",
+    "page": "https://unsplash.com/photos/yQvGZRrnk30",
+    "author": "@goodlifeconstruction",
+    "alt": "White living room with black-framed windows on two walls",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "kitchenblack": {
+    "src": "https://images.unsplash.com/photo-1771372343841-d7d1b58391a0",
+    "page": "https://unsplash.com/photos/J9o4fBedgqY",
+    "author": "@goodlifeconstruction",
+    "alt": "Black three-part window above a white kitchen counter",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "kitchenhung": {
+    "src": "https://images.unsplash.com/photo-1634672050277-16639332c727",
+    "page": "https://unsplash.com/photos/KMcOLSZuTe0",
+    "author": "@greg_rosenke",
+    "alt": "Pair of white double-hung windows over a kitchen sink with fall trees outside",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "kitchenblue": {
+    "src": "https://images.unsplash.com/photo-1755272853203-1469840c4c60",
+    "page": "https://unsplash.com/photos/IIy2d0-0Ueg",
+    "author": "@claybanks",
+    "alt": "Double-hung window above a farmhouse sink in a blue kitchen",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "casementsink": {
+    "src": "https://images.unsplash.com/photo-1791500743580-ec8028fea090",
+    "page": "https://unsplash.com/photos/BKhCfWgiecQ",
+    "author": "@suchasthis",
+    "alt": "Pair of white casement windows with grids above a kitchen sink",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "kitchenwide": {
+    "src": "https://images.unsplash.com/photo-1665507279636-0b268fb3f6ca",
+    "page": "https://unsplash.com/photos/BmqCwvRKAks",
+    "author": "@zacgudakov",
+    "alt": "Wide, low window running above a kitchen counter",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "windowseat": {
+    "src": "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5",
+    "page": "https://unsplash.com/photos/Fd9tUmRBJzk",
+    "author": "@robwingate",
+    "alt": "Window seat with cushions under a three-part gridded window",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "seatdetail": {
+    "src": "https://images.unsplash.com/photo-1776482128072-898fb8a242bd",
+    "page": "https://unsplash.com/photos/o9Xg8jqIQ8k",
+    "author": "@francotheshooter",
+    "alt": "Cushions on a built-in window seat below a white-framed window",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "patiowood": {
+    "src": "https://images.unsplash.com/photo-1774199679021-db3b421867c3",
+    "page": "https://unsplash.com/photos/A9DmoCgM5iw",
+    "author": "@claybanks",
+    "alt": "Wood-framed sliding glass doors across a living room, with bare trees outside",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "patioblack": {
+    "src": "https://images.unsplash.com/photo-1777997992181-babb8f4b5480",
+    "page": "https://unsplash.com/photos/LCzQE5dOGrk",
+    "author": "@___atmos",
+    "alt": "Wide black sliding patio door open to a dining room",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "entrywood": {
+    "src": "https://images.unsplash.com/photo-1771366260867-7e07094579d7",
+    "page": "https://unsplash.com/photos/MUiv6OcHoto",
+    "author": "@goodlifeconstruction",
+    "alt": "Covered entry with a wood front door and black-framed windows",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "entryglass": {
+    "src": "https://images.unsplash.com/photo-1668911494256-becf9fea265b",
+    "page": "https://unsplash.com/photos/y8pxowXGKTE",
+    "author": "@3dottawa",
+    "alt": "Wood entry door beside large glass panels and stone steps",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "entrybrick": {
+    "src": "https://images.unsplash.com/photo-1607900840367-a83dcd63296d",
+    "page": "https://unsplash.com/photos/fHYztTcPZvU",
+    "author": "@sonance",
+    "alt": "Pale gray entry door centered in a brick house between tall sash windows",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "install": {
+    "src": "https://images.unsplash.com/photo-1751486403820-7cf45ebec080",
+    "page": "https://unsplash.com/photos/E8fXT092H5o",
+    "author": "@fabiankleiser",
+    "alt": "New window units set in an opening with sealing tape still showing around the frame",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "tools": {
+    "src": "https://images.unsplash.com/photo-1783587616528-a37972228563",
+    "page": "https://unsplash.com/photos/1j0NFW5fZUI",
+    "author": "@anniespratt",
+    "alt": "Hammer and hand tools resting on the sill of an old wooden window during repair",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "oldpaint": {
+    "src": "https://images.unsplash.com/photo-1641035856054-55ee7bf8b02a",
+    "page": "https://unsplash.com/photos/awFiJ8yQLSQ",
+    "author": "@nickruss",
+    "alt": "Old painted window with worn wood and small panes",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "moisture": {
+    "src": "https://images.unsplash.com/photo-1515764371993-7995b2dba0b9",
+    "page": "https://unsplash.com/photos/9EyiD1RRYRs",
+    "author": "@ozgut",
+    "alt": "Condensation on the panes of an old window",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "nightcorner": {
+    "src": "https://images.unsplash.com/photo-1574302637472-77aeb6de1711",
+    "page": "https://unsplash.com/photos/xktaUxeTocM",
+    "author": "@dotnny",
+    "alt": "Pair of white double-hung windows at the corner of a sided house at dusk",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "skyline": {
+    "src": "https://images.unsplash.com/photo-1627855723219-86dc031bf092",
+    "page": "https://unsplash.com/photos/qDOF_Xh-2no",
+    "author": "@sratnam",
+    "alt": "Minneapolis skyline seen over neighborhood rooftops",
+    "ratio": "16:9",
+    "max": 1600
+  },
+  "oldhouse": {
+    "src": "https://images.unsplash.com/photo-1776392938665-3440d9a6155c",
+    "page": "https://unsplash.com/photos/GS1Oo-alvOw",
+    "author": "@cbischoff",
+    "alt": "Weathered house with old double-hung windows and vines",
+    "ratio": "3:2",
+    "max": 1600
+  },
+  "herophone": {
+    "src": "https://images.unsplash.com/photo-1469730268873-dc89e712948a",
+    "page": "https://unsplash.com/photos/9hCoIC4qkRc",
+    "author": "@steinart",
+    "alt": "White lap-sided house with slate window casings and flowers on the sills",
+    "max": 1200,
+    "ratio": "5:2",
+    "focus": "right"
+  },
+  "greatroom": {
+    "src": "https://images.unsplash.com/photo-1713365860516-256d20dbb7e0",
+    "page": "https://unsplash.com/photos/NFz1Up96P8E",
+    "author": "@claybanks",
+    "alt": "White room with tall black-framed windows and glass doors under a pitched ceiling, a wood stove beside them",
+    "ratio": "3:2",
+    "max": 2400
+  }
+}

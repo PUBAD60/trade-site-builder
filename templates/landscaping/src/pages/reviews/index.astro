@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'; import Quotes from '../../components/Quotes.astro'; import Closing from '../../components/Closing.astro'; import site from '../../../site.config';
+---
+<Base title={`Reviews | ${site.brand.name}`} description={`What customers in and around ${site.contact.city} say about working with ${site.brand.name}.`}>
+  <div class="wrap page-top"><h1>In customers’ words</h1>{site.demo ? <p class="lede">These are sample reviews that show how the page looks. They are replaced with real ones, each linked to where it was posted, before the site goes live.</p> : <p class="lede">Every review links to where it was posted, so you can check it.</p>}</div>
+  <section class="wrap" style="padding-bottom:clamp(64px,8vw,112px)"><Quotes items={site.reviews} /></section>
+  <Closing />
+</Base>

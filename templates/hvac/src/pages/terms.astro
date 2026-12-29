@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; const n = site.brand.name, t = site.trust;
+---
+<Base title={`Terms | ${n}`} description={`Terms for using this website and booking work with ${n}.`} trail={[['Terms', '/terms/']]}>
+  <section class="wrap pagehead"><h1>Terms</h1><p class="lead">Draft wording for the owner’s lawyer to check before launch.</p>
+  <div class="prose" style="margin-top:40px"><h2>Prices on this site</h2><p>Every range here is a guide. The price you pay is the one on the written quote you sign. Quotes are good for 30 days unless they say otherwise.</p><h2>The 3D house and price tools</h2><p>They explain how systems work and what they usually cost. They are not a diagnosis, a load calculation or an offer.</p><h2>Visits</h2><p>The visit fee covers travel and finding the fault. If we do the repair, we take it off the bill as shown on the pricing page.</p>{t.warranty && <><h2>Warranty</h2><p>{t.warranty} The full terms are on your invoice.</p></>}<h2>Safety</h2><p>This website is not an emergency service. If you smell gas or a carbon monoxide alarm sounds, leave the house and call 911 or your gas utility.</p><h2>Financing</h2><p>Credit is provided by the lender and not by {n}. The lender’s agreement sets the terms.</p></div></section>
+</Base>

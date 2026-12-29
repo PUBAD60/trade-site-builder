@@ -1,0 +1,9 @@
+---
+import site from '../../../site.config'; import photos from '../../photos.manifest.json'; import Base from '../../layouts/Base.astro'; import Photo from '@core/components/Photo.astro'; import Close from '../../components/Close.astro'; import { projects } from '../../content/projects';
+---
+<Base title={`Our work | ${site.brand.name}`} description={`Heating and cooling jobs around ${site.contact.city}: what was wrong, the options, what we did and the price band.`} trail={[['Our work', '/work/']]}>
+  <section class="wrap pagehead"><h1>What was wrong, and what we did about it.</h1><p class="lead">Every job lists the options we gave, including the ones the owner turned down.</p>{site.demo && <p class="small muted" style="margin-top:14px">Sample jobs with stock photos of similar work.</p>}</section>
+  <div class="wrap list">{projects.map((p) => <article><a class="pic" href={`/work/${p.slug}/`} tabindex="-1" aria-hidden="true"><Photo photos={photos} id={p.photo} sizes="(max-width:860px) 100vw, 55vw" /></a><div><h2><a href={`/work/${p.slug}/`}>{p.title}</a></h2><p class="lead">{p.summary}</p><dl>{p.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></article>)}</div>
+  <Close title="Got one like these?" text="Tell us the symptom and the age of the system." />
+</Base>
+<style>.list{padding-bottom:0;display:grid;gap:clamp(48px,6vw,96px)}article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}.pic{aspect-ratio:3/2;display:block}h2{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);margin-bottom:12px}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-thickness:3px}dl{margin-top:22px}dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}dt{color:var(--muted)}dd{font-weight:600;text-align:right}@media (max-width:860px){article{grid-template-columns:minmax(0,1fr)}}</style>

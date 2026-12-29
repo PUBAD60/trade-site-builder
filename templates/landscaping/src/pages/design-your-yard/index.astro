@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Yard from '../../components/Yard.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+import site from '../../../site.config';
+---
+<Base title={`Design your yard in 3D | ${site.brand.name}`} description="Choose a patio, planting, trees and lighting in 3D, see them by day and at dusk, and send the scope list with your quote request.">
+  <section class="wrap" style="padding-bottom:clamp(56px,7vw,100px)"><div class="page-top"><h1>Design your yard</h1><p class="lede">Start from one of three yards and change what you like. It is a sample yard, not a survey of yours, so treat it as a way to show us your taste.</p></div><Yard heading="h2" /></section>
+  <section class="sec stone"><div class="wrap split"><div><h2>What happens to your list</h2><p class="lede" style="margin-top:18px">It goes into the quote form in plain words. You can edit it before you send it. At the visit we measure the real yard, tell you what fits, and turn the list into a written scope with a fixed price.</p><p style="margin-top:16px"><a class="more" href="/pricing/">How we price projects</a></p></div><div class="split-pic"><Pic id="plan2" /></div></div></section>
+  <Closing title="Would you sooner just talk it through?" text="Call us with a rough idea. That is enough to book a visit." />
+</Base>

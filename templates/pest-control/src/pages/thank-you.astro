@@ -1,0 +1,7 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Crumbs from '../components/Crumbs.astro'; import Cta from '../components/Cta.astro'; import Faq from '../components/Faq.astro'; import Photo from '@core/components/Photo.astro'; import photos from '../photos.manifest.json'; import { t, tel, service } from '../lib/text'; import { crumbs, serviceSchema } from '@core/lib/schema';
+---
+<Base title="Request received" description="What happens next, and what to do until we arrive." noindex>
+  <section class="head" style="padding-top:clamp(48px,7vw,96px)"><div class="wrap"><div class="head-in"><h1>Got it. We will call you.</h1><p class="lead">We answer during business hours, usually within a couple of hours. If it cannot wait, call <a class="nowrap" href={tel}>{site.contact.phone}</a>.</p>{!site.quote.endpoint && <p class="fine"><b>Demo form:</b> nothing was sent.</p>}</div></div></section>
+  <section class="sec is-tint"><div class="wrap split"><div class="split-head"><h2>Until we get there</h2><p><a class="link" href="/prepare/">Full preparation list</a></p></div><ol class="steps"><li><h3>Take a photo</h3><p>From where you are. No need to get close.</p></li><li><h3>Leave the evidence</h3><p>Droppings, wings and tubes tell us a lot. If you must clean, photograph first.</p></li><li><h3>Do not spray</h3><p>It scatters them and hides the trail we need.</p></li><li><h3>Clear the way</h3><p>Under sinks, by the attic access and along the outside wall.</p></li></ol></div></section>
+</Base>

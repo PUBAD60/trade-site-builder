@@ -1,0 +1,6 @@
+---
+import Pic from './Pic.astro';
+interface Props { title: string; lede: string; photo?: string }
+const { title, lede, photo } = Astro.props;
+---
+<section class="title"><div class:list={['wrap', photo && 'title-grid']}><div><h1>{title}</h1><p class="lede">{lede}</p><slot /></div>{photo && <Pic id={photo} priority sizes="(min-width:1300px) 510px, (min-width:900px) 40vw, 100vw" />}</div></section>

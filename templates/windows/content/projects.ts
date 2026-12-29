@@ -1,0 +1,23 @@
+/** Sample jobs with stock photos. Replace each with your own job and your own photos. */
+export const projects = [
+  { slug: 'nine-double-hungs-front-porch', name: 'Nine double-hungs behind a front porch', place: 'Longfellow, Minneapolis', photo: 'bluehouse', more: ['nightcorner', 'kitchenblue'], count: '9 windows', style: 'double-hung', material: 'Vinyl, white both sides', install: 'Insert, two full-frame', days: '2 days on site',
+    brief: 'The front rooms were cold by the glass and two sashes would only stay up with a stick under them.',
+    found: 'Seven frames were dry and square. Two on the porch side had soft sills where water had sat for years.',
+    did: 'Seven inserts kept the old inside trim. The two soft openings came out to the studs, got a new sill, flashing and trim, and were painted to match.',
+    note: 'The two full-frame openings were priced on the quote as a separate line, so the owner could see what the rot cost.' },
+  { slug: 'dark-casements-gable-end', name: 'Dark casements on a gable end', place: 'Edina', photo: 'greyhouse', more: ['livingpair', 'casementsink'], count: '6 windows', style: 'casement', material: 'Fiberglass, black outside, white inside', install: 'Full-frame', days: '3 days on site',
+    brief: 'New siding was going on, so it was the right moment to change the windows and move from sliders to casements.',
+    found: 'The old units had no flashing behind the trim. The sheathing was stained but solid.',
+    did: 'Each opening was taped and flashed before the new unit went in, then handed over to the siding crew with the edges ready to trim.',
+    note: 'Order matters: windows first, siding second. Swapping them means paying to cut and patch new siding.' },
+  { slug: 'one-long-kitchen-window', name: 'One long kitchen window', place: 'Golden Valley', photo: 'kitchenblack', more: ['bigroom', 'kitchenwide'], count: '1 three-part window', style: 'picture', material: 'Fiberglass, black both sides', install: 'Full-frame', days: '1 day on site',
+    brief: 'Three small windows in a row over the counter, and the owner wanted one wide window and more light.',
+    found: 'The posts between the old windows were trim, not structure, so the opening could take one wide unit.',
+    did: 'A fixed center with a casement at each end. The sill sits level with the counter so there is no ledge to clean.',
+    note: 'Never assume a post is only trim. We open up one corner and look before anything is ordered.' },
+  { slug: 'patio-door-to-the-woods', name: 'Patio door facing the woods', place: 'St. Louis Park', photo: 'patiowood', more: ['livingroom'], count: '3 door units', style: 'patio', material: 'Wood inside, clad outside', install: 'Full-frame', days: '2 days on site',
+    brief: 'The old doors dragged, and the bottom track held water every spring.',
+    found: 'The threshold sloped back toward the room by a quarter inch.',
+    did: 'The floor edge was leveled, a sloped sill pan went in under each unit, and the doors were hung and adjusted on the same day.',
+    note: 'A patio door is only as good as the floor under it. Ask what will be done about the threshold.' },
+];

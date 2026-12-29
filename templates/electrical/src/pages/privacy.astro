@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, name, tel, phone, x } from '../lib/site';
+const mail = site.contact.email;
+---
+<Base title={`Privacy | ${name}`} description={`What ${name} collects, why, and how to ask us to delete it.`}>
+  <section class="phead"><div class="wrap prose"><Crumbs items={[]} here="Privacy" /><h1>Privacy</h1>
+    <p>Last updated: {x.year}. {site.demo && <strong>Template text. A lawyer should check it before this site goes live.</strong>}</p>
+    <h2>What we collect</h2><p>What you type or upload in the quote form: your name, phone number, email if you give it, ZIP code, details about the job and any photos. If you use the panel planner or price guide and attach the result, we get that too. Until you attach it, it stays in your browser.</p>
+    <h2>What we use it for</h2><p>To call you back, price the job, book the visit and keep records of the work. We do not sell your details or share them for other companies’ marketing.</p>
+    <h2>Who else sees it</h2><p>Companies that help us run the business, such as our form, email and scheduling providers. If a job needs a permit, the building department gets your address and a description of the work.</p>
+    <h2>Text messages</h2><p>We only text you if you tick the box on the form or ask us to. Texts are about your request or appointment. Message frequency varies. Message and data rates may apply. Reply STOP to stop, or HELP for help. You do not have to agree to texts to get a quote or hire us. We do not share your mobile number or your consent with third parties for their marketing.</p>
+    <h2>How long we keep it</h2><p>Job records as long as tax, permit and warranty rules require. Requests that do not turn into jobs are deleted when we no longer need them.</p>
+    <h2>See it, fix it or delete it</h2><p>Email <a href={`mailto:${mail}`}>{mail}</a> or call <a href={tel}>{phone}</a>. We may need to check it is you first.</p>
+  </div></section>
+</Base>

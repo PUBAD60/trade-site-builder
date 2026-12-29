@@ -1,0 +1,9 @@
+---
+import site from '../../../site.config'; import Layout from '../../components/Layout.astro'; import PageHead from '../../components/PageHead.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+const work = (site.extra as any).lead.work;
+---
+<Layout title="Our work" description={`Photos of tree work by ${site.brand.name} in and around ${site.contact.city}.`} crumbs={[['Our work', '/our-work/']]}>
+  <PageHead title="Our work" lead="Every photo on this page is our own work." />
+  <section class="white sec tight"><div class="wrap"><div class:list={['own', work.length === 2 && 'n2']}>{work.map((w: any) => <figure><Pic id={w.id} sizes="(max-width:760px) 100vw, 480px" /><figcaption>{w.title || w.alt}</figcaption></figure>)}</div></div></section>
+  <Closing title="Got a tree like this?" text="Tell us about it and we will call you back." />
+</Layout>

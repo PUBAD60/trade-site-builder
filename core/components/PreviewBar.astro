@@ -1,0 +1,32 @@
+---
+/** Countdown above the header while this is a timed preview. No preview.json, no bar. The server does the real shutdown. */
+const file = Object.values(import.meta.glob('/preview.json', { eager: true, import: 'default' }))[0] as { ends?: string; then?: string } | undefined; // no `ends`: the visit alert only, no bar and no shutdown
+---
+{file && !file.ends && <span data-view-alert hidden></span>}
+{file?.ends && <div class="pvb" data-ends={file.ends}><p><span>This preview goes offline in</span> <time datetime={file.ends}><b data-d>3</b>d <b data-h>00</b>h <b data-m>00</b>m <b data-s>00</b>s</time></p></div>}
+{file?.ends && <script is:inline>document.documentElement.classList.add('pv-show')</script>}
+<script>
+  const bar = document.querySelector<HTMLElement>('.pvb');
+  if (document.querySelector('[data-view-alert]')) import('../lib/view-alert.ts');
+  if (bar) {
+    import('../lib/view-alert.ts');
+    const end = Date.parse(bar.dataset.ends!), out = ['d', 'h', 'm', 's'].map((k) => bar.querySelector(`[data-${k}]`)!);
+    const tick = () => {
+      const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { const t = i ? String(v).padStart(2, '0') : String(v); if (out[i].textContent !== t) out[i].textContent = t; });
+      if (s) setTimeout(tick, 1000 - (Date.now() % 1000)); else if (location.hostname.endsWith('.pages.dev')) setTimeout(() => location.reload(), 1500);
+    };
+    tick();
+    // pv-show is set as the page opens, so a refresh part way down shows the bar until the visitor scrolls.
+    const root = document.documentElement, on = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    const hide = () => { root.classList.remove('pv-show'); on.forEach((n) => removeEventListener(n, hide)); };
+    on.forEach((n) => addEventListener(n, hide, { passive: true }));
+  }
+</script>
+
+<style is:global>
+  .pvb { height: 36px; display: grid; place-items: center; background: #17181b; color: #fff; font-size: .875rem; line-height: 1; position: relative; z-index: 60; }
+  .pvb p { margin: 0; color: inherit; white-space: nowrap; } .pvb time { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: .25rem; }
+  /* It sits above the header and scrolls away with the page. After a refresh part way down it stays until the visitor scrolls. */
+  .pv-show .pvb { position: sticky; top: 0; } .pv-show .pvb ~ header { top: 36px; }
+</style>

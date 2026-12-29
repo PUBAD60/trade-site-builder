@@ -1,0 +1,52 @@
+---
+import Burger from '@core/components/Burger.astro';
+import '../styles/site.css';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro'; import Brand from '@core/components/Brand.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+import { crumbs as crumbSchema } from '@core/lib/schema';
+interface Props { title: string; description: string; crumbs?: [string, string][]; schema?: object[]; bar?: 'both' | 'call' | 'none'; noindex?: boolean; image?: string }
+const { title, description, crumbs = [], schema = [], bar = 'both', noindex, image } = Astro.props;
+const { contact: c, trust: t } = site, path = Astro.url.pathname, year = new Date().getFullYear();
+const all = [...schema, ...(crumbs.length ? [crumbSchema(site, [['Home', '/'], ...crumbs])] : [])];
+const legal = [...(t.licences ?? []).map((l) => `${l.label} ${l.number}`), t.insurer && `Insured by ${t.insurer}`].filter(Boolean);
+---
+<!doctype html>
+<html lang="en">
+  <head><Head site={site} title={`${title} | ${site.brand.name}`} description={description} schema={all} noindex={noindex} image={image} /></head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top"><div class="wrap">
+      <Brand site={site} />
+      <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+      <div class="hdr-end"><a class="storm" href="/storm-damage/">Storm damage?</a>
+      <a class="tel" href={`tel:${c.tel}`}>{c.phone}</a>
+      <a class="btn" href={site.cta.href}>{site.cta.label}</a></div>
+      <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav class="menu-panel" aria-label="Menu"><a class="menu-storm" href="/storm-damage/">Storm damage?</a>{[...site.nav, { label: 'Insurance and credentials', href: '/credentials/' }, { label: 'Service areas', href: '/areas/' }, { label: 'Questions', href: '/faq/' }, { label: 'Contact', href: '/contact/' }].map((n) => <a href={n.href}>{n.label}</a>)}<a href={`tel:${c.tel}`}>Call {c.phone}</a></nav></details>
+    </div></header>
+    <main id="main">
+      {crumbs.length > 0 && <nav class="wrap crumbs" aria-label="Breadcrumb" style="padding-top:12px"><a href="/">Home</a>{crumbs.map(([n, h], i) => (i === crumbs.length - 1 ? <span aria-current="page">{n}</span> : <a href={h}>{n}</a>))}</nav>}
+      <slot />
+    </main>
+    <footer class="foot on-dark"><div class="wrap">
+      <div class="foot-grid">
+        <div class="stack"><Brand site={site} onDark /><p class="small">{c.street && <>{c.street}<br /></>}{c.city}, {c.region} {c.postal}</p><p class="small">{c.hours.map((h) => <>{h.days}, {h.time}<br /></>)}{c.emergency}</p><a class="tel" href={`tel:${c.tel}`}>{c.phone}</a></div>
+        <div><h2>Services</h2><ul>{site.services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}<li><a href="/storm-damage/">Storm damage</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href="/about/">About and crew</a></li><li><a href="/credentials/">Insurance and credentials</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/cost-guide/">Cost guide</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div><h2>Areas</h2><ul>{site.areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.name}</a></li>)}</ul></div>
+      </div>
+      <div class="foot-end">
+        {legal.length > 0 && <p>{legal.join('. ')}.</p>}
+        {site.demo && <p><strong>Sample site.</strong> {site.brand.name} is not a real business. Names, numbers, prices, jobs and reviews are placeholders.</p>}
+        <p>© {year} {site.brand.name}</p><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+      </div>
+    </div></footer>
+    {bar !== 'none' && <><PhoneBar site={site} call={bar === 'call'} /><Chat site={site} /></>}
+    <QuoteDialog />
+  </body>
+</html>
+<script>
+  const m = document.querySelector<HTMLDetailsElement>('.menu');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.open) { m.open = false; m.querySelector('summary')!.focus(); } });
+  document.addEventListener('click', (e) => { if (m?.open && !m.contains(e.target as Node)) m.open = false; });
+</script>

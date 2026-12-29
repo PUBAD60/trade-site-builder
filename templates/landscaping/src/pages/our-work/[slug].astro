@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Pic from '../../components/Pic.astro'; import Closing from '../../components/Closing.astro';
+import { crumbs } from '@core/lib/schema'; import site from '../../../site.config'; import { projects, service } from '../../lib';
+export const getStaticPaths = () => projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+const { p, next } = Astro.props, s = service(p.service);
+---
+<Base title={`${p.name} | ${site.brand.name}`} description={p.summary} image={`/photos/${p.photos[0]}-800.webp`} schema={[crumbs(site, [['Our work', '/our-work/'], [p.name, `/our-work/${p.slug}/`]])]}>
+  <div class="wrap page-top"><nav class="crumb" aria-label="Breadcrumb"><a href="/our-work/">Our work</a></nav><h1>{p.name}</h1><p class="lede">{p.summary}</p>{site.demo && <p style="margin-top:16px"><span class="sample">Sample project shown with stock photos</span></p>}</div>
+  <div class="wrap"><div class:list={['gal', p.photos.length === 1 && 'one', p.photos.length === 2 && 'two-pics']}>{p.photos.map((id, i) => <Pic id={id} sizes={i ? '(min-width: 600px) 50vw, 100vw' : '(min-width: 1384px) 1272px, 100vw'} priority={i === 0} />)}</div></div>
+  <section class="sec"><div class="wrap two top-align"><div><h2>What was asked for</h2><p class="lede" style="margin-top:18px">{p.asked}</p><p style="margin-top:20px">{p.place}. <a href={`/services/${s.slug}/`}>{s.name}</a>.</p></div><div><h2>What was done</h2><ul class="inc" style="margin-top:18px">{p.did.map((d) => <li>{d}</li>)}</ul></div></div></section>
+  <section class="sec-tight stone"><div class="wrap two"><div><h2>Worth knowing</h2><p class="lede" style="margin-top:14px">{p.note}</p></div><div><h2>Next project</h2><p style="margin-top:6px"><a class="more" href={`/our-work/${next.slug}/`}>{next.name}</a></p></div></div></section>
+  <Closing title="Want something like this?" job={s.job} />
+</Base>

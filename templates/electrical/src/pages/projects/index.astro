@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, x, photos, name, city } from '../../lib/site';
+const [first, ...rest] = x.projects;
+---
+<Base title={`Our electrical work around ${city} | ${name}`} description={`Lighting, EV chargers, rewiring and fans in homes around ${city}: what was asked for, what we did and how long it took.`}>
+  <section class="phead"><div class="wrap"><Crumbs items={[]} here="Our work" /><div class="stack"><h1>Jobs we have finished</h1><p class="lead">What was asked, what we did, how long it took.</p>{site.demo && <p class="sample">Sample projects with stock photos. Your own jobs go here.</p>}</div></div></section>
+  <section class="wrap" style="padding-bottom:clamp(4rem,7vw,7rem)">
+    <a class="job" href={`/projects/${first.slug}/`} style="margin-bottom:3rem"><Photo photos={photos} id={first.image} sizes="(min-width:1240px) 1240px, 92vw" priority class="wide-photo" /><span><strong style="font-size:1.8rem">{first.title}</strong><span class="muted">{first.place}, {first.time.toLowerCase()}. {first.ask}</span></span></a>
+    <div class="pgrid">{rest.map((p: any) => <a class="job" href={`/projects/${p.slug}/`}><Photo photos={photos} id={p.image} sizes="(min-width:800px) 600px, 92vw" /><span><strong>{p.title}</strong><span class="muted">{p.place}, {p.time.toLowerCase()}</span></span></a>)}</div>
+  </section>
+  <Cta title="Got one like these?" body="Send a photo and a sentence. That is enough to start." />
+</Base>
+<style is:global>.wide-photo img{aspect-ratio:21/10!important}.pgrid{display:grid;gap:2.5rem 1.5rem}@media(min-width:800px){.pgrid{grid-template-columns:1fr 1fr}}@media(max-width:700px){.wide-photo img{aspect-ratio:3/2!important}}</style>

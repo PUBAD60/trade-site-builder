@@ -1,0 +1,69 @@
+---
+import ReviewCards from '@core/components/ReviewCards.astro';
+import AreaMap from '@core/components/AreaMap.astro';
+import Base from '../layouts/Base.astro';
+import Photo from '@core/components/Photo.astro';
+import Opening from '@core/components/Opening.astro';
+import Coverage from '@core/components/Coverage.astro';
+import SwitchPanel from '../components/SwitchPanel.astro';
+import LightRoom from '../components/LightRoom.astro';
+import Planner from '../components/Planner.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import Faq from '../components/Faq.astro';
+import Review from '../components/Review.astro';
+import Visit from '../components/Visit.astro';
+import '../styles/room.css';
+import { site, x, photos, tel, phone, name, city, region, licence, covered } from '../lib/site';
+const work = x.projects.slice(0, 3), shot = (id: string) => ({ id, ...photos[id] }), pr = site.trust.proof!;
+// Clean line icons for the first question, one stroke weight on a 24 grid.
+const ICON: Record<string, string> = {
+  trouble: 'M13 2 4 14h7l-1 8 9-12h-7z', panel: 'M5 3h14v18H5z M9 7h2 M13 7h2 M9 11h2 M13 11h2 M9 15h2 M13 15h2',
+  ev: 'M5 16h14v-4l-2-5H7l-2 5z M5 12h14 M7.5 16v3 M16.5 16v3 M12 8.5l-1.5 2.5h3L12 13.5', lighting: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z',
+  outlets: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z M9.5 9v3 M14.5 9v3 M12 15.5v1', generator: 'M3 7h18v12H3z M6 19v2 M18 19v2 M13 9.5l-3 4h4l-3 4',
+  rewire: 'M3 6h5c3 0 4 2 4 6s1 6 4 6h5 M3 4v4 M21 16v4', inspection: 'M9 3h6v3H9z M7 4.5H5V21h14V4.5h-2 M9 13.5l2 2 4-4.5',
+  other: 'M12 5v14 M5 12h14',
+};
+const svg = (d: string) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const picks = [['trouble', 'Something stopped working'], ['panel', 'Breaker panel'], ['ev', 'EV charger'], ['lighting', 'Lights or fans'], ['outlets', 'Outlets or switches'], ['generator', 'Generator hookup'], ['rewire', 'Rewiring'], ['inspection', 'Safety inspection']].map(([value, label]) => ({ value, label, media: svg(ICON[value]) }));
+const facts = [
+  { icon: 'clock', title: `Since ${pr.since}`, text: `wiring ${city} homes` },
+  { icon: 'google', title: `${pr.rating} on Google`, text: `from ${pr.count} reviews`, href: '/reviews/' },
+  { icon: 'price', title: `${x.visitFee} repair visit`, text: 'first hour and diagnosis included' },
+  { icon: 'shield', title: site.trust.warranty ? site.trust.warranty.replace(/ on our work$/, '') : 'Permits handled', text: site.trust.warranty ? 'on our work, in writing' : 'we file them and meet the inspector' },
+];
+---
+<Base title={`${name} | Electricians in ${city}, ${region}`} description={`Electrical repairs, panels, EV chargers and lighting for homes in ${city}. Straight answers, written prices, permits handled.`}>
+  <Opening site={site} title={`Electricians for ${city} homes`} text="A breaker that keeps tripping, a dead outlet or lights that flicker? We find the fault, explain it in plain words and write the price down before we start."
+    second={{ label: 'Light a room in 3D', href: '#lights', icon: 'turn' }} photo={shot('hero')} focus="60% 70%" focusPhone="68% 45%" order={['job']} picks={picks} ask="What do you need?" facts={facts} />
+
+  <section class="sec deep" id="lights"><div class="wrap"><div class="deep-head"><h2>Light a room before we wire it</h2><p>Switch the ceiling, pendant and wall lights on and off, then pick the warmth and the dimmer. Your picks go into the quote.</p></div><LightRoom href="/quote/?job=lighting&start=job" /></div></section>
+
+  <section class="sec"><div class="wrap dir" data-dir>
+    <div><div class="head"><h2>What we do, and what it tends to cost</h2><p class="lead">Ranges are for typical homes. Where a range would only be a guess, we say so and come and look.</p></div>
+      <ul>{site.services.map((s, i) => <li><a class="dir-row" href={`/services/${s.slug}/`} data-i={i}><strong>{s.name}</strong><span class="dir-price">{s.price}</span><small>{s.short}</small></a></li>)}</ul></div>
+    <div class="dir-photo" aria-hidden="true">{site.services.map((s, i) => <Photo photos={photos} id={s.image!} sizes="(min-width:1000px) 860px, 1px" alt="" class={i === 3 ? 'on' : ''} />)}</div>
+  </div></section>
+
+  <section class="sec grey"><div class="wrap two wide-r"><div class="stack"><h2>Not sure what to ask for?</h2><p class="lead">Flip the breaker that sounds like your house. You get a straight answer and the next step, before you talk to anyone.</p></div><SwitchPanel /></div></section>
+
+  <section class="sec" id="planner"><div class="wrap"><div class="head"><h2>Will your panel handle it?</h2><p class="lead">Set it up like the one on your wall, then add the thing you want. You will see if it likely fits before anyone tries to sell you a new panel.</p></div><Planner /></div></section>
+
+  <Visit />
+
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><h2>Recent jobs</h2>{site.demo && <p class="sample">Sample projects with stock photos. Your own jobs go here.</p>}</div>
+    <div class="work">{work.map((p: any, i: number) => <a class="job" href={`/projects/${p.slug}/`}><Photo photos={photos} id={p.image} sizes={i ? '(min-width:800px) 480px, 92vw' : '(min-width:800px) 700px, 92vw'} /><span><strong>{p.title}</strong><span class="muted">{p.place}, {p.time.toLowerCase()}</span></span></a>)}</div>
+    <a class="link" style="margin-top:1.25rem" href="/projects/">See all our work</a></div></section>
+
+  <section class="sec grey"><AreaMap site={covered} title={`Around ${city} and close by`} text="Houses here run from 1800s brick to last year’s build. The wiring is just as varied." areaBase="/areas/"><div style="width:100%;max-width:420px"><Coverage site={covered} yes="Yes, we cover that ZIP." label="Do we come to you?" button="Check" /></div></AreaMap></section>
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>What customers say</h2>{site.demo && <p class="sample">These are sample reviews, written to show the layout.</p>}</div><ReviewCards site={site} items={site.reviews.slice(0, 3)} bar /><a class="link" href="/reviews/">Read more reviews</a></div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap two wide-r"><div class="stack"><h2>Before you call</h2><p class="lead">The questions we get asked most.</p><a class="link" href="/faq/">All questions</a></div><Faq items={site.faq.slice(0, 5)} /></div></section>
+
+  <section class="sec grey"><div class="wrap two wide-r"><div class="stack"><h2>Tell us about the job</h2><p class="lead">A few taps, one question at a time. Your name and number come last.</p><p class="lead">Rather talk? <a href={tel} style="color:var(--ink);font-weight:600">{phone}</a></p></div><QuoteBlock /></div></section>
+</Base>
+<script>
+  const d = document.querySelector('[data-dir]')!, pics = d.querySelectorAll('.dir-photo picture');
+  const pick = (e: Event) => { const r = (e.target as HTMLElement).closest<HTMLElement>('.dir-row'); if (r) pics.forEach((p, i) => p.classList.toggle('on', i === Number(r.dataset.i))); };
+  d.addEventListener('pointerover', pick); d.addEventListener('focusin', pick);
+</script>

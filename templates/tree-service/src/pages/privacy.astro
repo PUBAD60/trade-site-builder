@@ -1,0 +1,13 @@
+---
+import site from '../../site.config'; import Layout from '../components/Layout.astro'; import PageHead from '../components/PageHead.astro'; const c = site.contact;
+---
+<Layout title="Privacy" description={`What ${site.brand.name} collects through this website and what we do with it.`} crumbs={[['Privacy', '/privacy/']]}>
+  <PageHead title="Privacy" />
+  <section class="white sec tight"><div class="wrap prose">{site.demo && <p><b>Template text.</b> A lawyer should check this page before the site goes live.</p>}
+    <h2>What we collect</h2><p>What you type into the quote form: your name, phone, email if you give it, ZIP, address if you give it, your answers and any photos.</p>
+    <h2>Why</h2><p>To price the work, call you back and do the job. We do not sell it.</p>
+    <h2>Calls and texts</h2><p>We call about your request. We text only if you ticked the box, and you can reply STOP at any time.</p>
+    <h2>Who sees it</h2><p>Our office and crew, and the companies that run our website, email and forms for us. Your insurer sees an invoice only if you send it.</p>
+    <h2>How long we keep it</h2><p>Requests that do not become jobs are deleted within 12 months. Job records are kept as long as tax rules require.</p>
+    <h2>Your choices</h2><p>Ask to see, correct or delete what we hold. Write to <a href={`mailto:${c.email}`}>{c.email}</a> or call {c.phone}.</p></div></section>
+</Layout>

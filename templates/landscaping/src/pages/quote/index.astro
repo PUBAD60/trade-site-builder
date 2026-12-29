@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro'; import QuoteForm from '@core/components/QuoteForm.astro'; import site from '../../../site.config';
+const c = site.contact, zips = site.areas.flatMap((a) => a.zips);
+---
+<Base title={`Get a quote | ${site.brand.name}`} description="Tell us what your yard needs in a few taps. No budget question, contact details last." bar={false}>
+  <div class="wrap q" data-quote-page data-zips={JSON.stringify(zips)}>
+    <div class="q-form"><h1>Get a quote</h1><p class="lede">A few taps. Your contact details come last.</p>
+      <p class="note" data-storm hidden style="margin-top:20px">If this cannot wait, call <a href={`tel:${c.tel}`}>{c.phone}</a> now. It is quicker than the form.</p>
+      <QuoteForm site={site} />
+      <p class="note" data-far role="status" hidden style="margin-top:20px">That ZIP is outside our usual area. Send it anyway and we will tell you straight, or call <a href={`tel:${c.tel}`}>{c.phone}</a>.</p></div>
+    <aside class="q-aside" data-aside><div data-default><h2>What happens next</h2><ul><li>We call you on the next working day</li><li>Upkeep, cleanups and small repairs can often be priced from photos</li><li>Bigger jobs get a visit. It is {site.extra!.visitFee}, and it comes off the job</li></ul><p style="margin-top:18px"><a class="more" href={`tel:${c.tel}`}>Call {c.phone}</a></p></div>
+      <div data-plan hidden><h2 data-title></h2><img data-img alt="The yard you designed" width="480" height="320" hidden /><ul data-lines></ul><p style="margin:10px 0 0"><a class="more" data-edit href="/design-your-yard/">Change it</a><button type="button" class="more" data-drop>Remove it</button></p></div></aside>
+  </div>
+</Base>
+<script>
+  const page = document.querySelector<HTMLElement>('[data-quote-page]')!, $ = <T extends HTMLElement>(s: string) => page.querySelector<T>(s)!;
+  const zips: string[] = JSON.parse(page.dataset.zips!), send = (id: string, value: string | string[]) => document.dispatchEvent(new CustomEvent('quote:set', { detail: { id, value } }));
+  const urgent = (on: boolean, stop = false) => {
+    $('[data-storm]').hidden = !on || stop; $('[data-default] ul').hidden = on;
+    $('[data-default] h2').textContent = on ? 'Need someone now?' : 'What happens next';
+  };
+  if (new URLSearchParams(location.search).get('job') === 'storm') urgent(true);
+  // After a step change on a phone, bring the question back under the header.
+  document.addEventListener('quote:step', () => { const f = $('.qf'); if (f.getBoundingClientRect().top < 72) f.scrollIntoView(); });
+  document.addEventListener('quote:change', (e) => {
+    const { id, value, answers } = (e as CustomEvent).detail;
+    urgent((answers.job ?? []).includes('storm'), answers.urgent === 'powerline');
+    if (id === 'zip') $('[data-far]').hidden = !/^\d{5}$/.test(value) || zips.includes(value);
+  });
+  document.addEventListener('quote:done', () => { try { sessionStorage.removeItem('plan'); } catch { /* private mode */ } location.href = '/thank-you/'; });
+  // The form sets itself up first; then a saved yard plan or upkeep estimate fills it in.
+  document.addEventListener('DOMContentLoaded', () => {
+    const want = new URLSearchParams(location.search).get('plan'); if (!want) return;
+    let p: any; try { p = JSON.parse(sessionStorage.getItem('plan') ?? 'null'); } catch { p = null; }
+    if (!p || p.kind !== want) return;
+    Object.entries(p.set).forEach(([k, v]) => send(k, v as string)); send('scope', p.lines.join('\n'));
+    $('[data-title]').textContent = p.title; $('[data-lines]').replaceChildren(...p.lines.map((t: string) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    const img = $<HTMLImageElement>('[data-img]'); if (typeof p.image === 'string' && /^(data:image\/|\/yard\/)/.test(p.image)) { img.src = p.image; img.hidden = false; }
+    $<HTMLAnchorElement>('[data-edit]').href = p.kind === 'yard' ? '/design-your-yard/' : '/pricing/';
+    $('[data-default]').hidden = true; $('[data-plan]').hidden = false;
+    $('[data-drop]').addEventListener('click', () => { send('scope', ''); send('job', []); try { sessionStorage.removeItem('plan'); } catch { /* private mode */ } history.replaceState(null, '', location.pathname); $('[data-plan]').hidden = true; $('[data-default]').hidden = false; document.querySelector<HTMLElement>('[data-step]:not([hidden]) legend')?.focus(); });
+  });
+</script>

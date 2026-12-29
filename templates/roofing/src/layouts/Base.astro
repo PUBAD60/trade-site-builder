@@ -1,0 +1,65 @@
+---
+import Burger from '@core/components/Burger.astro';
+import site from '../../site.config';
+import Head from '@core/components/Head.astro';
+import Logo from '../components/Logo.astro';
+import PhoneBar from '@core/components/PhoneBar.astro'; import Chat from '@core/components/Chat.astro'; import QuoteDialog from '@core/components/QuoteDialog.astro';
+import { crumbs as crumbSchema } from '@core/lib/schema';
+import '../styles/site.css';
+interface Props { title: string; description: string; image?: string; schema?: object[]; noindex?: boolean; crumbs?: [string, string][] }
+const { title, description, image = '/photos/hero-1200.webp', schema = [], noindex, crumbs } = Astro.props;
+const { contact: c, trust: t, brand } = site, path = Astro.url.pathname;
+const full = title.includes(brand.name) ? title : `${title} | ${brand.name}`;
+const all = crumbs ? [['Home', '/'] as [string, string], ...crumbs] : null;
+const ld = [...schema, ...(all ? [crumbSchema(site, all)] : [])];
+const on = (h: string) => (path === h ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head><Head site={site} title={full} description={description} image={image} schema={ld} noindex={noindex} /></head>
+<body>
+  <noscript><style is:inline>.tool-side,.tool-turn,.est,.door-new,.cov{display:none!important}</style></noscript>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="head">
+    <div class="wrap head-in">
+      <Logo />
+      <nav class="head-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <div class="hdr-end"><a class="head-call" href={`tel:${c.tel}`}><span>Leaking now? Call</span> <b>{c.phone}</b></a>
+      <a class="btn head-cta" href={site.cta.href}>{site.cta.label}</a></div>
+      <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary>
+        <nav aria-label="Mobile">{[...site.nav, { label: 'Materials', href: '/materials/' }, { label: 'Service areas', href: '/areas/' }, { label: 'Insurance claims', href: '/insurance-claims/' }, { label: 'Warranty', href: '/warranty/' }, { label: 'Storm damage', href: '/services/storm-damage/' }, { label: 'FAQ', href: '/faq/' }].map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}<a href={`tel:${c.tel}`}>Call {c.phone}</a></nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    {all && <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>{all.map(([l, h], i) => <li>{i < all.length - 1 ? <a href={h}>{l}</a> : <span aria-current="page">{l}</span>}</li>)}</ol></nav>}
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-id">
+        <Logo onDark />
+        <p><a href={`tel:${c.tel}`}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a></p>
+        <p>{c.street && <>{c.street}<br /></>}{c.city}, {c.region} {c.postal}</p>
+        <p>{c.hours.map((h) => <>{h.days}, {h.time}<br /></>)}{c.emergency}</p>
+      </div>
+      <nav aria-label="Services"><h2>Services</h2>{site.services.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}<a href="/materials/">Materials</a></nav>
+      <nav aria-label="Before you decide"><h2>Before you decide</h2><a href="/cost/">Cost estimator</a><a href="/sample-quote/">Sample quote</a><a href="/see-your-roof/">See your roof</a><a href="/insurance-claims/">Insurance claims</a><a href="/warranty/">Warranty</a><a href="/faq/">FAQ</a></nav>
+      <nav aria-label="Company"><h2>Company</h2><a href="/about/">About</a><a href="/projects/">Projects</a>{site.reviews.length > 0 && <a href="/reviews/">Reviews</a>}<a href="/areas/">Service areas</a><a href="/quote/">Get a quote</a></nav>
+    </div>
+    <div class="wrap foot-legal">
+      <p>© {new Date().getFullYear()} {brand.name}. {(t.licences ?? []).map((l) => `${l.label} ${l.number}. `)}{t.insurer && `Insured by ${t.insurer}. `}</p>
+      <p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></p>
+      {site.demo && <p class="foot-demo"><b>Sample site.</b> {brand.name} is not a real company. Prices, projects and reviews are examples, and photos are stock.</p>}
+    </div>
+  </footer>
+  <PhoneBar site={site} /><Chat site={site} /><QuoteDialog />
+  <script>
+    // Menu closes on Escape.
+    document.querySelectorAll<HTMLInputElement>('.cov-input').forEach((i) => i.addEventListener('input', () => { const f = i.closest('form')!; f.querySelector<HTMLElement>('[data-msg]')!.hidden = true; f.querySelector<HTMLElement>('[data-go]')!.hidden = true; }));
+    const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+  </script>
+</body>
+</html>

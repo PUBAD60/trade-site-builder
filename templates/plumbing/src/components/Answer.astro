@@ -1,0 +1,29 @@
+---
+import { phone } from '../content/price';
+import { urgency, answersFor, service, type Room, type Symptom } from '../content/finder'; import { priceOf, tripFee, hasFlat } from '../content/price'; import site from '../../site.config';
+interface Props { room: Room; s: Symptom; level?: 2 | 3 }
+const { room, s, level = 3 } = Astro.props; const H = `h${level}` as any;
+const svc = service(s.service), u = urgency[s.urgency], leave = s.urgency === 'leave', a = answersFor(room, s);
+const { notes, ...rest } = a; const href = `${site.cta.href}?${new URLSearchParams({ ...rest, note: notes })}`;
+---
+<div class:list={['ans', { hot: s.urgency === 'now' || leave }]}>
+  <p class="ans-u"><strong>{u.label}.</strong> {u.note}</p>
+  <H tabindex="-1">{s.label}</H>
+  <p class="soft">{s.cause}</p>
+  <ol class="ans-steps">{s.steps.map((t) => <li>{t}</li>)}</ol>
+  {leave ? <div class="btns"><a class="btn" href="tel:911">Call 911</a><a class="btn line" href="/emergency/">Gas steps in full</a></div> : <>
+    <dl class="ans-facts">
+      <div><dt>Likely job</dt><dd>{svc ? <a href={`/services/${svc.slug}/`}>{svc.name}</a> : 'A visit to find the cause'}</dd></div>
+      <div><dt>{hasFlat(svc?.slug) ? 'Typical range' : 'Price'}</dt><dd class="num">{priceOf(svc?.slug)}</dd></div>
+      <div><dt>Trip fee</dt><dd class="num">{tripFee}</dd></div>
+    </dl>
+    <div class="btns">{s.urgency === 'now' && <a class="btn" href={`tel:${site.contact.tel}`}>Call {phone}</a>}<a class:list={['btn', { line: s.urgency === 'now' }]} href={href} data-prefill={JSON.stringify(a)}>Send this to a plumber</a></div>
+  </>}
+</div>
+<style>
+  .ans{display:grid;gap:16px}.ans :is(h2,h3){font-size:clamp(1.6rem,2.4vw,2.05rem)}.ans :is(h2,h3):focus{outline:none}
+  .ans-u{justify-self:start;background:var(--accent);color:var(--on-accent);padding:7px 14px;border-radius:var(--r-sm);line-height:1.35}.hot .ans-u{background:var(--ink);color:var(--bg)}
+  .ans-steps{list-style:decimal;padding-left:1.35em;display:grid;gap:8px}.ans-steps li::marker{font-weight:600}
+  .ans-facts{margin:0}.ans-facts div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}.ans-facts dt{color:var(--muted)}.ans-facts dd{margin:0;font-weight:600;text-align:right}
+  @media(max-width:560px){.btns .btn{width:100%}}
+</style>

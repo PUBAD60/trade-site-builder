@@ -1,0 +1,9 @@
+---
+import site from '../../site.config'; import Base from '../layouts/Base.astro'; import Reviews from '../components/Reviews.astro'; import Close from '../components/Close.astro';
+---
+<Base title={`Reviews | ${site.brand.name}`} description={`What customers around ${site.contact.city} say about ${site.brand.name}.`} trail={[['Reviews', '/reviews/']]}>
+  <section class="wrap pagehead"><h1>Reviews, word for word.</h1><p class="lead">{site.demo ? 'These are samples that show the layout. On a live site each one names its source and links to the original.' : 'Each one names its source and links to the original. We do not edit them or pay for them.'}</p></section>
+  <section class="sec fill"><div class="wrap"><Reviews /></div></section>
+  <section class="sec"><div class="wrap two top"><h2>How to read reviews of any heating company.</h2><ul class="ticks" style="font-size:1.125rem;gap:16px"><li>Look for the price and the part, not just “great service”</li><li>Read the three-star ones first</li><li>See how the company replies when something went wrong</li><li>Check the dates. A burst of reviews in one week is a warning sign</li></ul></div></section>
+  <Close />
+</Base>

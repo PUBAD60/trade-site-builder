@@ -1,0 +1,164 @@
+{
+ "hero": {
+  "src": "https://images.pexels.com/photos/32497160/pexels-photo-32497160.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/electrician-inspecting-residential-fuse-box-area-32497160/",
+  "author": "Kathleen Austin Kuhn",
+  "alt": "Electrician working at an open breaker panel on a white wall in an older house",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 2400
+ },
+ "porch": {
+  "src": "https://images.pexels.com/photos/36777965/pexels-photo-36777965.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/charming-stone-facade-house-at-dusk-36777965/",
+  "author": "",
+  "alt": "Front porch of a stone and siding house at dusk with the porch and window lights on",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1800
+ },
+ "kitchen": {
+  "src": "https://images.pexels.com/photos/4800189/pexels-photo-4800189.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/a-kitchen-with-an-island-4800189/",
+  "author": "",
+  "alt": "Grey kitchen with recessed ceiling lights, under-cabinet lights and two brass pendants over the island",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1800
+ },
+ "kitchen2": {
+  "src": "https://images.pexels.com/photos/36777538/pexels-photo-36777538.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/modern-kitchen-with-wooden-cabinets-and-island-36777538/",
+  "author": "",
+  "alt": "Large kitchen with a row of recessed lights, lantern pendants and under-cabinet lighting",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "fan": {
+  "src": "https://images.pexels.com/photos/12119236/pexels-photo-12119236.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/ceiling-fan-above-a-bed-12119236/",
+  "author": "",
+  "alt": "Bedroom with a five-blade ceiling fan and light",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "beams": {
+  "src": "https://images.pexels.com/photos/10099328/pexels-photo-10099328.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/a-fan-in-a-room-10099328/",
+  "author": "",
+  "alt": "Ceiling fan hung between dark beams in a tray ceiling",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "outlets": {
+  "src": "https://images.pexels.com/photos/978743/pexels-photo-978743.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/three-white-wall-sockets-978743/",
+  "author": "",
+  "alt": "New white American wall receptacles laid out before they are fitted",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "ev": {
+  "src": "https://images.pexels.com/photos/5391509/pexels-photo-5391509.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/an-electric-car-charger-on-a-wall-5391509/",
+  "author": "",
+  "alt": "Wall-mounted EV charger on a block wall beside a driveway",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "evcar": {
+  "src": "https://images.pexels.com/photos/34800930/pexels-photo-34800930.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/man-charging-electric-vehicle-in-indoor-garage-34800930/",
+  "author": "",
+  "alt": "Man plugging a charger into a white electric car in a garage",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "studs": {
+  "src": "https://images.pexels.com/photos/4642438/pexels-photo-4642438.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/interior-of-house-during-construction-4642438/",
+  "author": "",
+  "alt": "House interior with open wall studs, the easiest time to run new wiring",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "garden": {
+  "src": "https://images.pexels.com/photos/37460233/pexels-photo-37460233.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/cozy-backyard-garden-illuminated-at-night-37460233/",
+  "author": "",
+  "alt": "Back garden at dusk with low lights along the planting",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ },
+ "street": {
+  "src": "https://images.pexels.com/photos/6495714/pexels-photo-6495714.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/foggy-street-of-a-town-with-power-lines-6495714/",
+  "author": "",
+  "alt": "Quiet street at night with power lines and one street light on",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "site": {
+  "src": "https://images.pexels.com/photos/8961343/pexels-photo-8961343.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/man-in-blue-denim-jeans-standing-beside-woman-in-black-and-white-checkered-shirt-8961343/",
+  "author": "",
+  "alt": "Two people going over the job on a tablet inside a house being renovated",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "meter": {
+  "src": "https://images.pexels.com/photos/34054464/pexels-photo-34054464.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/electrician-diagnosing-electrical-panel-with-multimeter-34054464/",
+  "author": "",
+  "alt": "Hands testing wiring with a multimeter",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ },
+ "pendant": {
+  "src": "https://images.pexels.com/photos/4792522/pexels-photo-4792522.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/man-installing-light-bulb-in-apartment-4792522/",
+  "author": "",
+  "alt": "Fitting a wire-frame pendant light to a white ceiling",
+  "ratio": "4:5",
+  "focus": "centre",
+  "max": 1200
+ },
+ "aerial": {
+  "src": "https://images.pexels.com/photos/3997060/pexels-photo-3997060.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/aerial-shot-of-houses-3997060/",
+  "author": "",
+  "alt": "Tree-lined street of houses seen from above",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1800
+ },
+ "brick": {
+  "src": "https://images.pexels.com/photos/17131036/pexels-photo-17131036.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/facade-of-house-17131036/",
+  "author": "",
+  "alt": "Two-story brick and siding house with the front door light on in the evening",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ },
+ "meters": {
+  "src": "https://images.pexels.com/photos/30144993/pexels-photo-30144993.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  "page": "https://www.pexels.com/photo/electrical-boxes-on-white-brick-wall-in-chattanooga-30144993/",
+  "author": "",
+  "alt": "Electric meters, disconnects and conduit on a white painted brick wall",
+  "ratio": "3:2",
+  "focus": "centre",
+  "max": 1600
+ }
+}

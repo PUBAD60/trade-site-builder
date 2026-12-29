@@ -1,0 +1,9 @@
+---
+import site from '../../site.config'; import Layout from '../components/Layout.astro'; import PageHead from '../components/PageHead.astro';
+---
+<Layout title="Thank you" description="We have your request. Here is what happens next." noindex bar="call">
+  <PageHead title="Thanks. We have it." lead={site.quote.success.body} />
+  <section class="white sec tight" data-storm={site.extra!.stormDone}><div class="wrap inc"><div class="stack"><h2>Before we talk</h2><ul class="ticks"><li>Take a photo of the whole tree with the house in view</li><li>Measure the narrowest gate on the way to it</li><li>Find out if your HOA needs to approve tree work</li></ul></div><div class="stack"><h2>If it gets worse</h2><p>A wire down or someone hurt: 911, then your electric utility. Anything else that will not wait, call us.</p><p><a class="btn" href="/storm-damage/">Storm steps</a></p></div></div></section>
+</Layout>
+<script>if (new URLSearchParams(location.search).has('storm')) document.querySelector('main .lead')!.textContent = document.querySelector<HTMLElement>('[data-storm]')!.dataset.storm!;</script>
+<style>.inc{display:grid;grid-template-columns:1fr 1fr;gap:48px 80px}h2{font-size:1.5rem}@media(max-width:760px){.inc{grid-template-columns:1fr}}</style>

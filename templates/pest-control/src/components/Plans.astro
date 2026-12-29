@@ -1,0 +1,44 @@
+---
+/** Plan comparison with the home-size switch. Prices come from the estimator in site.config. */
+import site from '../../site.config';
+import { estimate, usd } from '@core/lib/estimate';
+interface Props { full?: boolean }
+const { full } = Astro.props;
+const p = site.extra!.plans, e = site.estimator!, sizes = e.factors.find((f) => f.id === 'size')!.options;
+const each = (id: string, size = sizes[0].value, extras: string[] = []) => estimate(e, id, 0, { size, extras }).low;
+const mosquito = e.factors.find((f) => f.id === 'extras')!.options[0].add!;
+const table = Object.fromEntries(p.items.map((i: any) => [i.id, Object.fromEntries(sizes.map((s) => [s.value, [each(i.id, s.value), each(i.id, s.value) * i.visits + mosquito * p.mosquitoVisits]]))]));
+const rows: [string, (i: any) => string][] = [['Visits', (i) => `${i.visits} a year`], ['Covers', (i) => i.covers], ['Inside the house', (i) => i.inside], ['Rats and mice', (i) => i.rodents], ['Pests back between visits', () => `We return within ${p.responseTime}, no charge`]];
+const terms: [string, string][] = [['First visit', usd(p.firstVisit)], ['Minimum term', p.minimumTerm], ['Fee to cancel', p.cancelFee]];
+---
+<div class="plans" data-plans={JSON.stringify(table)}>
+  <div class="plans-ctl">
+    <fieldset><legend>Home size</legend><div class="seg">{sizes.map((s, i) => <label><input type="radio" name="plan-size" value={s.value} checked={i === 0} /><span>{s.label}</span></label>)}</div></fieldset>
+    <label class="tick"><input type="checkbox" data-mosquito /><span>Add mosquito treatment for the yard</span></label>
+  </div>
+  <div class="plans-grid" aria-live="polite">
+    {p.items.map((i: any) => (
+      <article class:list={['plan', i.id === p.recommended && 'is-pick']}>
+        <h3>{i.name}</h3><p class="plan-for">{i.id === p.recommended ? 'Right for most houses' : i.best}</p>
+        <p class="plan-price"><b data-each={i.id}>{usd(each(i.id))}</b> a visit</p>
+        <p class="plan-year"><span data-year={i.id} data-visits={i.visits}>{usd(each(i.id) * i.visits)}</span> a year, after the first visit</p>
+        <p class="plan-mos" data-mos hidden>Plus mosquito treatment: {usd(mosquito)} each, {p.mosquitoWhen}. Included in the yearly figure.</p>
+        <dl>{rows.map(([l, f]) => <div><dt>{l}</dt><dd>{f(i)}</dd></div>)}</dl>
+        <a class:list={['btn', i.id !== p.recommended && 'is-line']} data-choose={i.id} href={`/quote/?visit=${i.id}&size=${sizes[0].value}`}>Choose {i.name.toLowerCase()}</a>
+      </article>
+    ))}
+  </div>
+  <dl class="plans-terms">{terms.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}<div><dt>To stop</dt><dd>{p.notice}</dd></div></dl>
+  <p class="fine">{e.disclaimer}{!full && <> <a href="/plans/">Compare everything, including one-time visits</a></>}</p>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-plans]')!, table = JSON.parse(root.dataset.plans!);
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+  root.addEventListener('change', () => {
+    const size = root.querySelector<HTMLInputElement>('[name=plan-size]:checked')!.value, m = root.querySelector<HTMLInputElement>('[data-mosquito]')!.checked;
+    root.querySelectorAll<HTMLElement>('[data-each]').forEach((el) => { el.textContent = usd(table[el.dataset.each!][size][0]); });
+    root.querySelectorAll<HTMLElement>('[data-year]').forEach((el) => { el.textContent = usd(m ? table[el.dataset.year!][size][1] : table[el.dataset.year!][size][0] * Number(el.dataset.visits)); });
+    root.querySelectorAll<HTMLElement>('[data-mos]').forEach((el) => { el.hidden = !m; });
+    root.querySelectorAll<HTMLAnchorElement>('[data-choose]').forEach((a) => { a.href = `/quote/?visit=${a.dataset.choose}&size=${size}${m ? '&mosquito=1' : ''}`; });
+  });
+</script>

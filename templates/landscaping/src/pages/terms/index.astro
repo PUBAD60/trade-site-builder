@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import site from '../../../site.config'; const b = site.brand.name, c = site.contact;
+---
+<Base title={`Terms | ${b}`} description={`Terms for using the ${b} website.`}>
+  <div class="wrap page-top"><h1>Terms</h1><div class="prose" style="margin-top:28px">
+    {site.demo && <p class="note">Sample text. A lawyer should check it before launch.</p>}
+    <h2>Prices on this site</h2><p>The upkeep range is an estimate based on what you enter. It becomes a price when we confirm it in writing. Building work has no price until you have a written scope.</p>
+    <h2>The 3D yard</h2><p>It shows a sample yard, not yours. Colors, plant sizes and layouts are a guide.</p>
+    <h2>Photos</h2><p>Photos show the kind of work described. Your result depends on your site and choices.</p>
+    <h2>Agreements</h2><p>Sending the form does not commit you to anything. A job starts only when both sides have signed a written scope.</p>
+    <h2>Contact</h2><p>{b}, {c.city}, {c.region}. <a href={`tel:${c.tel}`}>{c.phone}</a>. <a href={`mailto:${c.email}`}>{c.email}</a>.</p>
+  </div></div><div class="sec-tight"></div>
+</Base>

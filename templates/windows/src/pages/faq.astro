@@ -1,0 +1,6 @@
+---
+import Page from '../layouts/Page.astro'; import site from '../../site.config'; import Faq from '../components/Faq.astro';
+---
+<Page title={`Window replacement questions | ${site.brand.name}`} description="Cost, timing, fog between panes, insert or full-frame, frame materials, U-factor and deposits, answered in plain words." crumbs={[['Questions', '/faq/']]}>
+  <section class="phead"><div class="wrap split wide-r top-al"><div class="stack"><h1>What people ask us about windows</h1><p class="lead">If yours is not here, call {site.contact.phone}. A person answers, {site.contact.hours[0].days.toLowerCase().replace(/\b(m|f)/g, (l) => l.toUpperCase())}.</p></div><Faq items={site.faq} /></div></section>
+</Page>
