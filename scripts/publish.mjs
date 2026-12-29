@@ -38,5 +38,9 @@ const out = `${made.stdout}${made.stderr}`;
 if (made.status && !/already exists/i.test(out)) { console.error(out); process.exit(1); }
 if (!made.status) console.log('address:', out.match(/https:\/\/[^\s]+pages\.dev/)?.[0]);
 if (process.argv[3] === '--create-only') process.exit(0);
-const up = run('pages', 'deploy', dist, '--project-name', project, '--branch', branch, '--commit-dirty=true', '--force');
+// Cloudflare now and then answers with an internal error when many sites go up together. Then it is tried again, up to four times.
+let up; for (let i = 0; i < 4; i++) {
+  if (i) await new Promise((ok) => setTimeout(ok, i * 6000 + Math.random() * 4000));
+  up = run('pages', 'deploy', dist, '--project-name', project, '--branch', branch, '--commit-dirty=true', '--force'); if (!up.status) break;
+}
 console.log(`${up.stdout}${up.stderr}`.split('\n').filter((l) => /Success|complete|error/i.test(l)).join('\n')); process.exit(up.status ?? 1);
