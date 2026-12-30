@@ -11,7 +11,7 @@ const mark = (site.extra as any)?.lead?.mark ? '/logo.png' : ''; // the 160 px c
 {mark ? (
   <a href="/" class:list={['lb', cls, { dark: onDark }]} aria-label={`${site.brand.name}, home`}>
     <span class="lb-mark"><img src={mark} alt="" width="36" height="44" /></span>
-    {!(site.extra as any).lead.logoHasName && <span class="lb-name">{site.brand.name}</span>}
+    {!(site.extra as any).lead.logoHasName && site.brand.withName && <span class="lb-name">{site.brand.name}</span>}
   </a>
 ) : <Brand site={site} onDark={onDark} class={cls} />}
 <style>

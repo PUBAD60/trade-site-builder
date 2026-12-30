@@ -6,6 +6,10 @@ const toHex = (r, g, b) => '#' + [r, g, b].map((v) => Math.round(v).toString(16)
 export async function readLogo(file) {
   let img = sharp(file, { density: 300 }).ensureAlpha().resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true });
   let { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
+  // Black bars above and below, or left and right, come from a screenshot or a video frame: cut them off.
+  { const W = info.width, H = info.height, v = (x, y) => { const i = (y * W + x) * 4; return data[i + 3] > 250 ? Math.max(data[i], data[i + 1], data[i + 2]) : 255; }, row = (y, f) => { let n = 0; for (let x = 0; x < W; x++) if (f(v(x, y))) n++; return n / W; }, col = (x, f) => { let n = 0; for (let y = 0; y < H; y++) if (f(v(x, y))) n++; return n / H; }, black = (p) => p < 34, pale = (p) => p > 200;
+    const bars = (line, size) => { let a = 0, b = size - 1; while (a < size / 2 && line(a, black) > 0.985) a++; while (b > size / 2 && line(b, black) > 0.985) b--; return a > size * 0.02 && size - 1 - b > size * 0.02 && line(Math.min(a + 3, size - 1), pale) > 0.6 && line(Math.max(b - 3, 0), pale) > 0.6 ? [a + 2, b - 2] : null; };
+    const r = bars(row, H), c = r ? null : bars(col, W); if (r || c) { const [a, b] = r ?? c; ({ data, info } = await sharp(data, { raw: { width: W, height: H, channels: 4 } }).extract(r ? { left: 0, top: a, width: W, height: b - a + 1 } : { left: a, top: 0, width: b - a + 1, height: H }).raw().toBuffer({ resolveWithObject: true })); } }
   const { width: w, height: h } = info, at = (x, y) => (y * w + x) * 4, edge = [];
   for (let x = 0; x < w; x += Math.max(1, w >> 6)) edge.push(at(x, 0), at(x, h - 1));
   for (let y = 0; y < h; y += Math.max(1, h >> 6)) edge.push(at(0, y), at(w - 1, y));
@@ -14,8 +18,8 @@ export async function readLogo(file) {
     const med = [0, 1, 2].map((c) => edge.map((i) => data[i + c]).sort((a, b) => a - b)[edge.length >> 1]);
     const near = (i, t) => Math.abs(data[i] - med[0]) + Math.abs(data[i + 1] - med[1]) + Math.abs(data[i + 2] - med[2]) < t;
     const flat = edge.filter((i) => near(i, 36)).length / edge.length > 0.95;
-    if (flat && Math.min(...med) > 238) {
-      // White box around the logo: clear it from the edges inward, so white inside the logo stays.
+    if (flat && (Math.min(...med) > 238 || (Math.min(...med) > 165 && Math.max(...med) - Math.min(...med) < 14))) {
+      // White or light gray box around the logo: clear it from the edges inward, so white inside the logo stays.
       const seen = new Uint8Array(w * h), q = []; const push = (x, y) => { if (x >= 0 && y >= 0 && x < w && y < h && !seen[y * w + x]) { seen[y * w + x] = 1; if (near(at(x, y), 42)) q.push([x, y]); } };
       for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); } for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
       while (q.length) { const [x, y] = q.pop(); data[at(x, y) + 3] = 0; push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1); }
