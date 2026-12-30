@@ -193,6 +193,10 @@ export default {
     // Four pests in one row leave the form card half empty on wide screens, so they sit in two rows of two.
     if (shown.length <= 4) ctx.sub(I, 'facts={x.facts} />', 'facts={x.facts} />\n  <style is:global>@media(min-width:1001px){.op-form .qf.qf.qf-hero [data-tap] .qf-options{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>');
     if (ctx.ownHero) { const top = own('hero'); await ctx.photo('hero', top, 2400); ctx.sub(I, `photo={shot('technician')} tall={shot('technician-tall')} focus="30% 40%" focusPhone="30% 35%"`, `photo={shot('hero')} focus="${top.focus ?? '50% 50%'}" focusPhone="${top.focusPhone ?? '50% 50%'}"`); }
+    else { // a man with a sprayer is wrong at the top of a trapper's or a bee rescue's page
+      const named = brief.facts.name?.value ?? '', calm = /wildlife|critter|trapp(er|ing)|animal (control|removal)/i.test(named) ? ['atticroom', '62% 50%', '66% 50%'] : /honey ?bee|bee (rescue|removal|relocation)/i.test(named) ? ['bungalow', '50% 60%', '50% 60%'] : null;
+      if (calm) ctx.sub(I, `photo={shot('technician')} tall={shot('technician-tall')} focus="30% 40%" focusPhone="30% 35%"`, `photo={shot('${calm[0]}')} focus="${calm[1]}" focusPhone="${calm[2]}"`);
+    }
     ctx.sub(I, /const first: \[string, string\]\[\] = \[[^\n]*\];/, `const first: [string, string][] = ${JSON.stringify([['Walk around with you', 'Outside first, then the rooms where you saw something.'], ['Show you what we found', 'The gap, the nest or the droppings, so you see it too.'], ['Agree on the price', 'Nothing starts until you have said yes.'], ['Treat and close up', 'Treatment where pests travel and hide, and the small gaps pointed out.'], ['Tell you when to go back in', 'The product label sets the time. We tell you before we leave.']])}, work = (x as any).lead.work as any[];`);
     ctx.sub(I, '<p>Allow about an hour. You do not need to clean first. We have seen worse.</p>', '<p>You do not need to clean first. We have seen worse.</p>');
     const zipNo = 'We are not sure about that ZIP. Call and we will tell you straight.';
