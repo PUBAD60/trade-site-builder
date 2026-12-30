@@ -162,7 +162,7 @@ export default {
     const story = f('story') || '';
     Object.assign(x, {
       hero: { title: f('headline') || heroCopy('pest-control', city, brief.services.map((s) => s.key)).title, text: f('intro') || heroCopy('pest-control', city, brief.services.map((s) => s.key)).text },
-      ...(why ? { why: { title: why.title, lead: why.lead, items: why.items, caption: why.photo?.caption ?? '', photo: why.photo ? 'why_own' : '', price: why.price ?? '' } } : {}),
+      ...(why ? { why: { title: why.title, lead: why.lead, items: why.items, caption: why.photo?.caption ?? '', photo: why.photo ? 'why_own' : '', logo: Boolean(why.photo?.logo), price: why.price ?? '' } } : {}),
       picks: shown, facts, projects: [], team: [], reentry: 'until the product has dried', inspection: '',
       plans: { items: [], returnWindow: '', responseTime: '', recommended: '' },
       local: { healthDept: 'Your local health department', healthDeptUrl: '', batAdviceUrl: base.extra.local.batAdviceUrl, regulator: '', regulatorUrl: '', wdo: 'wood-destroying insect report', batSeason: 'Bats are not shut out while their young cannot fly, usually in early summer. Some states set dates for this.', seasons: [] },
@@ -226,9 +226,9 @@ export default {
     if (why) {
       const sec = `<section class="sec promise why" id="why"><div class="wrap promise-in">
     <div><h2>{site.extra!.why.title}</h2><p class="lead">{site.extra!.why.lead}</p><dl class="why-list">{site.extra!.why.items.map((w: any) => <div><dt>{w.title}</dt><dd>{w.text}</dd></div>)}</dl></div>
-    {site.extra!.why.photo && <figure class="why-pic"><Photo photos={photos} id={site.extra!.why.photo} sizes="(min-width: 900px) 45vw, 100vw" class="promise-photo" />{site.extra!.why.caption && <figcaption>{site.extra!.why.caption}</figcaption>}</figure>}
+    {site.extra!.why.photo && <figure class:list={["why-pic", site.extra!.why.logo && "is-logo"]}><Photo photos={photos} id={site.extra!.why.photo} sizes="(min-width: 900px) 45vw, 100vw" class="promise-photo" />{site.extra!.why.caption && <figcaption>{site.extra!.why.caption}</figcaption>}</figure>}
   </div></section>
-  <style is:global>.why-list{display:grid;gap:0;margin:8px 0 0}.why-list>div{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--on-dark) 28%,transparent)}.why-list dt{font-weight:700;font-size:1.3rem;line-height:1.3}.why-list dd{margin:6px 0 0;line-height:1.5}.why-pic{margin:0}.why-pic figcaption{margin-top:12px;font-size:1rem}</style>`;
+  <style is:global>.why-list{display:grid;gap:0;margin:8px 0 0}.why-list>div{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--on-dark) 28%,transparent)}.why-list dt{font-weight:700;font-size:1.3rem;line-height:1.3}.why-list dd{margin:6px 0 0;line-height:1.5}.why-pic{margin:0}.why-pic.is-logo img{background:none!important;border-radius:0}.why-pic figcaption{margin-top:12px;font-size:1rem}</style>`;
       ctx.sub(I, '  <section class="sec"><AreaMap', `  ${sec}\n\n  <section class="sec"><AreaMap`);
       ctx.sub('src/pages/about.astro', '  <section class="sec"><div class="wrap split"><div class="split-head"><h2>Check us before you book</h2>', `  ${sec}\n  <section class="sec"><div class="wrap split"><div class="split-head"><h2>Check us before you book</h2>`);
     }
