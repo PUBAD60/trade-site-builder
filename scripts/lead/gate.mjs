@@ -14,7 +14,7 @@ export function baseTraces(base, extra = []) {
   const d = digits(base.contact.phone); if (d.length === 10) T.add(`#${d}`); // # = compare digits only
   return [...T];
 }
-const visible = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const visible = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 export function gate({ dir, base, site, brief, adapter, reviews, work }) {
   const dist = `${dir}/dist`, bad = [], own = JSON.stringify(brief).toLowerCase(), files = walk(dist), text = files.filter((f) => /\.(html|js|css|xml|txt|svg|json)$/.test(f));
@@ -24,7 +24,7 @@ export function gate({ dir, base, site, brief, adapter, reviews, work }) {
   const phones = traces.filter((t) => t[0] === '#').map((t) => t.slice(1));
   for (const f of text) {
     // Escaped text in scripts and attributes is checked too, not only what a visitor reads.
-    const raw = fs.readFileSync(`${dist}/${f}`, 'utf8').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\\u2019/g, '’');
+    const raw = fs.readFileSync(`${dist}/${f}`, 'utf8').replace(/&#39;|&#x27;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\\u2019/g, '’');
     // A bundled script or a style sheet can hold a number that looks like a ZIP code.
     const code = /\.(js|css|svg)$/.test(f);
     for (const [t, re] of res) if (!(code && /^\d+$/.test(t)) && re.test(raw)) fail(f, `trace of the base business: "${t}"`);

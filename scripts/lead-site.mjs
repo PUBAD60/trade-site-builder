@@ -30,7 +30,9 @@ if (!ready.includes(brief.trade)) stop(`no lead adapter for "${brief.trade}" yet
 const adapter = (await import(`./lead/${brief.trade}.mjs`)).default, src = `${ROOT}/templates/${adapter.base}`;
 const base = (await import(pathToFileURL(`${src}/site.config.ts`).href)).default;
 
-const reviews = brief.reviews.filter((r) => r.confirmed && r.text && r.name && r.source).slice(0, 3);
+// A joke, a meme or bad language in a review never goes on a business's site.
+const odd = /\b(memes?|gay|sex\w*|porn|fuck\w*|shit\w*|bitch\w*|ass(hole)?|damn\w*|crap\w*|super mario|lmao)\b/i;
+const reviews = brief.reviews.filter((r) => r.confirmed && r.text && r.name && r.source && !odd.test(r.text)).slice(0, 3);
 const areas = brief.areas.filter((a) => a.confirmed).map((a) => ({ slug: slugify(a.name), name: a.name, zips: a.zips ?? [], ...(a.note ? { note: a.note } : {}) }));
 const own = brief.photos.filter((p) => p.own === true), work = (await withoutTwins(own.filter((p) => (p.use ?? ['work']).includes('work')), (p) => `${dir}/${p.file}`)).map((p) => ({ id: `own_${slugify(p.id).replace(/-/g, '_')}`, file: p.file, alt: p.alt, title: p.title ?? '', by: p.by ?? '' }));
 for (const p of brief.photos) { if (!p.alt) stop(`photo "${p.id}" has no alt text`); if (typeof p.own !== 'boolean') stop(`photo "${p.id}" must say own: true or own: false`); if (!fs.existsSync(`${dir}/${p.file}`)) stop(`photo file not found: templates/${slug}/${p.file}`); }
@@ -182,7 +184,7 @@ function betterProof(node, proof, services) {
 }
 /** "About the business", just above the map: the facts we can prove and up to three things customers praise, in their words. */
 function aboutBlock(brief, f, work, reviews) {
-  const b = brief.about ?? {}, shown = reviews.map((r) => r.text), says = (b.says ?? []).filter((s, _i, all) => all.length < 3 || !shown.some((t) => t.includes(s.quote))), n = f('reviewCount'), city = f('city');
+  const b = brief.about ?? {}, shown = reviews.map((r) => r.text), says = (b.says ?? []).filter((s) => !odd.test(s.quote)).filter((s, _i, all) => all.length < 3 || !shown.some((t) => t.includes(s.quote))), n = f('reviewCount'), city = f('city');
   if (!says.length && !f('story') && !n) return null;
   const photo = work.find((w) => brief.photos.some((p) => p.file === w.file && p.use?.includes('about'))) ?? work[1] ?? work[0];
   const own = brief.copy ?? {};

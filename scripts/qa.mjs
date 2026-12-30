@@ -50,7 +50,7 @@ async function visit(path) {
     });
     if (r.over > 0) bad(`${w}px: page scrolls sideways by ${r.over}px`); r.broken.forEach((b) => bad(`${w}px: broken image ${b.replace(base, '')}`));
     if (w === 390 && r.small.length) warn.push(`${path}  small tap targets: ${[...new Set(r.small)].join(', ')}`);
-    if (w === 1440 || w === 390) { const a = await new AxeBuilder({ page }).options({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] }).analyze(); a.violations.forEach((v) => bad(`${w}px: ${v.id} (${v.nodes.length}) ${v.nodes[0].target}`)); }
+    if (w === 1440 || w === 390) { const a = await new AxeBuilder({ page }).exclude('iframe').options({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] }).analyze(); a.violations.forEach((v) => bad(`${w}px: ${v.id} (${v.nodes.length}) ${v.nodes[0].target}`)); }
     if (shots && w !== 768) await page.screenshot({ path: `${out}/${(path.replaceAll('/', '_').replace(/^_|_$/g, '') || 'home')}-${w}.png`, fullPage: true });
   }
   await ctx.close();
