@@ -5,6 +5,6 @@ import site from '../../site.config'; import Base from '../layouts/Base.astro'; 
 <Base title="Customer reviews" description={`What people around ${site.contact.city} say about their visits, by pest and area.`}>
   <div class="wrap"><Crumbs items={[]} here="Reviews" /></div>
   <section class="head"><div class="wrap"><div class="head-in"><h1>What people said after the visit</h1><p class="lead">Each one says which pest and which part of town.</p>{site.demo && <p class="fine">These are sample reviews. They are here to show the layout and are not from real customers.</p>}</div></div></section>
-  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap reviews"><ReviewCards site={site} items={site.reviews} /></div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap"><ReviewCards site={site} items={site.reviews} /></div></section>
   <Cta title="Your turn?" body="Tell us what you saw and we will take it from there." />
 </Base>

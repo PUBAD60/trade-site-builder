@@ -18,6 +18,7 @@ const onGoogle = (r: any) => demo || !r.source || /google/i.test(r.source);
   .gc-list{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.gc-list[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-list[data-n="1"]{grid-template-columns:minmax(0,44rem)}
   .gc-list li{display:flex;flex-direction:column;gap:18px;min-width:0;margin:0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg,16px)}
   .gc-top{display:flex;align-items:center;justify-content:space-between}.gc-list blockquote{margin:0;padding:0;border:0;font:inherit;font-size:1.0625rem;font-weight:400;line-height:1.6;letter-spacing:0;color:var(--ink)}
+  .gc .hstars{position:relative;display:inline-block;flex:none;width:100px;height:20px}.gc .hstars svg{position:absolute;inset:0;width:100px;height:20px;fill:color-mix(in srgb,var(--ink) 20%,transparent)}.gc .hstars svg.on{fill:var(--star,#f0a000);clip-path:inset(0 calc(100% - var(--r)) 0 0)}
   .gc-who{display:flex;align-items:center;gap:12px;margin-top:auto}.gc-who i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--rhy-base,#fff));font-style:normal;font-weight:600}
   .gc-who p{display:grid;margin:0;line-height:1.35;min-width:0}.gc-who b{font-weight:600;overflow-wrap:anywhere}.gc-who span{color:var(--muted)}.gc-who a{color:inherit;min-height:28px;display:inline-flex;align-items:center;text-underline-offset:.25em}
   .rv-one .gc-list{grid-template-columns:minmax(0,1fr)}

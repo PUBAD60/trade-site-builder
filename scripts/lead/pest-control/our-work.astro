@@ -5,6 +5,7 @@ const work = (site.extra as any).lead.work as { id: string; alt: string; title: 
 <Base title="Our work" description={`Photos from pest control jobs by ${site.brand.name} around ${site.contact.city}.`}>
   <div class="wrap"><Crumbs items={[]} here="Our work" /></div>
   <section class="head"><div class="wrap"><div class="head-in"><h1>Our work</h1><p class="lead">Every photo on this page is from one of our own jobs.</p></div></div></section>
-  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap cards is-odd">{work.map((p) => <figure class="card" style="margin:0"><Photo photos={photos} id={p.id} sizes="(min-width: 640px) 46vw, 100vw" /><h2>{p.title || p.alt}</h2></figure>)}</div></section>
+  <section style="padding-bottom:clamp(64px,8vw,112px)"><div class="wrap cards is-odd">{work.map((p) => <figure class="card is-work" style="margin:0"><Photo photos={photos} id={p.id} sizes="(min-width: 640px) 46vw, 100vw" /><h2>{p.title || p.alt}</h2></figure>)}</div></section>
   <Cta title="Got one like these?" body="Tell us the room and the sign." href="/find/" label="Start the house check" />
+  <style is:global>.is-work img{object-position:50% 18%}</style>
 </Base>

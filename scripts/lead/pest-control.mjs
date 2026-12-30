@@ -145,7 +145,8 @@ export default {
 
     // Facts for the opening: four true ones.
     const rating = f('rating') && f('reviewCount');
-    const facts = [rating && { icon: 'google', title: `${Number(f('rating')).toFixed(1)} on Google`, text: `from ${f('reviewCount')} reviews`, href: '/reviews/' }, f('since') && { icon: 'clock', title: `Since ${f('since')}`, text: `based in ${city}` },
+    const why = brief.why; // optional: what the owner says sets them apart, each with its source in the brief
+    const facts = [rating && { icon: 'google', title: `${Number(f('rating')).toFixed(1)} on Google`, text: `from ${f('reviewCount')} reviews`, href: '/reviews/' }, ...(why?.facts ?? []), f('since') && { icon: 'clock', title: `Since ${f('since')}`, text: `based in ${city}` },
       f('credentials') && { icon: 'shield', title: f('credentials').split(',')[0].trim(), text: f('credentials').split(',').slice(1).join(' and').trim() || `in ${city}` },
       { icon: 'pin', title: `Based in ${city}`, text: [f('street'), f('postal')].filter(Boolean).join(', ') || f('state') || f('region') }, { icon: 'phone', title: 'Call us', text: f('phone'), href: `tel:+1${f('phone').replace(/\D/g, '')}` },
       { icon: 'turn', title: 'House check', text: 'see what it probably is', href: '#house' }].filter(Boolean).slice(0, 4);
@@ -154,12 +155,14 @@ export default {
     // Their own photos.
     const own = (u) => brief.photos.find((p) => p.own && p.use?.includes(u));
     const aboutPic = own('about'); if (aboutPic) await ctx.photo('about_own', aboutPic, 1600);
+    if (why?.photo) await ctx.photo('why_own', why.photo, 1200);
     // Town cards say their photos are stock, so their own photos stay out of them.
     const stockAreas = ['brandon', 'bungalow', 'patio', 'porch', 'eaves'], areaPhoto = Object.fromEntries(ctx.areas.map((a, i) => [a.slug, stockAreas[i % stockAreas.length]]));
     const areaNote = Object.fromEntries(ctx.areas.map((a) => [a.slug, a.name === city ? 'Where we are based' : `Near ${city}`]));
     const story = f('story') || '';
     Object.assign(x, {
       hero: { title: f('headline') || heroCopy('pest-control', city, brief.services.map((s) => s.key)).title, text: f('intro') || heroCopy('pest-control', city, brief.services.map((s) => s.key)).text },
+      ...(why ? { why: { title: why.title, lead: why.lead, items: why.items, caption: why.photo?.caption ?? '', photo: why.photo ? 'why_own' : '', price: why.price ?? '' } } : {}),
       picks: shown, facts, projects: [], team: [], reentry: 'until the product has dried', inspection: '',
       plans: { items: [], returnWindow: '', responseTime: '', recommended: '' },
       local: { healthDept: 'Your local health department', healthDeptUrl: '', batAdviceUrl: base.extra.local.batAdviceUrl, regulator: '', regulatorUrl: '', wdo: 'wood-destroying insect report', batSeason: 'Bats are not shut out while their young cannot fly, usually in early summer. Some states set dates for this.', seasons: [] },
@@ -168,7 +171,8 @@ export default {
 
     // Questions: true anywhere, and only about work they do.
     const faq = [
-      { q: 'How much does pest control cost?', a: 'It depends on the pest, the size of the home and how far it has spread. Call {phone} or send the form with a photo, and we will tell you what we think it needs.' },
+      ...(why?.faq ?? []),
+      ...(why?.faq?.some((x) => x.q === 'How much does pest control cost?') ? [] : [{ q: 'How much does pest control cost?', a: 'It depends on the pest, the size of the home and how far it has spread. Call {phone} or send the form with a photo, and we will tell you what we think it needs.' }]),
       { q: 'Is one treatment enough, or do I need regular visits?', a: 'One visit is often enough for a single nest or a fresh ant trail. If the same bugs come back every year, regular visits can make more sense. We will tell you which we think fits.' },
       { q: 'When can children and pets go back in?', a: 'When treated areas are dry, and not before the time on the product label. We tell you the time for the product we use.' },
       ...(has('termite-treatment') ? [{ q: 'How do I know if it is termites or flying ants?', a: 'Look at the waist and the wings. Ants have a narrow waist and uneven wings. Termites have a straight body and four equal wings. Keep one on clear tape and send a photo.' }] : []),
@@ -213,9 +217,21 @@ export default {
     // Their own work: three photos in a row, or one beside its heading.
     const workSec = !ctx.work.length ? '' : ctx.work.length === 1
       ? '{work.length > 0 && <section class="sec"><div class="wrap lead-work-one"><div class="sec-head" style="margin:0"><h2>Our work</h2><p>{work[0].title || work[0].alt}. A photo from one of our own jobs.</p></div><div class="card"><Photo photos={photos} id={work[0].id} sizes="(min-width: 900px) 56vw, 100vw" /></div></div></section>}\n  '
-      : '{work.length > 0 && <section class="sec"><div class="wrap"><div class="sec-head"><h2>Our work</h2><p>Photos from our own jobs.</p></div><div class="cards">{work.slice(0, 2).map((p: any) => <a class="card" href="/our-work/"><Photo photos={photos} id={p.id} sizes="(min-width: 640px) 46vw, 100vw" /><h3>{p.title || p.alt}</h3></a>)}</div>{work.length > 2 && <p style="margin-top:24px"><a class="link" href="/our-work/">See all our work</a></p>}</div></section>}\n  ';
+      : '{work.length > 0 && <section class="sec"><div class="wrap"><div class="sec-head"><h2>Our work</h2><p>Photos from our own jobs.</p></div><div class="cards">{work.slice(0, 2).map((p: any) => <a class="card is-work" href="/our-work/"><Photo photos={photos} id={p.id} sizes="(min-width: 640px) 46vw, 100vw" /><h3>{p.title || p.alt}</h3></a>)}</div>{work.length > 2 && <p style="margin-top:24px"><a class="link" href="/our-work/">See all our work</a></p>}</div></section>}\n  ';
     ctx.sub(I, '<section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>Questions we get on the phone</h2>', `${workSec}<section class="sec is-ruled"><div class="wrap split"><div class="split-head"><h2>Questions we get on the phone</h2>`);
+    ctx.sub(I, '</Base>', '  <style is:global>.is-work img{object-position:50% 18%}</style>\n</Base>'); // heads stay in the picture
     ctx.sub(I, '<Faq items={[1, 3, 7, 0, 8].map((i) => site.faq[i])} />', '<Faq items={site.faq.slice(0, 5)} />');
+
+    // Why people pick them: only when the brief has it. After the first visit steps, and again on the about page.
+    if (why) {
+      const sec = `<section class="sec promise why" id="why"><div class="wrap promise-in">
+    <div><h2>{site.extra!.why.title}</h2><p class="lead">{site.extra!.why.lead}</p><dl class="why-list">{site.extra!.why.items.map((w: any) => <div><dt>{w.title}</dt><dd>{w.text}</dd></div>)}</dl></div>
+    {site.extra!.why.photo && <figure class="why-pic"><Photo photos={photos} id={site.extra!.why.photo} sizes="(min-width: 900px) 45vw, 100vw" class="promise-photo" />{site.extra!.why.caption && <figcaption>{site.extra!.why.caption}</figcaption>}</figure>}
+  </div></section>
+  <style is:global>.why-list{display:grid;gap:0;margin:8px 0 0}.why-list>div{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--on-dark) 28%,transparent)}.why-list dt{font-weight:700;font-size:1.3rem;line-height:1.3}.why-list dd{margin:6px 0 0;line-height:1.5}.why-pic{margin:0}.why-pic figcaption{margin-top:12px;font-size:1rem}</style>`;
+      ctx.sub(I, '  <section class="sec"><AreaMap', `  ${sec}\n\n  <section class="sec"><AreaMap`);
+      ctx.sub('src/pages/about.astro', '  <section class="sec"><div class="wrap split"><div class="split-head"><h2>Check us before you book</h2>', `  ${sec}\n  <section class="sec"><div class="wrap split"><div class="split-head"><h2>Check us before you book</h2>`);
+    }
 
     // Footer: no empty email line or hours table.
     if (!f('email')) ctx.sub(B, '<br /><a href={`mailto:${c.email}`}>{c.email}</a>', '');
@@ -238,7 +254,7 @@ export default {
     ctx.sub(SI, /<h1>Services and what they cost<\/h1><p class="lead">[\s\S]*?<\/p>/, '<h1>Pick the pest, see how we deal with it</h1><p class="lead">Each page covers what the job involves, what is usually separate and what sets the price. We tell you the price before any work starts.</p>');
     ctx.sub(SI, '<b>{s.price}</b>', '');
     ctx.sub(SS, '`${s.short} ${s.price}. What is included, what is not, and how the visit goes.`', '`${s.short} What it involves, and how the visit goes.`');
-    ctx.sub(SS, /<section class="sec is-tint"><div class="wrap price">[\s\S]*?<\/div><\/section>/, '<section class="sec is-tint"><div class="wrap price">\n    <div><h2>What sets the price</h2><p>We tell you the price before any work starts. A photo or a short call is often enough to give you an idea.</p></div>\n    <div><h3>It depends on</h3><ul class="ticks">{s.movers.map((x: string) => <li><span>{x}</span></li>)}</ul></div>\n  </div></section>');
+    ctx.sub(SS, /<section class="sec is-tint"><div class="wrap price">[\s\S]*?<\/div><\/section>/, '<section class="sec is-tint"><div class="wrap price">\n    <div><h2>What sets the price</h2><p>We tell you the price before any work starts. A photo or a short call is often enough to give you an idea.</p>{site.extra!.why?.price && <p><b>{site.extra!.why.price}</b></p>}</div>\n    <div><h3>It depends on</h3><ul class="ticks">{s.movers.map((x: string) => <li><span>{x}</span></li>)}</ul></div>\n  </div></section>');
     ctx.sub(SS, '<h2>Included</h2>', '<h2>What it involves</h2>'); ctx.sub(SS, '<h2>Not included</h2>', '<h2>Usually a separate job</h2>');
     ctx.sub(SS, 'Tap through a few questions. We call back during business hours, usually within a couple of hours.', 'Tap through a few questions, and we will call you back.');
 
@@ -277,11 +293,12 @@ export default {
     ctx.sub(U, /<ul class="signs">[\s\S]*?<\/ul>/, `<ul class="signs">\n    ${urgentItems.join('')}</ul>`);
     if (!f('hours')) ctx.sub(U, /<p class="fine" style="margin-top:14px">We answer during business hours:[\s\S]*?<\/p>/, '<p class="fine" style="margin-top:14px">If nobody answers, leave a message or send the short request.</p>');
     ctx.sub(U, 'It is free and open day and night.', 'It is free and always open.');
+    if (Array.isArray(f('hours')) && f('hours').length === 1 && /24 hours/i.test(f('hours')[0].time)) ctx.sub(U, /We answer during business hours: \{[^\n]*?\.join\('\. '\)\}\./, 'We are open 24 hours, Monday to Sunday.');
     ctx.sub('src/pages/thank-you.astro', 'We answer during business hours, usually within a couple of hours. If it cannot wait, call', 'We will call you back. If it cannot wait, call');
     const RV = 'src/pages/reviews.astro';
     ctx.sub(RV, 'say about their visits, by pest and area.', 'say about working with us.');
     ctx.sub(RV, /<p class="lead">Each one says which pest and which part of town\.<\/p>\{site\.demo && <p class="fine">[^<]*<\/p>\}/, '<p class="lead">Short extracts from Google. {site.extra!.google && <a href={site.extra!.google} target="_blank" rel="noopener">Read them all there</a>}</p>');
-    if (!n) ctx.sub(RV, /<section style="padding-bottom:clamp\(64px,8vw,112px\)"><div class="wrap reviews[\s\S]*?<\/section>/, '');
+    if (!n) ctx.sub(RV, /<section style="padding-bottom:clamp\(64px,8vw,112px\)"><div class="wrap"><ReviewCards[\s\S]*?<\/section>/, '');
     ctx.sub('src/pages/faq.astro', 'description="Prices, contracts, pets and children, preparing for a visit, termites, bed bugs and home-sale reports, answered plainly."', 'description="Prices, pets and children, preparing for a visit and more, answered plainly."');
     const TE = 'src/pages/terms.astro';
     ctx.sub(TE, 'The terms for quotes, visits, plans and canceling with', 'The terms for quotes and visits with');
@@ -307,6 +324,7 @@ export default {
       ],
       topics: [
         { words: ['cost', 'price', 'how much', 'visit+cost'], faq: 'How much does pest control cost' },
+        ...(why?.faq ?? []).filter((q) => q.words).map((q) => ({ words: q.words, faq: q.q.replace(/\?$/, '') })),
         { words: ['one treatment', 'plan', 'one time', 'quarterly', 'monthly', 'regular'], faq: 'Is one treatment enough' },
         { words: ['kids', 'children', 'pet', 'dog', 'cat', 'safe', 'baby'], faq: 'When can children and pets' },
         { words: ['prepare', 'prep', 'before you come', 'get ready'], faq: 'How do I prepare', link: { label: 'How to prepare', href: '/prepare/' } },
