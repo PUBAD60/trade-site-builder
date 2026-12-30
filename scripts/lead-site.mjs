@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 import { ROOT, SOURCES, stop, walk, slugify, digits, fact } from './lead/util.mjs';
-import { palette, checkPalette } from './lead/palette.mjs';
+import { palette, checkPalette, contrast } from './lead/palette.mjs';
 import { writeLogo, readLogo } from './lead/logo.mjs';
 import { gate } from './lead/gate.mjs';
 
@@ -107,7 +107,9 @@ async function make() {
 
   // Long names have to fit beside the menu button on a phone. Logos, two reviews or three facts change a few grids.
   const long = brand.name.length, size = long > 26 ? 1.05 : long > 20 ? 1.15 : long > 15 ? 1.3 : 0;
-  write('src/styles/lead.css', `/* Made by lead-site.mjs. Loaded last. */\n.brand{min-width:0}${logo ? `.brand img{height:48px;max-width:190px}${brand.withName ? '.brand{gap:10px;white-space:normal}.brand img{height:44px;flex:none}.brand span{font-size:1.125rem;line-height:1.12;max-width:11em;overflow-wrap:anywhere}@media(max-width:760px){.brand span{font-size:1rem;max-width:44vw}}' : ''}` : `.brand span{overflow-wrap:anywhere}${size ? `.brand{white-space:normal;line-height:1.12}.brand span{max-width:15em}@media(max-width:760px){.brand{font-size:${size}rem;max-width:62vw}}` : ''}`}\n${typeof adapter.css === 'function' ? adapter.css(brief.services.length) : adapter.css ?? ''}\n${heroOk && heroPhoto.height ? `@media(min-width:1000px){.op-pic img{height:${heroPhoto.height}}}\n` : ''}`); // a taller top photo keeps a face or a sign clear of the quote card
+  // The windows design has a panel in the accent color with dark words on it. A dark brand color needs light words there.
+  const on = brief.trade !== 'windows' || contrast('#26343d', colors.accent) >= 4.5 ? '' : contrast('#101010', colors.accent) >= 4.5 ? '#101010' : '#ffffff';
+  write('src/styles/lead.css', `/* Made by lead-site.mjs. Loaded last. */\n${on ? `.wf .hstack,.wf .hstack .h2,.wf .hstack .hp{color:${on}}.wf .hstack .hbtn,.wf .hstack .hbtn:hover{background:#fff;border-color:#fff;color:#101010}\n` : ''}.brand{min-width:0}${logo ? `.brand img{height:48px;max-width:190px}${brand.withName ? '.brand{gap:10px;white-space:normal}.brand img{height:44px;flex:none}.brand span{font-size:1.125rem;line-height:1.12;max-width:11em;overflow-wrap:anywhere}@media(max-width:760px){.brand span{font-size:1rem;max-width:44vw}}' : ''}` : `.brand span{overflow-wrap:anywhere}${size ? `.brand{white-space:normal;line-height:1.12}.brand span{max-width:15em}@media(max-width:760px){.brand{font-size:${size}rem;max-width:62vw}}` : ''}`}\n${typeof adapter.css === 'function' ? adapter.css(brief.services.length) : adapter.css ?? ''}\n${heroOk && heroPhoto.height ? `@media(min-width:1000px){.op-pic img{height:${heroPhoto.height}}}\n` : ''}`); // a taller top photo keeps a face or a sign clear of the quote card
 
   // 5. Pages that would be empty or untrue are left out, along with every link to them.
   const drop = [...(adapter.dropAlways ?? []), ...(work.length ? [] : [adapter.workRoute]), ...(areas.length > 1 ? [] : ['/areas/']), ...(f('rating') && f('reviewCount') ? [] : ['/reviews/'])];

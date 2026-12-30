@@ -11,13 +11,13 @@ const mark = (site.extra as any)?.lead?.mark ? '/logo.png' : ''; // the 160 px c
 {mark ? (
   <a href="/" class:list={['lb', cls, { dark: onDark }]} aria-label={`${site.brand.name}, home`}>
     <span class="lb-mark"><img src={mark} alt="" width="36" height="44" /></span>
-    {!(site.extra as any).lead.logoHasName && site.brand.withName && <span class="lb-name">{site.brand.name}</span>}
+    {!(site.extra as any).lead.logoHasName && site.brand.withName && <span class:list={['lb-name', { long: site.brand.name.length > 20 }]}>{site.brand.name}</span>}
   </a>
 ) : <Brand site={site} onDark={onDark} class={cls} />}
 <style>
   .lb{display:inline-flex;align-items:center;gap:11px;min-height:48px;text-decoration:none;color:var(--primary)}
   .lb-mark{display:flex;flex:none}
-  .lb-mark img{display:block;height:44px;width:auto}
+  .lb-mark img{display:block;height:44px;width:auto;max-width:min(230px,58vw);object-fit:contain}
   .lb-name{font-family:var(--font-display);font-weight:700;font-size:1.45rem;line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
   .lb.dark{color:inherit}
   .lb.dark .lb-mark{padding:5px 7px;background:#fff;border-radius:var(--r-sm)}
@@ -25,4 +25,6 @@ const mark = (site.extra as any)?.lead?.mark ? '/logo.png' : ''; // the 160 px c
   .lb:hover .lb-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
   @media (max-width:560px){.lb{gap:9px}.lb-mark img{height:38px}.lb-name{font-size:1.15rem}}
   @media (max-width:430px){.lb-name{white-space:normal;font-size:1.1rem;line-height:1.02;max-width:5.6em}}
+  .lb-name.long{white-space:normal;font-size:1.15rem;line-height:1.08;max-width:12em;overflow-wrap:break-word}
+  @media (max-width:430px){.lb-name.long{font-size:1.02rem;max-width:55vw}}
 </style>
