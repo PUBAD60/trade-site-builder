@@ -100,7 +100,7 @@ async function make() {
   // 4. Logo and colors. The color comes from the brief, or else from the logo.
   const brand = { name: f('name'), short: f('name') }, logo = f('logo');
   let color = f('brandColor'); if (logo && !color) color = (await readLogo(at(logo))).color;
-  const colors = { ...palette(color, base.theme.colors), ...(brief.colors ?? {}) }, weak = checkPalette(color ? colors : { ...colors, accent: colors.primary }); if (weak.length) throw new Error(`palette fails: ${JSON.stringify(weak)}`);
+  const design = base.theme.colors, plain = !color && checkPalette({ ...design, accent: design.primary }).length ? palette(design.primary, design) : palette(color, design), colors = { ...plain, ...(brief.colors ?? {}) }, weak = checkPalette(color ? colors : { ...colors, accent: colors.primary }); if (weak.length) throw new Error(`palette fails: ${JSON.stringify(weak)}`);
   if (logo) { const L = await writeLogo(at(logo), at('public'), colors.dark); Object.assign(brand, { logo: '/logo.png', logoOnDark: '/logo-dark.png' }, L.square ? { favicon: '/favicon.png' } : {}, L.ratio < 1.7 ? { withName: true } : {}); } // a square or tall logo is too small to read in the header, so the name stands beside it
 
   // Long names have to fit beside the menu button on a phone. Logos, two reviews or three facts change a few grids.
