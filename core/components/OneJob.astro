@@ -3,7 +3,7 @@
 import type { SiteConfig } from '../lib/config'; import Photo from './Photo.astro';
 interface Props { site: SiteConfig; photos: Record<string, any>; alt?: boolean }
 const { site, photos, alt } = Astro.props, j = (site.extra as any)?.oneJob as { title: string; problem: string; work: string; after: string; quote: string; name: string; photo?: string } | undefined;
-const pic = j?.photo && photos[j.photo] ? j.photo : '', rows = j ? [['What was wrong', j.problem], ['What we did', j.work], ['How it ended', j.after]].filter(([, t]) => t) : [];
+const pic = j?.photo && photos[j.photo] ? j.photo : '', rows = j ? [['What they needed', j.problem], ['What we did', j.work], ['How it ended', j.after]].filter(([, t]) => t) : [];
 ---
 {j && <section class:list={['abus', 'ojob', { alt }]} id="one-job"><div class="wrap abus-in">
   <div class="ojob-s"><h2>{j.title}</h2><p class="ojob-q">“{j.quote}”</p><p class="ojob-n">{j.name}, on Google</p></div>
