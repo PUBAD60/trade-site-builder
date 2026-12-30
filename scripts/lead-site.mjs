@@ -19,6 +19,17 @@ if (!slug || !/^[a-z0-9-]+$/.test(slug)) stop('give the slug, for example: node 
 if (SOURCES.includes(slug)) stop(`${slug} is a source template. This tool never writes to it.`);
 const dir = `${ROOT}/templates/${slug}`, STARTER = '// STARTER made by lead-site.mjs. Take this line out once the file is written for this business, and it will be kept.';
 if (!fs.existsSync(`${dir}/brief.json`)) stop(`no templates/${slug}/brief.json. Run lead-brief.mjs first.`);
+/** The picture phones show under a texted link: the site's own top photo, cut to 1200 by 630. */
+async function linkPicture(dir) {
+  const home = fs.readFileSync(`${dir}/dist/index.html`, 'utf8'), ids = [...home.slice(Math.max(0, home.indexOf('<main'))).matchAll(/\/photos\/([\w-]+?)-\d+\.(?:webp|avif)/g)].map((m) => m[1].replace(/-tall$/, ''));
+  const from = [...new Set([...ids, 'hero'])].flatMap((id) => ['1600', '1400', '1200', '800'].map((w) => `${dir}/dist/photos/${id}-${w}.webp`)).find((f) => fs.existsSync(f)); if (!from) return console.log('note: no top photo found for the link picture.');
+  // Cut around the point the page itself keeps in view, else the middle.
+  const spot = (brief.photos?.find((p) => p.own && p.use?.includes('hero'))?.focus ?? '').match(/(\d+)% (\d+)%/)?.slice(1).map(Number) ?? [50, 50], m = await sharp(from).metadata(), k = Math.max(1200 / m.width, 630 / m.height), W = Math.max(1200, Math.round(m.width * k)), H = Math.max(630, Math.round(m.height * k));
+  await sharp(from).resize(W, H).extract({ left: Math.round((W - 1200) * spot[0] / 100), top: Math.round((H - 630) * spot[1] / 100), width: 1200, height: 630 }).jpeg({ quality: 80, mozjpeg: true }).toFile(`${dir}/dist/photos/link.jpg`);
+  for (const f of fs.readdirSync(`${dir}/dist`, { recursive: true }).filter((f) => String(f).endsWith('.html'))) {
+    const p = `${dir}/dist/${f}`, t = fs.readFileSync(p, 'utf8').replace(/<meta property="og:image"[^>]*>/g, ''); fs.writeFileSync(p, t.replace(/<meta property="og:url" content="(https:\/\/[^"\/]+)[^"]*">/, '$&<meta property="og:image" content="$1/photos/link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'));
+  }
+}
 const brief = JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8')), f = (k) => fact(brief, k);
 for (const k of ['name', 'phone', 'city', 'region', 'state']) if (!f(k)) stop(`brief.json has no confirmed ${k}`);
 const UK = f('country') === 'GB' ? ukPhone(f('phone')) : null;
@@ -135,8 +146,10 @@ async function make() {
   for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; }
   homeWords(brief.copy, read, write);
   const aboutUs = aboutBlock(brief, f, work, reviews); if (aboutUs) putAbout();
+  // The address the site really gets, so the picture under a texted link can load.
+  const pv = fs.existsSync(`${dir}/preview.json`) ? JSON.parse(fs.readFileSync(`${dir}/preview.json`, 'utf8')) : {}, address = pv.project ? `https://${pv.branch ? `${pv.branch}.` : ''}${pv.project}.pages.dev` : `https://trade-${slug}.pages.dev`;
   const data = {
-    demo: true, url: `https://trade-${slug}.pages.dev`, trade: base.trade, schemaType: base.schemaType, brand,
+    demo: true, url: address, trade: base.trade, schemaType: base.schemaType, brand,
     contact: { phone: f('phone'), tel: UK ? UK.tel : `+1${digits(f('phone'))}`, email: f('email'), street: f('street'), city: f('city'), region: f('region'), postal: f('postal'), hours: list('hours'), ...(f('emergency') ? { emergency: f('emergency') } : {}) },
     trust: { licences: list('licences'), insurer: f('insurer'), warranty: f('warranty'), memberships: [], ...(f('rating') && f('reviewCount') ? { proof: { rating: Number(f('rating')), count: Number(f('reviewCount')), source: 'Google', ...(f('since') ? { since: Number(f('since')) } : {}) } } : {}) },
     theme: { ...base.theme, colors, ...(brief.fonts ? { fonts: brief.fonts } : {}) },
@@ -207,6 +220,7 @@ try {
   if (!checkOnly) knownTownsOnly();
   if (UK && !checkOnly) ukWords(dir);
   if (!checkOnly) { const t = Date.now(), r = spawnSync(process.execPath, ['scripts/site.mjs', 'build', slug], { cwd: ROOT, encoding: 'utf8' }); if (r.status) stop(`build failed\n${(r.stdout + r.stderr).split('\n').slice(-25).join('\n')}`); console.log(`Built in ${((Date.now() - t) / 1000).toFixed(1)}s.`); }
+  if (!checkOnly) await linkPicture(dir);
   const site = (await import(`${pathToFileURL(`${dir}/lead.data.ts`).href}?${Date.now()}`)).default, g = gate({ dir, base, site, brief, adapter, reviews, work });
   if (g.bad.length) stop(`${g.bad.length} problems in the finished site. It is not ready to show.\n${g.bad.map((b) => `  ${b}`).join('\n')}`);
   console.log(`OK: ${g.pages} pages, none of the ${g.traces} base facts found. Total ${((Date.now() - t0) / 1000).toFixed(1)}s.\nNext: npm run qa ${slug}`);
