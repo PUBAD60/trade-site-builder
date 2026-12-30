@@ -16,6 +16,13 @@ export async function known(slug, phone) {
   if (k.hand) throw new Error('There is already a hand-finished site for this business. Nothing was changed.');
   if (k.phone && last(k.phone) !== last(phone)) throw new Error('Another business with this name is already here. Give this one its own link name.');
 }
+/** The link name for a business. When another business already has it (links are cut to 28 letters), the town goes behind it, then the end of the phone number. */
+export async function freeName(name, phone, town = '') {
+  if (!PRIVATE) return name;
+  const last = (p) => String(p ?? '').replace(/\D/g, '').slice(-9), add = (x) => `${name.slice(0, 27 - x.length).replace(/-+$/, '')}-${x}`;
+  for (const n of [name, ...(town ? [add(town.slice(0, 14).replace(/-+$/, ''))] : []), add(last(phone).slice(-4))]) { const k = await json('known', { slug: n }); if (!k.there || k.hand || !k.phone || last(k.phone) === last(phone)) return n; }
+  return name; // known() then stops the build and says why
+}
 /** Packs one folder of templates/ and gives it to the Site Maker in pieces. */
 export async function store(name, files, cwd = ROOT) {
   const list = `${ROOT}/qa-out/pack-${name}.txt`, tgz = `${ROOT}/qa-out/pack-${name}.tgz`; fs.mkdirSync(`${ROOT}/qa-out`, { recursive: true }); fs.writeFileSync(list, files.join('\n'));

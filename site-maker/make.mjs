@@ -46,7 +46,7 @@ export async function make(o, say = () => {}) {
   }
   const trade = o.trade || guessTrade(listing.category, listing.name, website?.title); if (!trade) throw new Error(`I could not tell the trade from "${listing.category}". Pick it and press Build again.`);
   if (!(o.only ?? READY()).includes(trade)) throw new Error(`The ${trade} design is not ready for leads yet.`);
-  const slug = o.slug || slugify(displayName(listing.name)), dir = `${ROOT}/templates/${slug}`, old = fs.existsSync(`${dir}/brief.json`) && JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8'));
+  const slug = o.slug || await keep.freeName(slugify(displayName(listing.name)), listing.phone, slugify(ukAddress(listing.address)?.city ?? (listing.address ?? '').match(/([^,]+),\s*[A-Z]{2}\b/)?.[1]?.trim() ?? '')), dir = `${ROOT}/templates/${slug}`, old = fs.existsSync(`${dir}/brief.json`) && JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8'));
   if (SOURCES.includes(slug) || (old && old.madeBy !== 'site-maker')) throw new Error(`There is already a hand-finished site for ${listing.name}. Nothing was changed.`);
   if (old && JSON.stringify(old.facts.phone.value).replace(/\D/g, '').slice(-9) !== listing.phone.replace(/\D/g, '').slice(-9)) throw new Error(`Another business called ${listing.name} is already here. Give this one its own link name.`);
   if (keep.PRIVATE) { await keep.known(slug, listing.phone); if (trade === 'landscaping') await keep.base(SOURCES.at(-1)); }
