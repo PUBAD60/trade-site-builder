@@ -43,7 +43,7 @@ export interface SiteConfig {
   trade: string;
   /** schema.org type, e.g. Plumber, Electrician, HVACBusiness, RoofingContractor, HomeAndConstructionBusiness */
   schemaType: string;
-  brand: { name: string; short?: string; logo?: string; logoOnDark?: string; favicon?: string };
+  brand: { name: string; short?: string; logo?: string; logoOnDark?: string; favicon?: string; /** Show the name beside a logo too small to read. */ withName?: boolean };
   contact: { phone: string; tel: string; email: string; street?: string; city: string; region: string; postal?: string; hours: { days: string; time: string }[]; emergency?: string };
   /** Leave a value empty and the site hides it. Never invent one. */
   trust: { licences?: { label: string; number: string }[]; insurer?: string; warranty?: string; memberships?: string[]; /** Client names with permission to show them. Give each a logo file, or a simple mark. */ clients?: { name: string; logo?: string; mark?: string }[]; /** Real figures only. Leave any of them out and it hides. */ proof?: { rating?: number; count?: number; source?: string; since?: number; jobs?: number; jobsLabel?: string } };

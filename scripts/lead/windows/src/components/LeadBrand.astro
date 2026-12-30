@@ -3,6 +3,6 @@
 import type { SiteConfig } from '@core/lib/config';
 interface Props { site: SiteConfig; onDark?: boolean; class?: string }
 const { site, onDark, class: cls } = Astro.props;
-const src = (onDark && site.brand.logoOnDark) || site.brand.logo, named = Boolean((site.extra as any)?.lead?.logoHasName);
+const src = (onDark && site.brand.logoOnDark) || site.brand.logo, named = Boolean((site.extra as any)?.lead?.logoHasName) && !site.brand.withName;
 ---
 <a href="/" class:list={['brand', cls, src && !named && 'lb']} aria-label={`${site.brand.name}, home`}>{src && <img src={src} alt="" height="40" />}{(!src || !named) && <span>{site.brand.name}</span>}</a>

@@ -5,4 +5,4 @@ interface Props { site: SiteConfig; onDark?: boolean; class?: string }
 const { site, onDark, class: cls } = Astro.props;
 const src = (onDark && site.brand.logoOnDark) || site.brand.logo;
 ---
-<a href="/" class:list={['brand', cls]} aria-label={`${site.brand.name}, home`}>{src ? <img src={src} alt="" height="40" /> : <span>{site.brand.short ?? site.brand.name}</span>}</a>
+<a href="/" class:list={['brand', cls]} aria-label={`${site.brand.name}, home`}>{src && <img src={src} alt="" height="40" />}{(!src || site.brand.withName) && <span>{site.brand.short ?? site.brand.name}</span>}</a>
