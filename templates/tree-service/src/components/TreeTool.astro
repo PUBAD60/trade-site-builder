@@ -63,7 +63,9 @@ const set = (id: string, size: string, ext: string) => (size === 'wide' ? [900, 
     const modes = JSON.parse(root.dataset.modes!) as { id: Mode; name: string; cut: string; job: string; price: string; cuts: boolean; text: string; alt: string }[];
     const view = $('[data-scene]'), img = $<HTMLImageElement>('[data-img]'), cuts = $<HTMLInputElement>('[data-cuts]'), go = $<HTMLAnchorElement>('[data-go]');
     let api: TreeApi | null = null, asked = false, angle = 1, job = 0, near = false;
-    const auto = matchMedia('(min-width:1000px) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Live 3D needs a graphics chip. Without one the browser draws it in software and the page stalls, so those computers get the pictures, like phones.
+    const chip = () => { try { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!gl) return false; const info = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name); } catch { return false; } };
+    const auto = matchMedia('(min-width:1000px) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && chip();
     const key = () => { const m = picked(); return m.id + (cuts.checked && m.cuts ? '-cuts' : ''); };
     async function pic() { if (!near) return; const id = ++job, src = `/tree/p/${key()}-${view.clientWidth < view.clientHeight * 1.25 ? 'tall' : 'wide'}-${angle}.webp`, i = new Image(); i.src = src; try { await i.decode(); } catch { if (id === job) view.dataset.missing = src; return; } if (id !== job) return; root.querySelectorAll('source').forEach((s) => s.remove()); img.removeAttribute('srcset'); img.src = src; view.dataset.shown = src; }
     const picked = () => modes.find((m) => m.id === $<HTMLInputElement>('input[name=tt-mode]:checked').value)!;
