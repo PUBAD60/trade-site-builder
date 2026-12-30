@@ -59,7 +59,8 @@ export async function make(o, say = () => {}) {
   step('choose', 'done', `${brief.photos.length} photos used, ${brief.services.filter((s) => s.confirmed).length} services confirmed, color ${brief.facts.brandColor.value || 'from the design'}`);
 
   // A link of its own. With days set it also carries the countdown and closes by itself.
-  fs.writeFileSync(`${dir}/preview.json`, `${JSON.stringify({ project: PROJECT, branch: linkName(slug), ...(o.days ? { ends: new Date(Date.now() + o.days * 864e5).toISOString(), then: 'https://designgrow.co/' } : {}) }, null, 2)}\n`);
+  fs.writeFileSync(`${dir}/preview.json`, `${JSON.stringify({ project: PROJECT, branch: o.branch ?? linkName(slug), ...(o.days ? { ends: Date.parse(o.ends) ? o.ends : new Date(Date.now() + o.days * 864e5).toISOString(), then: 'https://designgrow.co/' } : {}) }, null, 2)}\n`);
+  if (o.top) { brief.facts.headline = { value: o.top.title, source: 'the site as it was', confirmed: true }; brief.facts.intro = { ...brief.facts.headline, value: o.top.text }; if (trade === 'hvac') Object.assign(brief, { heroTitle: o.top.title, heroText: o.top.text }); if (brief.copy) Object.assign(brief.copy, { heroTitle: o.top.title, heroText: o.top.text }); fs.writeFileSync(`${dir}/brief.json`, `${JSON.stringify(brief, null, 2)}\n`); }
   return finish(slug, trade, o, step, sec, listing.name);
 }
 
@@ -81,7 +82,7 @@ async function saveToGitHub(slug, why) {
 const about = (slug) => { const f = `${ROOT}/templates/${slug}/brief.json`; return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { trade: 'landscaping', ask: [], missing: [], facts: { name: { value: slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') } } }; };
 
 /** Build, check, publish: the same for a new site and for every later change. Nothing is published before the checks pass. */
-async function finish(slug, trade, o, step, sec, name) {
+export async function finish(slug, trade, o, step, sec, name) {
   const dir = `${ROOT}/templates/${slug}`, brief = about(slug), T0 = JSON.parse(fs.readFileSync(`${dir}/preview.json`, 'utf8'));
   step('build', 'doing', 'Building the pages'); await run('The build', fs.existsSync(`${dir}/brief.json`) ? ['scripts/lead-site.mjs', slug] : ['scripts/site.mjs', 'build', slug], 180000); step('build', 'done', `${JSON.stringify(fs.readdirSync(`${dir}/dist`, { recursive: true }).filter((f) => String(f).endsWith('index.html')).length)} pages`);
   step('check', 'doing', 'Opening every page on phone and desktop'); const T = Date.now();
@@ -93,9 +94,9 @@ async function finish(slug, trade, o, step, sec, name) {
   fs.writeFileSync(`${ROOT}/qa-out/sm/${slug}.result.json`, JSON.stringify(res, null, 2)); if (link && !process.env.GITHUB_ACTIONS) sendLead(res).catch(() => {}); return res; // keeps the online list complete
 }
 
-const mine = (slug) => { const dir = `${ROOT}/templates/${slug}`, brief = JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8')); if (brief.madeBy !== 'site-maker') throw new Error('This site was finished by hand. Change it in Claude Code.'); return { dir, brief }; };
+export const mine = (slug) => { const dir = `${ROOT}/templates/${slug}`, brief = JSON.parse(fs.readFileSync(`${dir}/brief.json`, 'utf8')); if (brief.madeBy !== 'site-maker') throw new Error('This site was finished by hand. Change it in Claude Code.'); return { dir, brief }; };
 fs.mkdirSync(`${ROOT}/qa-out/sm`, { recursive: true }); // a fresh cloud computer does not have it
-const clockwork = (say) => { const t0 = Date.now(), sec = () => Math.round((Date.now() - t0) / 1000); return { sec, step: (id, state, note = '') => say({ id, state, note, at: sec() }) }; };
+export const clockwork = (say) => { const t0 = Date.now(), sec = () => Math.round((Date.now() - t0) / 1000); return { sec, step: (id, state, note = '') => say({ id, state, note, at: sec() }) }; };
 
 /** "Change something": Claude turns the studio's sentence into edits of the business file, from a fixed list. What is not on the list is said back, not guessed. */
 export async function change(slug, text, say, ends = '') {

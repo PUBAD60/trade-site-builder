@@ -1,0 +1,14 @@
+---
+/** Awards, years and other facts the business states itself. Lead sites only; nothing shows when there are fewer than two. */
+import type { SiteConfig } from '../lib/config';
+const { site } = Astro.props as { site: SiteConfig }, t = ((site.extra as any)?.trustFacts ?? []) as { title: string; text: string }[];
+---
+{t.length > 1 && <section class="abus tfacts" id="good-to-know"><div class="wrap"><h2>{site.brand.short ?? site.brand.name}, in short</h2>
+  <dl style={`--n:${t.length}`}>{t.map((x) => <div><dt>{x.title}</dt><dd>{x.text}</dd></div>)}</dl></div></section>}
+<style is:global>
+  .abus.tfacts{padding-block:clamp(48px,5vw,80px)}
+  .tfacts dl{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px clamp(24px,3vw,48px);margin-top:28px}
+  .tfacts dl div{border-top:1px solid var(--line);padding-top:20px}
+  @media(max-width:1000px){.abus.tfacts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.abus.tfacts dl{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>

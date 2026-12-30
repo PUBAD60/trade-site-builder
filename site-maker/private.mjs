@@ -31,9 +31,13 @@ export async function store(name, files, cwd = ROOT) {
   await json(`pack/${name}`, { n, bytes: d.length }); fs.rmSync(tgz); fs.rmSync(list); return d.length;
 }
 /** The files that the private repository would keep for a site, without the photos it does not use. */
-export function save(slug) {
+export async function save(slug) {
   const brief = fs.readFileSync(`${ROOT}/templates/${slug}/brief.json`, 'utf8'), files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', `templates/${slug}`], { cwd: ROOT, encoding: 'utf8', windowsHide: true }).split('\n').filter(Boolean);
-  return store(slug, files.filter((f) => !f.includes('/photos-raw/') || brief.includes(`"${f.split('/').pop()}"`) || brief.includes(`/${f.split('/').pop()}"`)));
+  const keep = files.filter((f) => !f.includes('/photos-raw/') || brief.includes(`"${f.split('/').pop()}"`) || brief.includes(`/${f.split('/').pop()}"`));
+  // Google's photos are far larger than a page shows. Smaller copies let every site stay within the free storage.
+  const sharp = (await import('sharp')).default, photos = JSON.parse(brief).photos ?? [];
+  for (const f of keep.filter((x) => /\/photos-raw\/.*\.jpe?g$/i.test(x))) { const top = photos.some((p) => f.endsWith(`/${p.file}`) && p.use?.includes('hero')) ? 2200 : 1400, at = `${ROOT}/${f}`; try { const buf = fs.readFileSync(at), m = await sharp(buf).metadata(); if (m.width > top) { const small = await sharp(buf).rotate().resize(top).jpeg({ quality: 80, mozjpeg: true }).toBuffer(); if (small.length < buf.length) fs.writeFileSync(at, small); } } catch { /* kept as it is */ } }
+  return store(slug, keep);
 }
 /** Brings a saved folder back. */
 export async function load(name, what = 'This site') {

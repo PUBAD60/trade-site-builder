@@ -2,11 +2,11 @@
 /** Who the business is, in facts and in its customers' own words. Lead sites only: everything in `site.extra.aboutUs` is checked against its source by the Site Maker. */
 import type { SiteConfig } from '../lib/config'; import Photo from './Photo.astro';
 interface Say { title: string; quote: string; name: string }
-interface Props { site: SiteConfig; photos: Record<string, any> }
-const { site, photos } = Astro.props, a = (site.extra as any)?.aboutUs as { title: string; text: string[]; says: Say[]; photo: string; credit?: string } | undefined;
+interface Props { site: SiteConfig; photos: Record<string, any>; alt?: boolean }
+const { site, photos, alt } = Astro.props, a = (site.extra as any)?.aboutUs as { title: string; text: string[]; says: Say[]; photo: string; credit?: string } | undefined;
 const pic = a?.photo && photos[a.photo] ? a.photo : '';
 ---
-{a && <section class={`abus${pic ? '' : ' plain'}`} id="about-us"><div class="wrap abus-in">
+{a && <section class={`abus${pic ? '' : ' plain'}${alt ? ' alt' : ''}`} id="about-us"><div class="wrap abus-in">
   {pic && <figure><Photo photos={photos} id={pic} sizes="(max-width: 900px) 92vw, 560px" />{a.credit && <figcaption>Photo: {a.credit}, Google</figcaption>}</figure>}
   <div class="abus-t"><h2>{a.title}</h2>{a.text.map((t) => <p>{t}</p>)}
     {a.says.length > 0 && <dl>{a.says.map((s) => <div><dt>{s.title}</dt><dd>“{s.quote}” <span>{s.name}</span></dd></div>)}</dl>}
@@ -14,6 +14,7 @@ const pic = a?.photo && photos[a.photo] ? a.photo : '';
 </div></section>}
 <style is:global>
   .abus{padding-block:clamp(64px,8vw,120px);background:var(--bg);color:var(--ink)}
+  .abus.alt{background:var(--surface)}
   .abus-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
   .abus.plain .abus-in{display:block}.abus.plain dl{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;border-top:1px solid var(--line);padding-top:32px}
   @media(min-width:901px){.abus.plain .abus-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,72px)}.abus.plain h2{grid-row:1/span 4}.abus.plain .abus-t>p{grid-column:2}.abus.plain dl,.abus.plain .abus-go{grid-column:1/-1;justify-self:start;width:auto}.abus.plain dl{width:100%}}

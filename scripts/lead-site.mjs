@@ -152,6 +152,8 @@ async function make() {
   for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; }
   homeWords(brief.copy, read, write);
   const aboutUs = aboutBlock(brief, f, work, reviews); if (aboutUs) putAbout();
+  const strip = JSON.stringify(extra).toLowerCase(), trustFacts = (brief.copy?.trust ?? []).filter((x) => !strip.includes(`"${x.title.toLowerCase()}"`)), oneJob = brief.copy?.story ? { ...brief.copy.story, photo: work.find((w) => w.by && w.by === brief.copy.story.name)?.id ?? '' } : null;
+  if (brief.madeBy === 'site-maker' && aboutUs) personalOrder(trustFacts.length > 1, Boolean(oneJob));
   // The address the site really gets, so the picture under a texted link can load.
   const pv = fs.existsSync(`${dir}/preview.json`) ? JSON.parse(fs.readFileSync(`${dir}/preview.json`, 'utf8')) : {}, address = pv.project ? `https://${pv.branch ? `${pv.branch}.` : ''}${pv.project}.pages.dev` : `https://trade-${slug}.pages.dev`;
   const data = {
@@ -160,7 +162,7 @@ async function make() {
     trust: { licences: list('licences'), insurer: f('insurer'), warranty: f('warranty'), memberships: [], ...(f('rating') && f('reviewCount') ? { proof: { rating: Number(f('rating')), count: Number(f('reviewCount')), source: 'Google', ...(f('since') ? { since: Number(f('since')) } : {}) } } : {}) },
     theme: { ...base.theme, colors, ...(brief.fonts ? { fonts: brief.fonts } : {}) },
     nav: nav.filter((n) => !gone(n.href)), cta: base.cta, services, areas, reviews: reviews.map((r) => ({ name: r.name, text: r.text, rating: r.rating, source: r.source, url: r.url || f('maps') })), faq, quote, ...(estimator ? { estimator } : {}),
-    extra: { ...extra, ...(aboutUs ? { aboutUs } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
+    extra: { ...extra, ...(aboutUs ? { aboutUs } : {}), ...(trustFacts.length > 1 ? { trustFacts } : {}), ...(oneJob ? { oneJob } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
   };
   if (brief.copy?.proof?.length) data.extra.proof = brief.copy.proof;
   betterProof(data, brief.copy?.proof ?? [], services);
@@ -185,7 +187,7 @@ async function make() {
 function homeWords(copy, read, write) {
   if (!copy) return;
   const p = 'src/pages/index.astro', put = (h, re, words) => words ? h.replace(re, (_m, a, z) => a + words.replace(/[{}<>]/g, '') + z) : h, H = (t) => new RegExp(`(<h2\\b[^>]*>)(?:${t})(<\\/h2>)`, 'g'); let h = read(p);
-  h = put(h, H('What we do|What we fix|Services'), copy.servicesTitle);
+  h = put(h, H('What we do|What we fix|Services|Already know what it is\\?'), copy.servicesTitle);
   h = put(h, H('Our work|Jobs we have done\\.'), copy.workTitle);
   h = put(h, H('What people say|What customers say|What customers wrote on Google\\.|From people we have visited'), copy.reviewsTitle);
   if (copy.areaText) h = h.replace(/<AreaMap\b[^\n]*?\/?>(?=<|\s|$)/m, (t) => t.replace(/\stext=("[^"]*"|\{`[^`]*`\})/, '').replace('<AreaMap', `<AreaMap text=${JSON.stringify(copy.areaText.replace(/["{}<>\\]/g, ''))}`));
@@ -206,7 +208,7 @@ function aboutBlock(brief, f, work, reviews) {
   const b = brief.about ?? {}, shown = reviews.map((r) => r.text), says = (b.says ?? []).filter((s) => !odd.test(s.quote)).filter((s, _i, all) => all.length < 3 || !shown.some((t) => t.includes(s.quote))), n = f('reviewCount'), city = f('city');
   if (!says.length && !f('story') && !n) return null;
   const photo = work.find((w) => brief.photos.some((p) => p.file === w.file && p.use?.includes('about'))) ?? work[1] ?? work[0];
-  const own = brief.copy ?? {};
+  const own = { ...(brief.copy ?? {}) }, boss = own.owner; if (boss) { own.aboutTitle = boss.runs ? `Meet ${boss.name}, who runs it` : `Meet ${boss.name}`; own.about = boss.text; }
   return { title: own.aboutTitle || `About ${f('name')}`, says, photo: photo?.id ?? '', credit: photo?.by ?? '', text: [
     `${b.runBy ? `${b.runBy} and the team are` : 'We are'} based in ${city}${f('since') ? ` and have been in business since ${f('since')}` : ''}.${n && f('rating') ? ` ${n} people have reviewed us on Google, and the average is ${f('rating')} out of 5.` : ''}`,
     ...(f('story') && f('story').length < 260 ? [f('story')] : []) ].slice(own.about?.length ? 9 : 0).concat(own.about?.length ? [...own.about, n && f('rating') ? `${n} people have reviewed us on Google, with an average of ${f('rating')} out of 5.` : ''].filter(Boolean) : []) };
@@ -214,6 +216,26 @@ function aboutBlock(brief, f, work, reviews) {
 function putAbout() {
   const p = `${dir}/src/pages/index.astro`, s = fs.readFileSync(p, 'utf8'), at = s.search(/<AreaMap\b/); if (at < 0) throw new Error('No map section on the home page, so there is no place for "About the business".');
   const cut = s.lastIndexOf('\n', at) + 1; fs.writeFileSync(p, s.slice(0, cut).replace(/^---\r?\n/, "---\nimport AboutUs from '@core/components/AboutUs.astro'; import aboutPhotos from '../photos.manifest.json';\n") + '  <AboutUs site={site} photos={aboutPhotos as any} />\n' + s.slice(cut));
+}
+/** The home page in the order the studio set for every trade: the top as it is, hard facts, 3D, our work, the owner, one job, what people hire us for, map, reviews, questions, form.
+ *  Sections that would be true for any company in the trade are left out; the service, area and question pages still hold that advice. */
+function personalOrder(trust, story) {
+  const p = `${dir}/src/pages/index.astro`, s = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n'), head = s.match(/^---\n[\s\S]*?\n---\n/)[0], lines = s.slice(head.length).split('\n');
+  const end = lines.findIndex((l) => /^<\/(Base|Layout|Page)>/.test(l)), starts = lines.map((l, i) => (i < end && /^ {0,2}(<[A-Za-z]|\{)/.test(l) && !/^<(Base|Layout|Page)\b/.test(l) ? i : -1)).filter((i) => i >= 0), blocks = [];
+  if (end < 0 || !starts.length) throw new Error('The home page has another shape now. Update personalOrder in lead-site.mjs.');
+  starts.forEach((a, k) => { const t = lines.slice(a, starts[k + 1] ?? end).join('\n').trimEnd(); if (/^\s*<(style|script)\b/.test(t) && blocks.length) blocks[blocks.length - 1] += `\n${t}`; else blocks.push(t); });
+  const KIND = [['hero', /<Opening\b|class="hero"|class="wrap facts"/], ['trust', /id="why"/], ['map', /<AreaMap\b/], ['about', /<AboutUs\b/], ['reviews', /<ReviewCards\b|<Reviews\b|<Quotes\b/], ['deep', /class="[^"]*\bdeep\b|<HouseCheck\b|<Explorer\b/], ['faq', /<Faq\b|<Ask\b|site\.faq/], ['form', /<Quote\b|<QuotePanel\b|<QuoteForm\b|<QuoteBlock\b|<Closing\b|<Close\b|class="wc"/], ['work', /\bwork\.(map|slice|length)|\bL\.work\b|\bpro\.slice|\bjobs\.(map|length)/], ['services', /site\.services\.map|\bbig\.map|\bhomes\.map|\bL\.groups|\bpests\.map/]];
+  const by = Object.fromEntries(KIND.map(([k]) => [k, []])), left = [];
+  for (const b of blocks) { const k = KIND.find(([, re]) => re.test(b))?.[0]; k ? by[k].push(b) : left.push(b); }
+  for (const k of ['hero', 'deep', 'services', 'map', 'faq', 'form']) if (!by[k].length) throw new Error(`No "${k}" section found on the home page. Update personalOrder in lead-site.mjs.`);
+  if (trust) by.trust.push('  <TrustFacts site={site} />'); by.story = story ? ['  <OneJob site={site} photos={aboutPhotos as any} />'] : [];
+  // Every second section takes the design's soft background, counted up from the questions.
+  const soft = { electrical: 'grey', hvac: 'fill', 'tree-service': 'white', roofing: 'sec-tint', 'pest-control': 'is-tint', plumbing: 'ice', landscaping: 'stone' }[brief.trade], middle = ['work', 'about', 'story', 'services', 'map', 'reviews', 'faq'].filter((k) => by[k].length);
+  const paint = (b, on) => { if (/<(AboutUs|OneJob)\b/.test(b)) return on ? b.replace(/<(AboutUs|OneJob)\b/, '<$1 alt') : b; let first = true; return b.replace(/ style="padding-top:0"/g, '').replace(/\bhs-t0 /g, '').replace(/<section class="([^"]*)"/g, (m, c) => { if (!soft || !first && !b.trimStart().startsWith('{')) return m; first = false; return `<section class="${c.split(' ').filter((x) => x !== soft).concat(on ? [soft] : []).join(' ')}"`; }); };
+  middle.forEach((k, i) => { const on = soft ? (middle.length - 1 - i) % 2 === 1 : k === 'story'; by[k] = by[k].map((b) => paint(b, on)); });
+  const order = ['hero', 'trust', 'deep', ...middle, 'form'], add = `${trust ? "import TrustFacts from '@core/components/TrustFacts.astro'; " : ''}${story ? "import OneJob from '@core/components/OneJob.astro';" : ''}`;
+  fs.writeFileSync(p, `${add ? head.replace('---\n', `---\n${add}\n`) : head}${lines.slice(0, starts[0]).join('\n')}\n${order.flatMap((k) => by[k]).join('\n\n')}\n${lines.slice(end).join('\n')}`);
+  console.log(`Home page: ${order.filter((k) => by[k].length).join(', ')}. Left out: ${left.length} general sections.`);
 }
 function knownTownsOnly() {
   const W = [[/That (ZIP|one) is outside (?:our|the) usual area\.?/g, 'That $1 is not on our list yet.'], [/That is outside our usual area\./g, 'That ZIP is not on our list yet.'], [/is outside our usual area\./g, 'is not on our list yet.'], [/for a (?:straight )?yes or no\b/g, 'and we will check our list']];
