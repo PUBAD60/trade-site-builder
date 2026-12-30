@@ -208,7 +208,7 @@ function aboutBlock(brief, f, work, reviews) {
   const b = brief.about ?? {}, shown = reviews.map((r) => r.text), says = (b.says ?? []).filter((s) => !odd.test(s.quote)).filter((s, _i, all) => all.length < 3 || !shown.some((t) => t.includes(s.quote))), n = f('reviewCount'), city = f('city');
   if (!says.length && !f('story') && !n) return null;
   const photo = work.find((w) => brief.photos.some((p) => p.file === w.file && p.use?.includes('about'))) ?? work[1] ?? work[0];
-  const own = { ...(brief.copy ?? {}) }, boss = own.owner; if (boss) { own.aboutTitle = boss.runs ? `Meet ${boss.name}, who runs it` : `Meet ${boss.name}`; own.about = boss.text; }
+  const own = { ...(brief.copy ?? {}) }, boss = own.owner; if (boss) { own.aboutTitle = boss.runs ? `Meet ${boss.name}, who runs the business` : `Meet ${boss.name}`; own.about = boss.text; }
   return { title: own.aboutTitle || `About ${f('name')}`, says, photo: photo?.id ?? '', credit: photo?.by ?? '', text: [
     `${b.runBy ? `${b.runBy} and the team are` : 'We are'} based in ${city}${f('since') ? ` and have been in business since ${f('since')}` : ''}.${n && f('rating') ? ` ${n} people have reviewed us on Google, and the average is ${f('rating')} out of 5.` : ''}`,
     ...(f('story') && f('story').length < 260 ? [f('story')] : []) ].slice(own.about?.length ? 9 : 0).concat(own.about?.length ? [...own.about, n && f('rating') ? `${n} people have reviewed us on Google, with an average of ${f('rating')} out of 5.` : ''].filter(Boolean) : []) };
@@ -235,6 +235,8 @@ function personalOrder(trust, story) {
   middle.forEach((k, i) => { const on = soft ? (middle.length - 1 - i) % 2 === 1 : k === 'story'; by[k] = by[k].map((b) => paint(b, on)); });
   const order = ['hero', 'trust', 'deep', ...middle, 'form'], add = `${trust ? "import TrustFacts from '@core/components/TrustFacts.astro'; " : ''}${story ? "import OneJob from '@core/components/OneJob.astro';" : ''}`;
   fs.writeFileSync(p, `${add ? head.replace('---\n', `---\n${add}\n`) : head}${lines.slice(0, starts[0]).join('\n')}\n${order.flatMap((k) => by[k]).join('\n\n')}\n${lines.slice(end).join('\n')}`);
+  // Links elsewhere to a section that is no longer on the home page.
+  for (const x of walk(`${dir}/src`)) if (/\.astro$/.test(x)) { const q = `${dir}/src/${x}`, o = fs.readFileSync(q, 'utf8'), n = o.replace(/href="\/#roof-day"/g, 'href="/services/"'); if (n !== o) fs.writeFileSync(q, n); }
   console.log(`Home page: ${order.filter((k) => by[k].length).join(', ')}. Left out: ${left.length} general sections.`);
 }
 function knownTownsOnly() {
