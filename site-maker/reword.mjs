@@ -1,8 +1,8 @@
 // Gives a finished lead site its personal parts (owner, one real job, hard facts, section words) without touching its top, photos, link or end date.
 // Used by the online Site Maker (action "words"). Google and the business's own website are read again, because only the chosen reviews are kept.
 import fs from 'node:fs'; import os from 'node:os'; import { join } from 'node:path';
-import { readMaps } from '../scripts/maps-read.mjs'; import { readWebsite } from '../scripts/website-read.mjs'; import { SERVICES } from '../scripts/lead/services.mjs'; import { ROOT } from '../scripts/lead/util.mjs';
-import { writeCopy } from './writer.mjs'; import { finish, mine, clockwork, make, linkFor, PROJECT } from './make.mjs';
+import { readMaps } from '../scripts/maps-read.mjs'; import { readWebsite } from '../scripts/website-read.mjs'; import { SERVICES } from '../scripts/lead/services.mjs'; import { ROOT, SOURCES } from '../scripts/lead/util.mjs';
+import { writeCopy } from './writer.mjs'; import * as keep from './private.mjs'; import { finish, mine, clockwork, make, linkFor, PROJECT } from './make.mjs';
 const tryName = (slug) => `try-${slug}`.slice(0, 28).replace(/-+$/, ''), plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|&#8217;/g, "'").replace(/&quot;|&#34;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 /** A site whose photos are no longer kept is made again from its Google page, under its own link and with the headline it has now. */
 export async function remake(slug, maps, trade, say, ends = '', test = false) {
@@ -13,6 +13,7 @@ export async function remake(slug, maps, trade, say, ends = '', test = false) {
 const nine = (s) => String(s ?? '').replace(/\D/g, '').slice(-9);
 export async function reword(slug, say, ends = '', test = false) {
   const { dir, brief } = mine(slug), { sec, step } = clockwork(say), log = (id) => (m) => step(id, 'doing', m), f = (k) => (brief.facts[k]?.confirmed === false ? '' : brief.facts[k]?.value ?? '');
+  if (keep.PRIVATE && brief.trade === 'landscaping') await keep.base(SOURCES.at(-1)); // that design is not in the public copy
   const tmp = fs.mkdtempSync(join(os.tmpdir(), 'words-')); step('read', 'doing', 'Opening the Google listing again');
   const url = brief.website && !/facebook|instagram|yelp|google\./i.test(brief.website) ? brief.website : '';
   const [g, web] = await Promise.all([readMaps(f('maps'), tmp, log('read')).catch((e) => { log('read')(`Google did not open (${e.message.slice(0, 60)}), the kept reviews are used`); return null; }), url ? readWebsite(url, fs.mkdtempSync(join(os.tmpdir(), 'web-')), log('read')).catch(() => null) : null]);
