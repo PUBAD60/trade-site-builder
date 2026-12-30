@@ -150,7 +150,7 @@ export default {
 
     // Sitemap: only the pages that exist.
     ctx.write('src/pages/sitemap.xml.ts', `import site from '../../site.config';
-const pages = ['', 'services', ...site.services.map((s) => \`services/\${s.slug}\`), 'emergency', 'new-system', 'repair-or-replace', 'work', 'about', ...(site.extra.lead.reviewCount ? ['reviews'] : []), 'faq', 'contact', 'quote', 'privacy', 'terms', 'sms-terms'];
+const pages = ['', 'services', ...site.services.map((s) => \`services/\${s.slug}\`), 'emergency', 'new-system', 'repair-or-replace', ...(site.extra.lead.work.length ? ['work'] : []), 'about', ...(site.extra.lead.reviewCount ? ['reviews'] : []), 'faq', 'contact', 'quote', 'privacy', 'terms', 'sms-terms'];
 export const GET = () => new Response(\`<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n\${pages.map((p) => \`<url><loc>\${site.url}/\${p ? \`\${p}/\` : ''}</loc></url>\`).join('\\n')}\\n</urlset>\\n\`, { headers: { 'content-type': 'application/xml' } });
 `);
 

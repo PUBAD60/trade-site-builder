@@ -111,13 +111,15 @@ async function make() {
 
   // 5. Pages that would be empty or untrue are left out, along with every link to them.
   const drop = [...(adapter.dropAlways ?? []), ...(work.length ? [] : [adapter.workRoute]), ...(areas.length > 1 ? [] : ['/areas/']), ...(f('rating') && f('reviewCount') ? [] : ['/reviews/'])];
+  // What takes the place of a tag that goes. Code that was about to return the tag still needs a value; plain text needs nothing.
+  const gap = (all, i, n) => { const a = all.slice(Math.max(0, i - 40), i), b = all.slice(i + n, i + n + 20); return /(=>|&&)\s*\(?$/.test(a) || (/\?\s*\(?$/.test(a) && /^\s*\)?\s*:/.test(b)) || (/:\s*\(?$/.test(a) && /^\s*\)?\s*\}/.test(b)) ? 'null' : ''; };
   for (const r of drop) { const p = `src/pages${r.slice(0, -1)}`; fs.rmSync(at(p), { recursive: true, force: true }); fs.rmSync(at(`${p}.astro`), { force: true }); }
   const note = 'Design preview made for {site.brand.name}. Not the official site. Forms here send nothing. Some photos are stock.'; let noted = false;
   for (const p of walk(dir).filter((x) => /^(src|content)\/.*\.(astro|ts)$/.test(x))) {
     const before = read(p); let s = before;
     for (const r of drop) {
       const e = r.replace(/\//g, '\\/');
-      s = s.replace(new RegExp(`\\s*\\[(['"])[^'"\\]]+\\1,\\s*(['"])${e}\\2\\],?`, 'g'), '').replace(new RegExp(`<a\\b(?:(?!<\\/a>)[^])*?href=(?:"${e}"|'${e}'|\\{\`${e}[^\`]*\`\\})[^]*?<\\/a>`, 'g'), (m, ...r) => (/=>\s*\(?$/.test(r.at(-1).slice(0, r.at(-2))) ? 'null' : '')).replace(new RegExp(` '${e}'(?!:),?`, 'g'), '');
+      s = s.replace(new RegExp(`\\s*\\[(['"])[^'"\\]]+\\1,\\s*(['"])${e}\\2\\],?`, 'g'), '').replace(new RegExp(`<a\\b(?:(?!<\\/a>)[^])*?href=(?:"${e}"|'${e}'|\\{\`${e}[^\`]*\`\\})[^]*?<\\/a>`, 'g'), (m, ...r) => gap(r.at(-1), r.at(-2), m.length)).replace(new RegExp(` '${e}'(?!:),?`, 'g'), '');
       s = s.replace(new RegExp(` \\.\\.\\.[\\w.]+\\.map\\(\\([^)]*\\) => \`${e}[^\`]*\`\\),?`, 'g'), '');
     }
     if (areas.length < 2) s = s.replace(/<nav aria-label="Areas">[\s\S]*?<\/nav>/, '').replace(/<h2[^>]*>Areas<\/h2><ul>\{site\.areas[\s\S]*?<\/ul>/, '').replace(/\{site\.areas\.map\(\(a\) => <li><\/li>\)\}/g, '');
@@ -134,7 +136,7 @@ async function make() {
     if (p === adapter.layout && /components\/Chat\.astro/.test(s) && fs.existsSync(at('src/components/Chat.astro'))) s = s.replace(/(['"])[^'"]*components\/Chat\.astro\1/, "'@core/components/Chat.astro'").replace(/<Chat \/>/, '<Chat site={site} />');
     // Tags this step has emptied go. Tags that were empty in the template stay: scripts fill them later.
     const base = `${src}/${p}`, kept = new Set((fs.existsSync(base) ? fs.readFileSync(base, 'utf8') : '').match(/<(p|li)\b[^>]*>\s*<\/\1>/g) ?? []);
-    s = s.replace(/<(p|li)\b[^>]*>\s*<\/\1>/g, (m) => (kept.has(m) ? m : ''));
+    s = s.replace(/<(p|li)\b[^>]*>\s*<\/\1>/g, (m, _t, i, all) => (kept.has(m) ? m : gap(all, i, m.length)));
     if (s !== before) write(p, s);
   }
   if (!noted) throw new Error(`the sample line in the footer of ${adapter.layout} was not found, so the preview line could not be added`);
