@@ -53,7 +53,7 @@ function setRoom(r: RoomId | null, focus = true) {
   if (!r) { show('room'); if (focus) $('[data-pane=room] h2').focus({ preventScroll: true }); return; }
   $('[data-val=room]').textContent = rooms.find((x) => x.id === r)!.name;
   const ok = signsFor(r).map((s) => s.id as string); all('[data-sign]').forEach((b) => { b.hidden = !ok.includes(b.dataset.sign!); });
-  show('sign'); if (focus) $('[data-pane=sign] h2').focus({ preventScroll: true }); reveal();
+  show('sign'); if (focus) { $('[data-pane=sign] h2').focus({ preventScroll: true }); reveal(); } // never on opening the page: it would scroll past the headline
 }
 function setSign(s: SignId) {
   sign = s; pick = 0; $('[data-row=sign]').hidden = false; $('[data-val=sign]').textContent = signs.find((x) => x.id === s)!.name;
