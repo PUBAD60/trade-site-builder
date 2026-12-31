@@ -24,4 +24,4 @@ main>:is(.op-facts,.facts) dl>div{min-width:0}main>:is(.op-facts,.facts) dt{text
 main:has(>.op,>.hero) :is(.gr-top,.gr-list li){background:var(--surface)}
 /* One long word must never push the page wider than the phone. */
 main>:is(.op-facts,.facts) dt span{min-width:0;overflow-wrap:anywhere;hyphens:auto}.sgrid h3,.tfacts dt,.stp h3,.hnd dt{overflow-wrap:anywhere;hyphens:auto}
-@media(max-width:420px){main>:is(.op-facts,.facts) dl>div{padding-right:10px}main>:is(.op-facts,.facts) dl>div:nth-child(even){padding-left:12px;padding-right:0}main>:is(.op-facts,.facts) dt{gap:6px;font-size:1.0625rem}}
+@media(max-width:420px){main>:is(.op-facts,.facts) dl>div{padding-right:10px}main>:is(.op-facts,.facts) dl>div:nth-child(even){padding-left:12px;padding-right:0}main>:is(.op-facts,.facts) dt{flex-direction:column;gap:8px;font-size:1.0625rem}}
