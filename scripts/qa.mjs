@@ -50,7 +50,9 @@ async function visit(path) {
         small: [...document.querySelectorAll('button,a[class],input:not([type=radio]):not([type=checkbox]),select')].filter((e) => vis(e) && !e.closest('p,.qf-trap') && e.getBoundingClientRect().height < 40 && e.getBoundingClientRect().right > 0).map(name).slice(0, 6) };
     });
     if (r.over > 0) bad(`${w}px: page scrolls sideways by ${r.over}px`); r.broken.forEach((b) => bad(`${w}px: broken image ${b.replace(base, '')}`));
-    for (const m of await page.evaluate(layoutProblems)) bad(`${w}px: ${m}`);
+    // The browser leaves out sections that are off screen, so for this check all of them are drawn.
+    const drawn = await page.addStyleTag({ content: '*{content-visibility:visible!important}' }); await page.waitForTimeout(60);
+    for (const m of await page.evaluate(layoutProblems)) bad(`${w}px: ${m}`); await drawn.evaluate((e) => e.remove());
     if (w === 390 && r.small.length) warn.push(`${path}  small tap targets: ${[...new Set(r.small)].join(', ')}`);
     if (w === 1440 || w === 390) { const a = await new AxeBuilder({ page }).exclude('iframe').options({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] }).analyze(); a.violations.forEach((v) => bad(`${w}px: ${v.id} (${v.nodes.length}) ${v.nodes[0].target}`)); }
     if (shots && w !== 768) await page.screenshot({ path: `${out}/${(path.replaceAll('/', '_').replace(/^_|_$/g, '') || 'home')}-${w}.png`, fullPage: true });
