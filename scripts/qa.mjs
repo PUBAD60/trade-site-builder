@@ -46,10 +46,11 @@ async function visit(path) {
     const r = await page.evaluate(() => {
       const cw = document.documentElement.clientWidth, name = (e) => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).split(' ')[0]}`;
       const vis = (e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== 'hidden'; };
-      return { over: document.documentElement.scrollWidth - cw, broken: [...document.images].filter((i) => vis(i) && !i.naturalWidth).map((i) => i.currentSrc || i.src),
+      const wide = document.documentElement.scrollWidth > cw ? [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return vis(e) && b.right > cw + 0.5 && !e.children.length; }).map((e) => `${name(e.parentElement)}>${name(e)} "${e.textContent.trim().slice(0, 30)}"`).slice(0, 4).join(', ') : '';
+      return { wide, over: document.documentElement.scrollWidth - cw, broken: [...document.images].filter((i) => vis(i) && !i.naturalWidth).map((i) => i.currentSrc || i.src),
         small: [...document.querySelectorAll('button,a[class],input:not([type=radio]):not([type=checkbox]),select')].filter((e) => vis(e) && !e.closest('p,.qf-trap') && e.getBoundingClientRect().height < 40 && e.getBoundingClientRect().right > 0).map(name).slice(0, 6) };
     });
-    if (r.over > 0) bad(`${w}px: page scrolls sideways by ${r.over}px`); r.broken.forEach((b) => bad(`${w}px: broken image ${b.replace(base, '')}`));
+    if (r.over > 0) bad(`${w}px: page scrolls sideways by ${r.over}px, too wide: ${r.wide}`); r.broken.forEach((b) => bad(`${w}px: broken image ${b.replace(base, '')}`));
     // The browser leaves out sections that are off screen, so for this check all of them are drawn.
     const drawn = await page.addStyleTag({ content: '*{content-visibility:visible!important}' }); await page.waitForTimeout(60);
     for (const m of await page.evaluate(layoutProblems)) bad(`${w}px: ${m}`); await drawn.evaluate((e) => e.remove());
