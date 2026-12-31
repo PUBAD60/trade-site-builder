@@ -63,7 +63,7 @@ const facts = [
   <section class="sec grey"><div class="wrap two wide-r"><div class="stack"><h2>Tell us about the job</h2><p class="lead">A few taps, one question at a time. Your name and number come last.</p><p class="lead">Rather talk? <a href={tel} style="color:var(--ink);font-weight:600">{phone}</a></p></div><QuoteBlock /></div></section>
 </Base>
 <script>
-  const d = document.querySelector('[data-dir]')!, pics = d.querySelectorAll('.dir-photo picture');
+  const d = document.querySelector('[data-dir]'), pics = [...(d?.querySelectorAll('.dir-photo picture') ?? [])];
   const pick = (e: Event) => { const r = (e.target as HTMLElement).closest<HTMLElement>('.dir-row'); if (r) pics.forEach((p, i) => p.classList.toggle('on', i === Number(r.dataset.i))); };
-  d.addEventListener('pointerover', pick); d.addEventListener('focusin', pick);
+  d?.addEventListener('pointerover', pick); d?.addEventListener('focusin', pick);
 </script>

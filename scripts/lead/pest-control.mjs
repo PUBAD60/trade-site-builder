@@ -237,7 +237,6 @@ export default {
     if (!f('email')) ctx.sub(B, '<br /><a href={`mailto:${c.email}`}>{c.email}</a>', '');
     if (!f('hours')) { ctx.sub(B, /\s*<table class="hours">[\s\S]*?<\/table>/, ''); ctx.sub('src/components/Quote.astro', /\s*<dl class="quote-hours">[\s\S]*?<\/dl>/, ''); }
     // A logo that is only a mark gets the name beside it.
-    if (f('logo') && brief.logoHasName === false) ctx.sub(B, '      <Brand site={site} />', '      <div style="display:flex;align-items:center;gap:10px;min-width:0"><Brand site={site} /><a href="/" class="brand" style="font-size:1.1rem;white-space:normal" aria-hidden="true" tabindex="-1">{site.brand.name}</a></div>');
     ctx.sub('src/components/Quote.astro', /const plans = Object\.fromEntries\([^\n]*\);/, "const plans = { once: 'One visit', regular: 'Regular visits' }, sizes = { s: 'up to 2,000 sq ft', m: '2,000 to 3,000 sq ft', l: 'over 3,000 sq ft' };");
 
     // About.

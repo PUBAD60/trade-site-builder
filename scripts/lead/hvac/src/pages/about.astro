@@ -31,7 +31,7 @@ const biz = site.services.find((s) => s.slug === 'commercial'), homes = site.ser
 
   <section class="sec"><div class="wrap two top">
     <div><h2>What we work on.</h2>
-      <p class="lead">Most calls start with a system that is too hot, too cold or making a new noise. Each page lists the signs, the usual causes and what a visit involves.</p>
+      <p class="lead" style="margin-top:16px">Most calls start with a system that is too hot, too cold or making a new noise. Each page lists the signs, the usual causes and what a visit involves.</p>
       {side && <div class="pic side"><Photo photos={photos} id={side.id} sizes="(max-width:860px) 100vw, 40vw" /></div>}
       {side && <p class="muted small cap">{side.alt}.</p>}
     </div>

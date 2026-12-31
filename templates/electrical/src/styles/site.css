@@ -62,7 +62,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 .sw{background:color-mix(in srgb,var(--ink) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--ink) 50%,var(--bg));border-radius:var(--r-lg);padding:clamp(.6rem,1.4vw,1rem);display:grid}
 .sw-face{background:color-mix(in srgb,var(--ink) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--ink) 26%,var(--bg));border-radius:var(--r-md);padding:clamp(.8rem,1.8vw,1.35rem);display:grid;gap:1rem;grid-template-rows:auto 1fr}
 .sw-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(.55rem,1.4vw,1rem)}
-.sw-col{display:grid;grid-template-rows:auto repeat(4,1fr);gap:.55rem}
+.sw-col>h2{margin-bottom:.4rem}.sw-col{display:grid;grid-template-rows:auto repeat(4,1fr);gap:.55rem}
 .sw-col h2{font-size:clamp(1.12rem,1rem + .5vw,1.4rem);padding-bottom:.15rem}
 .bk{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:0;width:100%;min-height:74px;padding:0;text-align:left;border:1.5px solid var(--dark);border-radius:var(--r-sm);background:var(--dark);overflow:hidden}
 .bk-l{display:flex;align-items:center;background:var(--bg);color:var(--ink);padding:.5rem .6rem .5rem .75rem;font-weight:600;line-height:1.2;font-size:clamp(.98rem,.9rem + .25vw,1.1rem);transition:background-color .18s}

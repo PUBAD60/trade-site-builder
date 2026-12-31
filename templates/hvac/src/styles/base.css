@@ -160,3 +160,5 @@ div.qf-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18
 .op,.op-facts{--op-pad:max(clamp(20px,4vw,56px),calc((100% - 1296px)/2))}
 /* Sections far down the page are laid out only when they come near the screen: the first layout of the whole long page was a 0.7-0.9 s task on a slowed phone. */
 .band~.sec~.sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* The closing call: what comes before it already has its own room below, so only a colored section leaves the top space in. */
+main>:not(.fill,.on-dark,.deep,.sgrid)+.close.close.close,.end>.close.close.close{padding-top:0}

@@ -2,14 +2,21 @@
    even when a lead has no photos or reviews and a section drops out. Dark sections keep their own color.
    Inside a tinted section, --surface turns white, so cards and fields still stand out. */
 :root{--rhy-tint:var(--surface);--rhy-base:var(--bg)}
-main:has(>.op,>.hero)>:nth-child(odd of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){background:var(--rhy-base);--surface:var(--rhy-tint)}
-main:has(>.op,>.hero)>:nth-child(even of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){background:var(--rhy-tint);--surface:var(--rhy-base)}
+main:has(>.op,>.hero)>:nth-child(odd of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise,.sgrid){background:var(--rhy-base);--surface:var(--rhy-tint)}
+main:has(>.op,>.hero)>:nth-child(even of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise,.sgrid){background:var(--rhy-tint);--surface:var(--rhy-base)}
 main:has(>.op,>.hero)>.hw:not(.op,.op-facts,.hero,.facts){box-shadow:0 0 0 100vmax var(--rhy-base);clip-path:inset(0 -100vmax)}
 main:has(>.op,>.hero)>.hw:nth-child(even of :not(.op,.op-facts,.hero,.facts,script,style)){box-shadow:0 0 0 100vmax var(--rhy-tint)}
 /* Every section keeps its own room, also where a template used to join two of one color. */
-main:has(>.op,>.hero)>section:nth-child(n of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise){padding-block:clamp(60px,7vw,104px)!important}
+main:has(>.op,>.hero)>section:nth-child(n of :not(.op,.op-facts,.hero,.facts,script,style)):not(.deep,.dark,.on-dark,.closing,.wc,.ck,.plan-band,.promise,.sgrid){padding-block:clamp(60px,7vw,104px)!important}
 /* White cards on the tint hold tinted rows; question rows show on white and on tint. */
 main .half,main .card{--surface:var(--rhy-tint)}
 main:has(>.hero)>section .faq-item{background:var(--surface)!important}
 /* The section has the room already, so a padded wrapper inside it must not add the same again. */
 main:has(>.op)>.htint>.hs.hw,main:has(>.op)>.hrev>.hs.hw{padding-block:0}
+/* The facts row: equal columns with a thin line between, so every gap reads the same whatever the text length. */
+main>:is(.op-facts,.facts) dl>div{min-width:0}main>:is(.op-facts,.facts) dt{text-wrap:balance;align-items:flex-start}main>:is(.op-facts,.facts) dt .sg{flex:none}main>:is(.op-facts,.facts) dd{text-wrap:pretty}
+@media(min-width:1001px){main>:is(.op-facts,.facts) dl{gap:0}main>:is(.op-facts,.facts) dl>div{padding-inline:clamp(18px,2vw,32px);border-left:1px solid var(--line)}main>:is(.op-facts,.facts) dl>div:first-child{padding-left:0;border-left:0}main>:is(.op-facts,.facts) dl>div:last-child{padding-right:0}main>:is(.op-facts,.facts) dt{font-size:clamp(1.125rem,.85rem + .62vw,1.375rem)}}
+@media(max-width:1000px){main>:is(.op-facts,.facts) dl{gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}main>:is(.op-facts,.facts) dl>div{padding:18px 16px 18px 0}main>:is(.op-facts,.facts) dl>div:nth-child(even){padding:18px 0 18px 16px;border-left:1px solid var(--line)}main>:is(.op-facts,.facts) dl>div:nth-child(n+3){border-top:1px solid var(--line)}main>:is(.op-facts,.facts) dl>div:nth-child(-n+2){padding-top:0}main>:is(.op-facts,.facts) dl>div:nth-last-child(-n+2):nth-child(odd),main>:is(.op-facts,.facts) dl>div:last-child{padding-bottom:0}}
+.gc+a{margin-top:20px}
+/* The short facts follow straight on from this row, so the room between them counts once. */
+.op-facts:has(+.tfacts){padding-bottom:clamp(0px,1vw,16px)}

@@ -36,4 +36,4 @@
   .op-facts dl{gap:22px 14px}.op-facts dt{gap:6px}.op-facts dt .sg{width:20px;height:20px;flex:none}.op-facts .op-tel{font-size:1rem}}
 
 /* On a phone the 3D tool runs to the edge, so its dark section ends with it. */
-@media(max-width:760px){.deep.deep.deep{padding-bottom:0}}
+@media(max-width:760px){.deep.deep.deep:not(:has(.hv)){padding-bottom:0}}

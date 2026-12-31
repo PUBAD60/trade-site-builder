@@ -1,4 +1,5 @@
 // npm run qa <trade> [-- --shots] : checks the built site (run build first). Exit 1 on any failure.
+import { layoutProblems } from './layout-check.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -49,6 +50,7 @@ async function visit(path) {
         small: [...document.querySelectorAll('button,a[class],input:not([type=radio]):not([type=checkbox]),select')].filter((e) => vis(e) && !e.closest('p,.qf-trap') && e.getBoundingClientRect().height < 40 && e.getBoundingClientRect().right > 0).map(name).slice(0, 6) };
     });
     if (r.over > 0) bad(`${w}px: page scrolls sideways by ${r.over}px`); r.broken.forEach((b) => bad(`${w}px: broken image ${b.replace(base, '')}`));
+    for (const m of await page.evaluate(layoutProblems)) bad(`${w}px: ${m}`);
     if (w === 390 && r.small.length) warn.push(`${path}  small tap targets: ${[...new Set(r.small)].join(', ')}`);
     if (w === 1440 || w === 390) { const a = await new AxeBuilder({ page }).exclude('iframe').options({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'] }).analyze(); a.violations.forEach((v) => bad(`${w}px: ${v.id} (${v.nodes.length}) ${v.nodes[0].target}`)); }
     if (shots && w !== 768) await page.screenshot({ path: `${out}/${(path.replaceAll('/', '_').replace(/^_|_$/g, '') || 'home')}-${w}.png`, fullPage: true });

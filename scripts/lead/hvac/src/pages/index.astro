@@ -87,7 +87,7 @@ const hours = c.hours.map((h) => `${h.days} ${h.time}`);
   </section>
 
   <section class="sec fill"><div class="wrap">
-    <div class="head row"><h2>What customers wrote on Google.</h2><p class="lead">{lead?.maps && <a class="go" href={lead.maps}>Read them on Google</a>}</p></div>
+    <div class="head row"><h2>What customers wrote on Google.</h2><p class="lead" style="justify-self:end">{lead?.maps && <a class="go" href={lead.maps}>Read them on Google</a>}</p></div>
     <Reviews list={site.reviews.slice(0, 3)} bar />
   </div></section>
 

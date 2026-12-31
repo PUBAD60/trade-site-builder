@@ -1,6 +1,7 @@
 // node scripts/lead-site.mjs <slug> [--no-build] [--check]
 // Makes templates/<slug> from templates/<slug>/brief.json. The site folder is made again on every run: change brief.json, not the site.
 // Kept between runs: brief.json, photos-raw/, logo files, and content/chat.ts once the chat-maker agent has written it.
+import { EXTRAS } from './lead/home-extras.mjs';
 import { createHash } from 'node:crypto';
 import { withoutTwins } from './lead/same-photo.mjs';
 import { ukPhone, ukWords } from './lead/uk.mjs';
@@ -162,7 +163,7 @@ async function make() {
     trust: { licences: list('licences'), insurer: f('insurer'), warranty: f('warranty'), memberships: [], ...(f('rating') && f('reviewCount') ? { proof: { rating: Number(f('rating')), count: Number(f('reviewCount')), source: 'Google', ...(f('since') ? { since: Number(f('since')) } : {}) } } : {}) },
     theme: { ...base.theme, colors, ...(brief.fonts ? { fonts: brief.fonts } : {}) },
     nav: nav.filter((n) => !gone(n.href)), cta: base.cta, services, areas, reviews: reviews.map((r) => ({ name: r.name, text: r.text, rating: r.rating, source: r.source, url: r.url || f('maps') })), faq, quote, ...(estimator ? { estimator } : {}),
-    extra: { ...extra, ...(aboutUs ? { aboutUs } : {}), ...(trustFacts.length > 1 ? { trustFacts } : {}), ...(oneJob ? { oneJob } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
+    extra: { ...extra, ...(brief.madeBy === 'site-maker' && aboutUs ? EXTRAS[brief.trade] : {}), ...(aboutUs ? { aboutUs } : {}), ...(trustFacts.length > 1 ? { trustFacts } : {}), ...(oneJob ? { oneJob } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
   };
   if (brief.copy?.proof?.length) data.extra.proof = brief.copy.proof;
   betterProof(data, brief.copy?.proof ?? [], services);
@@ -228,16 +229,20 @@ function personalOrder(trust, story) {
   const by = Object.fromEntries(KIND.map(([k]) => [k, []])), left = [];
   for (const b of blocks) { const k = KIND.find(([, re]) => re.test(b))?.[0]; k ? by[k].push(b) : left.push(b); }
   for (const k of ['hero', 'deep', 'services', 'map', 'faq', 'form']) if (!by[k].length) throw new Error(`No "${k}" section found on the home page. Update personalOrder in lead-site.mjs.`);
+  // Services as one grid of equal cells, how a job starts, and one useful section per trade (an earlier one where it earns its place).
+  const svcTitle = by.services[0].match(/<h2[^>]*>([^<{]*)</)?.[1] || 'What we do', svcHref = brief.trade === 'windows' ? 'href(s)' : '`/services/${s.slug}/`';
+  by.services = [`  <ServiceGrid site={site as any} title={${JSON.stringify(svcTitle)}} items={(site.services as any[]).map((s) => ({ name: s.name, text: s.short, key: s.slug, href: ${svcHref} }))} />`];
+  by.steps = ['  <Steps site={site as any} />']; const keep = left.filter((b) => /Not sure what to ask for|Know this valve|<RoofDay\b/.test(b)); by.handy = keep.length ? keep : EXTRAS[brief.trade].handy ? ['  <Handy site={site as any} photos={aboutPhotos as any} />'] : [];
   if (trust) by.trust = ['  <TrustFacts site={site} />']; else by.trust = []; by.story = story ? ['  <OneJob site={site} photos={aboutPhotos as any} />'] : [];
   // Every second section takes the design's soft background, counted up from the questions.
-  const soft = { electrical: 'grey', hvac: 'fill', 'tree-service': 'white', roofing: 'sec-tint', 'pest-control': 'is-tint', plumbing: 'ice', landscaping: 'stone' }[brief.trade], middle = ['work', 'about', 'why', 'story', 'services', 'map', 'reviews', 'faq'].filter((k) => by[k].length);
+  const soft = { electrical: 'grey', hvac: 'fill', 'tree-service': 'white', roofing: 'sec-tint', 'pest-control': 'is-tint', plumbing: 'ice', landscaping: 'stone' }[brief.trade], middle = ['work', 'about', 'why', 'story', 'services', 'steps', 'handy', 'map', 'reviews', 'faq'].filter((k) => by[k].length);
   const paint = (b, on) => { if (/<(AboutUs|OneJob)\b/.test(b)) return on ? b.replace(/<(AboutUs|OneJob)\b/, '<$1 alt') : b; let first = true; return b.replace(/ style="padding-top:0"/g, '').replace(/\bhs-t0 /g, '').replace(/<section class="([^"]*)"/g, (m, c) => { if (!soft || !first && !b.trimStart().startsWith('{')) return m; first = false; return `<section class="${c.split(' ').filter((x) => x !== soft).concat(on ? [soft] : []).join(' ')}"`; }); };
-  middle.forEach((k, i) => { if (k === 'why') return; /* has a dark background of its own */ const on = soft ? (middle.length - 1 - i) % 2 === 1 : k === 'story'; by[k] = by[k].map((b) => paint(b, on)); });
-  const order = ['hero', 'trust', 'deep', ...middle, 'form'], add = `${trust ? "import TrustFacts from '@core/components/TrustFacts.astro'; " : ''}${story ? "import OneJob from '@core/components/OneJob.astro';" : ''}`;
+  middle.forEach((k, i) => { if (['why', 'services', 'steps', 'handy'].includes(k)) return; /* has a dark background of its own */ const on = soft ? (middle.length - 1 - i) % 2 === 1 : k === 'story'; by[k] = by[k].map((b) => paint(b, on)); });
+  const order = ['hero', 'trust', 'deep', ...middle, 'form'], add = `import ServiceGrid from '@core/components/ServiceGrid.astro'; import Steps from '@core/components/Steps.astro'; ${by.handy[0]?.includes('<Handy') ? "import Handy from '@core/components/Handy.astro'; " : ''}${trust ? "import TrustFacts from '@core/components/TrustFacts.astro'; " : ''}${story ? "import OneJob from '@core/components/OneJob.astro';" : ''}`;
   fs.writeFileSync(p, `${add ? head.replace('---\n', `---\n${add}\n`) : head}${lines.slice(0, starts[0]).join('\n')}\n${order.flatMap((k) => by[k]).join('\n\n')}\n${lines.slice(end).join('\n')}`);
   // Links elsewhere to a section that is no longer on the home page.
-  for (const x of walk(`${dir}/src`)) if (/\.astro$/.test(x)) { const q = `${dir}/src/${x}`, o = fs.readFileSync(q, 'utf8'), n = o.replace(/href="\/#roof-day"/g, 'href="/services/"'); if (n !== o) fs.writeFileSync(q, n); }
-  console.log(`Home page: ${order.filter((k) => by[k].length).join(', ')}. Left out: ${left.length} general sections.`);
+  if (!by.handy.join().includes('<RoofDay')) for (const x of walk(`${dir}/src`)) if (/\.astro$/.test(x)) { const q = `${dir}/src/${x}`, o = fs.readFileSync(q, 'utf8'), n = o.replace(/href="\/#roof-day"/g, 'href="/services/"'); if (n !== o) fs.writeFileSync(q, n); }
+  console.log(`Home page: ${order.filter((k) => by[k].length).join(', ')}. Left out: ${left.filter((b) => !keep.includes(b)).map((b) => b.match(/<h2[^>]*>([^<]*)/)?.[1] ?? b.trim().slice(0, 40)).join(' | ') || 'nothing'}.`);
 }
 function knownTownsOnly() {
   const W = [[/That (ZIP|one) is outside (?:our|the) usual area\.?/g, 'That $1 is not on our list yet.'], [/That is outside our usual area\./g, 'That ZIP is not on our list yet.'], [/is outside our usual area\./g, 'is not on our list yet.'], [/for a (?:straight )?yes or no\b/g, 'and we will check our list']];

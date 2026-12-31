@@ -35,7 +35,7 @@ const work = (L.work as any[]).slice(0, 3), reviews = site.reviews.slice(0, 3), 
 
   {L.repair && <section class="wf"><Photo photos={ph} id="moisture" sizes="(min-width:1000px) 50vw, 100vw" /><div class="hstack"><h2 class="h2">You may not need a new window.</h2><p class="hp">Fog, drafts and a sash that will not stay up are often a part, not a whole window. That is worth checking first.</p><a class="hbtn" href={L.repairHref}>Repair or replace?</a></div></section>}
 
-  {work.length > 0 && <section class="hs hs-t0 hw"><div class:list={['hhead', work.length === 1 && 'w-one']}><div><h2 class="h2">Our work</h2><p class="hp">{work.length === 1 ? `${work[0].title || work[0].alt}. A photo of our own.` : 'Every photo here is our own work.'}</p>{work.length > 1 && <a class="hbtn soft" href={L.workHref}>See all our work</a>}</div>
+  {work.length > 0 && <section class="hs hs-t0 hw"><div class:list={['hhead', work.length === 1 && 'w-one']}><div><h2 class="h2">Our work</h2><p class="hp">{work.length === 1 ? `${work[0].title || work[0].alt}. A photo of our own.` : 'Every photo here is our own work.'}</p></div>{work.length > 1 && <a class="hbtn soft" href={L.workHref}>See all our work</a>}
     {work.length === 1 && <span class="ph w-pic"><Photo photos={ph} id={work[0].id} sizes="(min-width:900px) 55vw, 92vw" /></span>}</div>
     {work.length > 1 && <div class="ww" style={`--c:${work.length}`}>{work.map((p) => <a class="ht" href={L.workHref}><span class="ph"><Photo photos={ph} id={p.id} sizes="(min-width:760px) 33vw, 92vw" /></span><h3 class="h3">{p.title || p.alt}</h3></a>)}</div>}</section>}
 
