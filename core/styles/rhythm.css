@@ -20,3 +20,5 @@ main>:is(.op-facts,.facts) dl>div{min-width:0}main>:is(.op-facts,.facts) dt{text
 .gc+a{margin-top:20px}
 /* The short facts follow straight on from this row, so the room between them counts once. */
 .op-facts:has(+.tfacts){padding-bottom:clamp(0px,1vw,16px)}
+/* Review cards take the other light color of their section, so they never vanish into it. */
+main:has(>.op,>.hero) :is(.gr-top,.gr-list li){background:var(--surface)}

@@ -36,6 +36,8 @@ export function layoutProblems() {
   }).filter((x) => Number.isFinite(x.a));
   const heads = roots.map((s) => s.querySelector('h2')).filter((h) => h && seen(h)), lefts = heads.map((h) => { let w = h; for (let x = h; x && x.parentElement; x = x.parentElement) if (/\b(wrap|hw)\b/.test(x.className)) { w = x; break; } const r = w.getBoundingClientRect(); return w === h ? null : Math.round(r.left + parseFloat(getComputedStyle(w).paddingLeft)); });
   const common = Object.entries(lefts.reduce((o, l) => (l === null ? o : { ...o, [l]: (o[l] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1])[0]; if (common && common[1] > 2) lefts.forEach((l, i) => { if (l !== null && Math.abs(l - common[0]) > 6) out.add(`section ${name(heads[i])} starts ${l - common[0]}px off the edge the other sections share`); });
+  // A card with the same color as what it lies on, and no line around it: its padding then reads as a crooked edge.
+  for (const e of document.querySelectorAll('main :is(li,article,div)')) { const c = getComputedStyle(e); if (clear(c.backgroundColor) || parseFloat(c.borderTopLeftRadius) < 8 || parseFloat(c.paddingLeft) < 16 || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !seen(e) || !flows(e) || e.closest('form,dialog,.op,.hero,[aria-hidden="true"]') || !e.innerText.trim()) continue; if (paint(e.parentElement) === c.backgroundColor && !e.parentElement.closest('picture')) out.add(`card ${name(e)} has the same color as the section behind it`); }
   const min = W > 900 ? 40 : 28;
   list.forEach((x, i) => { const up = list[i - 1], down = list[i + 1], top = up && up.bg === x.bg, end = down && down.bg === x.bg;
     if (x.a < 2 && x.z < 2 && !top && !end) return; /* a picture from edge to edge */
