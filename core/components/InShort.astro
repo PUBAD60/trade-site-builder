@@ -1,0 +1,25 @@
+---
+/** Right under the hero: who this business is, in facts only it can say, next to its Google score.
+ *  One section for every trade. Always an even number of facts, so no row is left half empty.
+ *  Lead sites give the list ready in site.extra.inShort; a template passes its own facts. */
+import type { SiteConfig } from '../lib/config'; import GoogleRating from './GoogleRating.astro';
+interface Fact { title: string; text: string; href?: string }
+const { site, facts = [] } = Astro.props as { site: SiteConfig; facts?: Fact[] };
+const all = ((site.extra as any)?.inShort as Fact[] | undefined) ?? facts.filter((f) => !/ on Google$/.test(f.title)), n = all.length > 5 ? 6 : all.length > 3 ? 4 : all.length > 1 ? 2 : all.length, list = all.slice(0, n);
+---
+{n > 0 && <section class="insh" id="good-to-know"><div class="wrap insh-in">
+  <div class="insh-who"><h2>{site.brand.short ?? site.brand.name}, in short</h2><GoogleRating site={site} /></div>
+  <dl>{list.map((f) => <div><dt>{f.title}</dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd></div>)}</dl>
+</div></section>}
+<style is:global>
+  .insh{background:var(--bg);color:var(--ink);padding-block:clamp(48px,5.5vw,92px)}
+  .insh-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(40px,6vw,104px);align-items:start}
+  .insh .insh-who h2{margin:0 0 14px;max-width:14ch;font-size:clamp(1.75rem,1.2rem + 1.7vw,2.75rem);line-height:1.1;text-wrap:balance;overflow-wrap:break-word}
+  .insh .grate b{font-size:1.375rem}
+  .insh dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.4vw,36px) clamp(24px,3vw,48px)}
+  .insh dl>div{min-width:0;margin:0;border-top:1px solid var(--line);padding-top:clamp(16px,1.5vw,22px)}
+  .insh dt{margin:0;font:500 clamp(1.1875rem,1.02rem + .5vw,1.4375rem)/1.25 var(--font-display);letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
+  .insh dd{margin:8px 0 0;color:var(--muted);font-size:1.0625rem;line-height:1.5;text-wrap:pretty}.insh dd a{color:inherit;text-underline-offset:.2em}
+  @media(max-width:1000px){.insh-in{grid-template-columns:minmax(0,1fr)}.insh .insh-who h2{max-width:none;margin-bottom:8px}}
+  @media(max-width:560px){.insh dl{grid-template-columns:minmax(0,1fr);gap:18px}.insh dd{margin-top:4px}}
+</style>

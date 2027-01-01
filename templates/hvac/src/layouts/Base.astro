@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import site from '../../site.config';
 import Head from '@core/components/Head.astro';
@@ -21,7 +22,7 @@ const hours = c.hours.map((h) => `${h.days} ${h.time}`);
   <header class="bar-top">
     <div class="wrap top-in">
       <Brand site={site} />
-      <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+      <nav class="nav" aria-label="Main"><NavMenu site={site} /></nav>
       <div class="hdr-end"><a class="top-tel" href={`tel:${c.tel}`}><Phone /><span>{c.phone}</span></a>
       <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
       <button class="burger nav-tgl" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Burger /></button>

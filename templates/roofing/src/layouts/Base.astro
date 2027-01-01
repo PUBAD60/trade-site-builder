@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import site from '../../site.config';
 import Head from '@core/components/Head.astro';
@@ -23,7 +24,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
   <header class="head">
     <div class="wrap head-in">
       <Logo />
-      <nav class="head-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <nav class="head-nav" aria-label="Main"><NavMenu site={site} /></nav>
       <div class="hdr-end"><a class="head-call" href={`tel:${c.tel}`}><span>Leaking now? Call</span> <b>{c.phone}</b></a>
       <a class="btn head-cta" href={site.cta.href}>{site.cta.label}</a></div>
       <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary>

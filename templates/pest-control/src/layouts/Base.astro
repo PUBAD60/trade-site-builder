@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import site from '../../site.config';
 import Head from '@core/components/Head.astro';
@@ -20,7 +21,7 @@ const more = [['House check', '/find/'], ['Getting ready for a visit', '/prepare
   <header class="top">
     <div class="wrap top-in">
       <Brand site={site} />
-      <nav class="top-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <nav class="top-nav" aria-label="Main"><NavMenu site={site} /></nav>
       <div class="hdr-end"><a class="top-tel" href={tel}>{c.phone}</a>
       <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
       <button class="top-menu nav-tgl" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><Burger /></button>

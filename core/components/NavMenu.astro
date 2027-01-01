@@ -1,0 +1,51 @@
+---
+/** The links of the wide header. Pointing at a link that has more behind it opens a small menu; the arrow beside it does the same by tap or keyboard.
+ *  Only pages that this site really has are listed. Goes inside each trade's own <nav>, whose look the links keep. */
+import type { SiteConfig } from '../lib/config';
+const { site } = Astro.props as { site: SiteConfig }, path = Astro.url.pathname, c = site.contact;
+const has = new Set(Object.keys(import.meta.glob('/src/pages/**/*.astro')).map((p) => p.replace('/src/pages', '').replace(/(\/index)?\.astro$/, '/')));
+const pests = (Object.values(import.meta.glob('/content/pests.ts', { eager: true }))[0] as any)?.pests ?? [];
+type Item = { label: string; href: string; text?: string }; type Menu = { items: Item[]; all: Item };
+const more: Item[] = [['How it works', '/how-it-works/'], ['Repair or replace', '/repair-or-replace/'], ['Common problems', '/problems/'], ['Storm damage', '/storm-damage/'], ['Emergency', '/emergency/'], ['Urgent help', '/urgent/'], ['Service areas', '/areas/'], ['Service areas', '/service-areas/'], ['Questions', '/faq/'], ['Contact', '/contact/']].map(([label, href]) => ({ label, href }));
+const nav = site.nav.some((n) => n.href === '/about/') || !has.has('/about/') || site.nav.length > 5 ? site.nav : [...site.nav, { label: 'About', href: '/about/' }];
+const rows = (list: any[], base: string): Item[] => list.map((s) => ({ label: s.name, href: `${base}${s.slug}/`, text: s.short ?? s.line })).slice(0, 10);
+const menu = (href: string): Menu | null => {
+  const items = href === '/about/' ? more.filter((m) => has.has(m.href) && !nav.some((n) => n.href === m.href)) : !has.has(`${href}[slug]/`) ? [] : href === '/services/' ? rows(site.services, href) : href === '/pests/' ? rows(pests, href) : ['/windows/', '/doors/'].includes(href) ? rows(site.services.filter((s) => `/${s.group}/` === href), href) : [];
+  return items.length > 1 ? { items, all: { label: href === '/about/' ? 'About us' : `See all ${href.replaceAll('/', '')}`, href } } : null;
+};
+---
+{nav.map((n) => { const m = menu(n.href), id = `nm${n.href.replaceAll('/', '-')}x`, cur = path === n.href ? 'page' : path.startsWith(n.href) ? 'true' : undefined; return m ? <div class="nm" data-nm>
+  <a href={n.href} aria-current={cur}>{n.label}</a><button type="button" class="nm-b" aria-expanded="false" aria-controls={id} aria-label={`${n.label} menu`}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+  <div class="nm-p" id={id} hidden><div class:list={['nm-c', m.items.length > 4 && m.items[0].text && 'nm-2', !m.items[0].text && 'nm-s']}>
+    <div class="nm-g">{m.items.map((i) => <a class="nm-l" href={i.href}><b>{i.label}</b>{i.text && <span>{i.text}</span>}</a>)}</div>
+    <div class="nm-f"><a href={m.all.href}>{m.all.label}</a>{m.items[0].text && <a href={`tel:${c.tel}`}>Call {c.phone}</a>}</div>
+  </div></div></div> : <a href={n.href} aria-current={cur}>{n.label}</a>; })}
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-nm]')]; let t = 0;
+  const parts = (x: HTMLElement) => [x.querySelector<HTMLButtonElement>('.nm-b')!, x.querySelector<HTMLElement>('.nm-p')!] as const;
+  const show = (on: HTMLElement | null) => { clearTimeout(t); items.forEach((x) => { const [b, p] = parts(x), open = x === on; if (p.hidden === !open) return; p.hidden = !open; b.setAttribute('aria-expanded', String(open)); x.classList.toggle('open', open);
+    if (open) { p.style.left = ''; const r = p.getBoundingClientRect(), over = r.right + 16 - document.documentElement.clientWidth; if (over > 0) p.style.left = `${p.offsetLeft - over}px`; } }); };
+  items.forEach((x) => {
+    const [b, p] = parts(x);
+    // A short wait, so crossing the header on the way to something else opens nothing.
+    x.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = window.setTimeout(() => show(x), items.some((i) => i.classList.contains('open')) ? 30 : 80); });
+    x.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(t); t = window.setTimeout(() => show(null), 180); });
+    b.addEventListener('click', (e) => show(p.hidden || e.detail > 0 && matchMedia('(hover:hover)').matches ? x : null));
+    x.addEventListener('focusout', (e) => { if (e.relatedTarget && !x.contains(e.relatedTarget as Node)) show(null); });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const x = items.find((i) => i.classList.contains('open')); if (x) { const inside = x.contains(document.activeElement); show(null); if (inside) parts(x)[0].focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!(e.target as HTMLElement).closest('[data-nm]')) show(null); });
+</script>
+<style is:global>
+  .nm{position:relative;display:flex;align-items:center}.nm>a{padding-right:6px!important}
+  .nm-b{display:grid;place-items:center;width:24px;height:44px;margin:0 2px 0 -4px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.nm-b svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.nm.open .nm-b svg{transform:rotate(180deg)}.nm-b:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:8px}
+  /* The clear strip above the card bridges the way from the link, so the menu does not close under the pointer. */
+  .nm-p{position:absolute;z-index:60;top:100%;left:-8px;padding-top:12px}.nm-p[hidden]{display:none}
+  .nm-c{width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 120px);overflow:auto;padding:8px;background:#fff;color:#16181d;border-radius:min(var(--r-lg,16px),18px);box-shadow:0 0 0 1px rgb(16 20 28/.08),0 24px 48px -18px rgb(16 20 28/.32);animation:nm .16s cubic-bezier(.2,.8,.2,1)}.nm-2{width:680px}.nm-s{width:250px}
+  @keyframes nm{from{opacity:0;transform:translateY(-4px)}}
+  .nm-g{display:grid;gap:2px}.nm-2 .nm-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nm-p.nm-p.nm-p .nm-l{display:block;min-height:0;margin:0;padding:10px 12px;border-radius:min(var(--r-sm,10px),12px);background:none;box-shadow:none;color:inherit;font-weight:400;font-size:1rem;line-height:1.35;white-space:normal;text-decoration:none;transition:background-color .12s}.nm-p.nm-p.nm-p .nm-l:is(:hover,:focus-visible){background:#f1f3f5}
+  .nm-l b{display:block;font-weight:600}.nm-l span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:2px;color:#555c66;font-size:.9375rem;line-height:1.4}.nm-s .nm-l b{font-weight:500}
+  .nm-f{display:flex;justify-content:space-between;gap:16px;margin-top:6px;padding:0 12px;border-top:1px solid #e6e8eb}.nm-p.nm-p.nm-p .nm-f a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;background:none;box-shadow:none;color:inherit;font-weight:600;font-size:.9375rem;white-space:nowrap;text-decoration:none}.nm-p.nm-p.nm-p .nm-f a:hover{text-decoration:underline;text-underline-offset:.25em}
+  @media(prefers-reduced-motion:reduce){.nm-c{animation:none}.nm-b svg{transition:none}}
+</style>

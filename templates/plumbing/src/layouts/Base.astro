@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import '../styles/global.css';
 import site, { gas } from '../../site.config';
@@ -17,7 +18,7 @@ const lic = site.trust.licences ?? [];
   <div class="safety"><p class="wrap"><span>Smell gas? Leave first. Then call 911 or</span> <a href={`tel:${gas.tel}`}>{gas.utility}, {gas.phone}</a></p></div>
   <header class="top"><div class="wrap">
     <Brand site={site} />
-    <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <nav class="nav" aria-label="Main"><NavMenu site={site} /></nav>
     <div class="hdr-end"><a class="top-call num" href={`tel:${c.tel}`}>{c.phone}</a>
     <a class="btn" href={site.cta.href}>{site.cta.label}</a></div>
     <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav aria-label="Menu">{site.nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/problems/">Common problems</a><a href="/areas/">Service areas</a><a href="/faq/">Questions</a><a href={`tel:${c.tel}`}>Call {c.phone}</a></nav></details>

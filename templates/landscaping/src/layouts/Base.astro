@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import '../styles/site.css';
 import site from '../../site.config';
@@ -19,7 +20,7 @@ const licenses = (site.trust.licences ?? []).filter((l) => l.number);
   <header class="top">
     <div class="wrap top-in">
       <Brand site={site} />
-      <nav class="top-nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} class="top-link" aria-current={on(n.href)}>{n.label}</a>)}</nav>
+      <nav class="top-nav" aria-label="Main"><NavMenu site={site} /></nav>
       <div class="hdr-end"><a class="top-tel" href={`tel:${c.tel}`}>{c.phone}</a>
       <a class="btn top-cta" href={site.cta.href}>{site.cta.label}</a></div>
       <details class="menu">

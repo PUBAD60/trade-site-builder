@@ -1,4 +1,5 @@
 ---
+import NavMenu from '@core/components/NavMenu.astro';
 import Burger from '@core/components/Burger.astro';
 import '../styles.css';
 import site from '../../site.config';
@@ -18,7 +19,7 @@ const trail: [string, string][] | undefined = crumbs && [['Home', '/'], ...crumb
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <Brand site={site} />
-  <nav class="nav" aria-label="Main">{site.nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}</nav>
+  <nav class="nav" aria-label="Main"><NavMenu site={site} /></nav>
   <div class="hdr-end"><a class="tel" href={`tel:${c.tel}`}>{c.phone}</a>
   <a class="btn" href={site.cta.href}>{site.cta.label}</a></div>
   <details class="menu"><summary class="nav-tgl" aria-label="Menu"><Burger /></summary><nav aria-label="Menu">{[...site.nav, { label: 'Repair or replace', href: '/repair-or-replace/' }, { label: 'About', href: '/about/' }, { label: 'How it works', href: '/how-it-works/' }, { label: 'Service areas', href: '/service-areas/' }, { label: 'Questions', href: '/faq/' }].map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.label}</a>)}<a href={`tel:${c.tel}`}>Call {c.phone}</a></nav></details>

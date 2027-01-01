@@ -3,7 +3,7 @@
  *  The 3D section comes right after it. Same structure on every site; photo, words, question, icons and colours are the trade's own.
  *  Facts must be true for the business. Google figures come from trust.proof. */
 import type { SiteConfig } from '../lib/config'; import { onColor } from '../lib/config';
-import GoogleRating from './GoogleRating.astro'; import QuoteForm from './QuoteForm.astro'; import Sign from './Sign.astro';
+import GoogleRating from './GoogleRating.astro'; import QuoteForm from './QuoteForm.astro'; import Sign from './Sign.astro'; import InShort from './InShort.astro';
 import '../styles/opening.css';
 interface Shot { id: string; widths: number[]; width: number; height: number; alt: string }
 interface Props {
@@ -30,4 +30,4 @@ const by = (k: 'label' | 'media') => Object.fromEntries(picks.filter((p) => p[k]
   </picture></div>
   <div class="op-cut"><div class="op-form"><QuoteForm site={site} id="hero-quote" hero order={order} show={picks.map((p) => p.value)} labels={by('label')} media={by('media')} ask={ask} more={more} /></div></div>
 </section>
-<section class="op-facts" aria-label="About us in short"><dl>{facts.map((f) => <div><dt><Sign name={f.icon} size={26} /><span class:list={[/^\(?\d{3}\)?[ -]?\d{3}[ -]?\d{4}/.test(f.title) && 'op-tel']}>{f.title}</span></dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd></div>)}</dl></section>
+<InShort site={site} facts={facts} />
