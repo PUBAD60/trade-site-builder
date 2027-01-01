@@ -8,7 +8,7 @@ const { site, facts = [] } = Astro.props as { site: SiteConfig; facts?: Fact[] }
 const all = ((site.extra as any)?.inShort as Fact[] | undefined) ?? facts.filter((f) => !/ on Google$/.test(f.title)), n = all.length > 5 ? 6 : all.length > 3 ? 4 : all.length > 1 ? 2 : all.length, list = all.slice(0, n), q = (site.extra as any)?.inShortQuote as { quote: string; name: string } | undefined;
 ---
 {n > 0 && <section class="insh" id="good-to-know"><div class="wrap insh-in">
-  <div class="insh-who"><h2>{site.brand.short ?? site.brand.name}, in short</h2><GoogleRating site={site} />{q && <figure><blockquote>“{q.quote}”</blockquote><figcaption>{q.name}</figcaption></figure>}</div>
+  <div class="insh-who"><h2>{(site.brand.short ?? site.brand.name).replace(/[.,]+$/, '')}, in short</h2><GoogleRating site={site} />{q && <figure><blockquote>“{q.quote}”</blockquote><figcaption>{q.name}</figcaption></figure>}</div>
   <dl>{list.map((f) => <div><dt>{f.title}</dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd>{f.by && <dd class="insh-by">From {f.by}’s review</dd>}</div>)}</dl>
 </div></section>}
 <style is:global>

@@ -154,8 +154,7 @@ async function make() {
   homeWords(brief.copy, read, write);
   // One short customer quote stands beside the facts under the hero; the others stay with the owner.
   const says = brief.about?.says ?? [], lead = says.length > 2 ? says.filter((x) => x.quote.length > 24 && x.quote.length < 131 && x.name && !odd.test(x.quote)).sort((a, b) => a.quote.length - b.quote.length)[0] : undefined;
-  if (lead) brief.about = { ...brief.about, says: says.filter((x) => x !== lead) };
-  const aboutUs = aboutBlock(brief, f, work, reviews); if (aboutUs) putAbout();
+  const aboutUs = aboutBlock(lead ? { ...brief, about: { ...brief.about, says: says.filter((x) => x !== lead) } } : brief, f, work, reviews); if (aboutUs) putAbout();
   const oneJob = brief.copy?.story ? { ...brief.copy.story, photo: work.find((w) => w.by && w.by === brief.copy.story.name)?.id ?? '' } : null;
   // The yard design has a facts row of its own; every site uses the shared one.
   { const h = 'src/pages/index.astro', s = read(h), t = s.replace(/<section class="wrap facts"[\s\S]*?<\/section>/, '<InShort site={site} />'); if (t !== s) write(h, t.replace(/^---\r?\n/, (m) => `${m}import InShort from '@core/components/InShort.astro';\n`)); }
