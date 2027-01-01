@@ -10,7 +10,7 @@ const pop = contrast(k.primary, k.dark) >= 2.6; // the brand color when it stand
 <section class="sgrid" id="what-we-do" style={`--sg-n:${cols};${pop ? '--sg-c:var(--primary);--sg-on:var(--on-primary)' : '--sg-c:var(--on-dark);--sg-on:var(--dark)'}`}><div class="wrap sg-in">
   <div class="sg-head"><h2>{title}</h2><a class="sg-btn" href={site.cta.href}>{site.cta.label}</a></div>
   <ul>{items.map((s) => <li><a href={s.href}><h3>{s.name}</h3><span class="sg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={serviceIcon(`${s.key ?? ''} ${s.name}`)} /></svg></span>{s.text && <p>{s.text}</p>}<b>Learn more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></b></a></li>)}
-    {fill && <li><a href={site.cta.href}><h3>Something else?</h3><span class="sg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z" /></svg></span><p>Tell us what is going on and we will say if we can help.</p><b>Ask us<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></b></a></li>}</ul>
+    {fill && <li><a href={site.cta.href}><h3>Something else?</h3><span class="sg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z" /></svg></span><p>Not on this list, or not sure what it is? Tell us what is going on and we will say if we can help.</p><b>Ask us<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></b></a></li>}</ul>
 </div></section>
 <style is:global>
   .sgrid{background:var(--dark);color:var(--on-dark);padding-block:clamp(64px,7.5vw,112px)}.sgrid *{box-sizing:border-box}
