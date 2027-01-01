@@ -22,5 +22,7 @@ const onGoogle = (r: any) => demo || !r.source || /google/i.test(r.source);
   .gc-who{display:flex;align-items:center;gap:12px;margin-top:auto}.gc-who i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--rhy-base,#fff));font-style:normal;font-weight:600}
   .gc-who p{display:grid;margin:0;line-height:1.35;min-width:0}.gc-who b{font-weight:600;overflow-wrap:anywhere}.gc-who span{color:var(--muted)}.gc-who a{color:inherit;min-height:28px;display:inline-flex;align-items:center;text-underline-offset:.25em}
   .rv-one .gc-list{grid-template-columns:minmax(0,1fr)}
+  /* Narrow cards make one long review tall. The name then stands on top, so a short one beside it has no hole in its middle. */
+  @media(min-width:961px) and (max-width:1320px){.gc-who{order:-1;margin-top:0}}
   @media(max-width:960px){.gc-list,.gc-list[data-n="2"]{grid-template-columns:minmax(0,1fr)}.gc-list li{padding:22px}}
 </style>
