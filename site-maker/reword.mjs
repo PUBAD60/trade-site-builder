@@ -23,8 +23,8 @@ export async function reword(slug, say, ends = '', test = false) {
   const facts = Object.fromEntries(['since', 'credentials', 'slogan', 'story', 'sectors', 'emergency', 'rating', 'reviewCount', 'city', 'category'].map((k) => [k, f(k)]).filter(([, v]) => v)), keys = SERVICES[brief.trade] ?? [];
   const input = { cwd: tmp, trade: brief.trade, name: f('name'), city: f('city'), region: f('region'), uk: f('country') === 'GB', reviews, about: same ? g.about : '', website: web?.text ?? '', services: brief.services.map((s) => ({ key: s.key, label: s.name ?? keys.find((k) => k.key === s.key)?.label })), facts, log: log('choose') };
   const copy = (await writeCopy(input)) ?? (await writeCopy(input)); if (!copy) throw new Error('The writer did not answer twice. The site was left as it was.');
-  // The top of the page stays: its headline, its line and the strip of reasons under it.
-  const old = brief.copy ?? {}, words = { ...copy }; for (const k of ['heroTitle', 'heroText', 'proof']) if (old[k]?.length) words[k] = old[k]; else if (k !== 'proof') delete words[k];
+  // The top of the page stays: its headline and its line. The facts under it are written new.
+  const old = brief.copy ?? {}, words = { ...copy }; for (const k of ['heroTitle', 'heroText']) if (old[k]?.length) words[k] = old[k]; else delete words[k]; if (!words.proof?.length && old.proof?.length) words.proof = old.proof;
   brief.copy = words; brief.about = { ...brief.about, ...(copy.owner ? { runBy: copy.owner.name.split(' ')[0] } : {}), ...(copy.praise.length ? { says: copy.praise } : {}) };
   fs.writeFileSync(`${dir}/brief.json`, `${JSON.stringify(brief, null, 2)}\n`); step('choose', 'done', [copy.owner && 'the owner', copy.story && 'one real job', copy.trust?.length && `${copy.trust.length} hard facts`].filter(Boolean).join(', ') || 'new words');
   const pf = `${dir}/preview.json`, pv = JSON.parse(fs.readFileSync(pf, 'utf8')); if (pv.ends && Date.parse(ends)) { pv.ends = ends; fs.writeFileSync(pf, `${JSON.stringify(pv, null, 2)}\n`); }

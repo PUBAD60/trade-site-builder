@@ -3,13 +3,13 @@
  *  One section for every trade. Always an even number of facts, so no row is left half empty.
  *  Lead sites give the list ready in site.extra.inShort; a template passes its own facts. */
 import type { SiteConfig } from '../lib/config'; import GoogleRating from './GoogleRating.astro';
-interface Fact { title: string; text: string; href?: string }
+interface Fact { title: string; text: string; href?: string; /** whose review it comes from */ by?: string }
 const { site, facts = [] } = Astro.props as { site: SiteConfig; facts?: Fact[] };
-const all = ((site.extra as any)?.inShort as Fact[] | undefined) ?? facts.filter((f) => !/ on Google$/.test(f.title)), n = all.length > 5 ? 6 : all.length > 3 ? 4 : all.length > 1 ? 2 : all.length, list = all.slice(0, n);
+const all = ((site.extra as any)?.inShort as Fact[] | undefined) ?? facts.filter((f) => !/ on Google$/.test(f.title)), n = all.length > 5 ? 6 : all.length > 3 ? 4 : all.length > 1 ? 2 : all.length, list = all.slice(0, n), q = (site.extra as any)?.inShortQuote as { quote: string; name: string } | undefined;
 ---
 {n > 0 && <section class="insh" id="good-to-know"><div class="wrap insh-in">
-  <div class="insh-who"><h2>{site.brand.short ?? site.brand.name}, in short</h2><GoogleRating site={site} /></div>
-  <dl>{list.map((f) => <div><dt>{f.title}</dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd></div>)}</dl>
+  <div class="insh-who"><h2>{site.brand.short ?? site.brand.name}, in short</h2><GoogleRating site={site} />{q && <figure><blockquote>“{q.quote}”</blockquote><figcaption>{q.name}</figcaption></figure>}</div>
+  <dl>{list.map((f) => <div><dt>{f.title}</dt><dd>{f.href ? <a href={f.href}>{f.text}</a> : f.text}</dd>{f.by && <dd class="insh-by">From {f.by}’s review</dd>}</div>)}</dl>
 </div></section>}
 <style is:global>
   .insh{background:var(--bg);color:var(--ink);padding-block:clamp(48px,5.5vw,92px)}
@@ -20,6 +20,8 @@ const all = ((site.extra as any)?.inShort as Fact[] | undefined) ?? facts.filter
   .insh dl>div{min-width:0;margin:0;border-top:1px solid var(--line);padding-top:clamp(16px,1.5vw,22px)}
   .insh dt{margin:0;font:500 clamp(1.1875rem,1.02rem + .5vw,1.4375rem)/1.25 var(--font-display);letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
   .insh dd{margin:8px 0 0;color:var(--muted);font-size:1.0625rem;line-height:1.5;text-wrap:pretty}.insh dd a{color:inherit;text-underline-offset:.2em}
-  @media(max-width:1000px){.insh-in{grid-template-columns:minmax(0,1fr)}.insh .insh-who h2{max-width:none;margin-bottom:8px}}
+  .insh .insh-by{margin-top:6px;font-size:.9375rem;line-height:1.4}
+  .insh figure{margin:clamp(18px,2vw,28px) 0 0;max-width:38ch}.insh blockquote{margin:0;padding:0;border:0;background:none;font:400 1.125rem/1.5 var(--font-body);font-style:normal;color:var(--ink);text-wrap:pretty}.insh figcaption{margin-top:8px;font-size:1rem;font-weight:600;color:var(--ink)}
+  @media(max-width:1000px){.insh figure{max-width:60ch}.insh-in{grid-template-columns:minmax(0,1fr)}.insh .insh-who h2{max-width:none;margin-bottom:8px}}
   @media(max-width:560px){.insh dl{grid-template-columns:minmax(0,1fr);gap:18px}.insh dd{margin-top:4px}}
 </style>

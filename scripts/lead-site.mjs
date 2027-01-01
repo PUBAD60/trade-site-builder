@@ -152,6 +152,9 @@ async function make() {
   // The copywriter's line for each service, when there is one.
   for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; }
   homeWords(brief.copy, read, write);
+  // One short customer quote stands beside the facts under the hero; the others stay with the owner.
+  const says = brief.about?.says ?? [], lead = says.length > 2 ? says.filter((x) => x.quote.length > 24 && x.quote.length < 131 && x.name && !odd.test(x.quote)).sort((a, b) => a.quote.length - b.quote.length)[0] : undefined;
+  if (lead) brief.about = { ...brief.about, says: says.filter((x) => x !== lead) };
   const aboutUs = aboutBlock(brief, f, work, reviews); if (aboutUs) putAbout();
   const oneJob = brief.copy?.story ? { ...brief.copy.story, photo: work.find((w) => w.by && w.by === brief.copy.story.name)?.id ?? '' } : null;
   // The yard design has a facts row of its own; every site uses the shared one.
@@ -168,7 +171,7 @@ async function make() {
     extra: { ...extra, ...(brief.madeBy === 'site-maker' && aboutUs ? EXTRAS[brief.trade] : {}), ...(aboutUs ? { aboutUs } : {}), ...(oneJob ? { oneJob } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
   };
   if (brief.copy?.proof?.length) data.extra.proof = brief.copy.proof;
-  data.extra.inShort = inShort(data, brief.copy ?? {}, reviews);
+  data.extra.inShort = inShort(data, brief.copy ?? {}, reviews); if (lead) data.extra.inShortQuote = { quote: lead.quote, name: lead.name };
   betterProof(data, brief.copy?.proof ?? [], services);
   delete data.extra.chat;
   write('lead.data.ts', `// Made by scripts/lead-site.mjs from brief.json. Do not edit: change brief.json and run it again.\nexport default ${JSON.stringify(data, null, 1)};\n`);
@@ -204,10 +207,11 @@ function inShort(data, copy, reviews) {
   const own = found.filter((x) => !/ on Google$/.test(x.title)), hard = own.filter((x) => /^(since|family|father|veteran|licen[sc]ed|insured)|\b(family|veteran|licen[sc]e|years)\b/i.test(`${x.title} ${x.text}`) && !/^based in/i.test(x.title)).map((x) => (/^ask to see/.test(x.text) ? { ...x, text: 'you can ask to see the papers' } : x));
   const f = data.trust.proof?.since; if (f && !hard.some((x) => `${x.title} ${x.text}`.includes(String(f)))) hard.push({ title: `Since ${f}`, text: `working in ${data.contact.city}` });
   const names = new Set(reviews.flatMap((r) => r.text.match(/(?<=[a-z,] )[A-Z][a-z]{2,}\b/g) ?? []).concat((copy.owner?.name ?? '').split(' ').slice(0, 1)).filter(Boolean));
-  const plain = /^(tidy|clean|clear|neat|shows? up|arrives?|there when|on time|right on time|explains?|easy to|easy|honest|friendly|polite|reliable|careful|quick|fast|good|great|fair|questions|options|patient|respect|keeps? you|answers|responsive|punctual|works around)/i;
+  const plain = /^(tidy|clean|clear|neat|shows? up|arrives?|there when|on time|right on time|explains?|easy to|easy|honest|friendly|polite|reliable|careful|quick|fast|good|great|fair|questions|options|patient|respect|keeps? you|answers|responsive|punctual|works around|helpful|no upsell|no pressure|fussy|safe)/i;
   const score = (x) => { const s = `${x.title} ${x.text}`; return (/\d|\b(two|three|four|five|six|seven|eight|nine|ten|dozen|twice|half)\b/i.test(s) ? 2 : 0) + ((s.match(/\b[A-Z][a-z]{2,}\b/g) ?? []).some((w) => names.has(w)) ? 2 : 0) - (plain.test(x.title) ? 2 : 0); };
   const proof = (copy.proof ?? []).map((x, i) => ({ ...x, s: score(x), i })).sort((a, b) => b.s - a.s || a.i - b.i), good = proof.filter((x) => x.s >= 0), rest = proof.filter((x) => x.s < 0), out = [];
-  const year = (x) => `${x.title} ${x.text}`.match(/\b(19|20)\d\d\b/)?.[0], add = (x) => { const y = year(x), s = `${x.title} ${x.text}`; if (out.some((o) => o.title.toLowerCase() === x.title.toLowerCase() || (y && year(o) === y) || (/family/i.test(s) && /family[ -](owned|run|business)/i.test(`${o.title} ${o.text}`)))) return; out.push({ title: x.title, text: x.text[0].toUpperCase() + x.text.slice(1), ...(x.href ? { href: x.href } : {}) }); };
+  const words = (x) => x.title.toLowerCase().match(/[a-z]{5,}/g) ?? [];
+  const year = (x) => `${x.title} ${x.text}`.match(/\b(19|20)\d\d\b/)?.[0], add = (x) => { const y = year(x), s = `${x.title} ${x.text}`; if (out.some((o) => o.title.toLowerCase() === x.title.toLowerCase() || (!hard.includes(x) && words(x).some((v) => words(o).includes(v))) || (y && year(o) === y) || (/family/i.test(s) && /family[ -](owned|run|business)/i.test(`${o.title} ${o.text}`)))) return; out.push({ title: x.title, text: x.text[0].toUpperCase() + x.text.slice(1), ...(x.href ? { href: x.href } : {}), ...(x.by ? { by: x.by } : {}) }); };
   for (const x of [...hard, ...(copy.trust ?? []), ...good]) add(x);
   if (out.length < 4) for (const x of rest) if (out.length < 4) add(x);
   if (out.length < 2) for (const x of own.filter((o) => !hard.includes(o) && !/^house check$/i.test(o.title))) if (out.length < 2) add(x);
