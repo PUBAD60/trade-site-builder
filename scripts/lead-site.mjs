@@ -150,10 +150,10 @@ async function make() {
   if (quote.endpoint) quote.endpoint = '';
   const list = (k) => [].concat(f(k) || []);
   // The copywriter's line for each service, when there is one.
-  for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; }
+  for (const v of services) { const line = brief.copy?.services?.[v.slug] ?? brief.copy?.services?.[v.job]; if (line && 'short' in v) v.short = line; const menu = brief.copy?.menu?.[v.slug] ?? brief.copy?.menu?.[v.job]; if (menu) v.menu = menu; }
   homeWords(brief.copy, read, write);
   // One short customer quote stands beside the facts under the hero; the others stay with the owner.
-  const says = brief.about?.says ?? [], lead = says.length > 2 ? says.filter((x) => x.quote.length > 24 && x.quote.length < 131 && x.name && !odd.test(x.quote)).sort((a, b) => a.quote.length - b.quote.length)[0] : undefined;
+  const says = brief.about?.says ?? [], lead = says.length > 2 ? says.filter((x) => x.quote.length > 24 && x.quote.length < 131 && x.name && !odd.test(x.quote) && !/\b(ly?ing|lied|scam\w*|rip.?off|other (guy|compan\w+)|worst|terrible|awful)\b/i.test(x.quote)).sort((a, b) => a.quote.length - b.quote.length)[0] : undefined;
   const aboutUs = aboutBlock(lead ? { ...brief, about: { ...brief.about, says: says.filter((x) => x !== lead) } } : brief, f, work, reviews); if (aboutUs) putAbout();
   const oneJob = brief.copy?.story ? { ...brief.copy.story, photo: work.find((w) => w.by && w.by === brief.copy.story.name)?.id ?? '' } : null;
   // The yard design has a facts row of its own; every site uses the shared one.
@@ -170,7 +170,7 @@ async function make() {
     extra: { ...extra, ...(brief.madeBy === 'site-maker' && aboutUs ? EXTRAS[brief.trade] : {}), ...(aboutUs ? { aboutUs } : {}), ...(oneJob ? { oneJob } : {}), google: f('maps'), maps: f('maps'), facebook: f('facebook') },
   };
   if (brief.copy?.proof?.length) data.extra.proof = brief.copy.proof;
-  data.extra.inShort = inShort(data, brief.copy ?? {}, reviews); if (lead) data.extra.inShortQuote = { quote: lead.quote, name: lead.name };
+  data.extra.inShort = inShort(data, brief.copy ?? {}, reviews); if (lead) data.extra.inShortQuote = { quote: lead.quote, name: lead.name === lead.name.toLowerCase() ? lead.name.replace(/(^|\s)[a-z]/g, (c) => c.toUpperCase()) : lead.name };
   betterProof(data, brief.copy?.proof ?? [], services);
   delete data.extra.chat;
   write('lead.data.ts', `// Made by scripts/lead-site.mjs from brief.json. Do not edit: change brief.json and run it again.\nexport default ${JSON.stringify(data, null, 1)};\n`);

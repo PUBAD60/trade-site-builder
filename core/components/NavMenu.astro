@@ -8,9 +8,9 @@ const pests = (Object.values(import.meta.glob('/content/pests.ts', { eager: true
 type Item = { label: string; href: string; text?: string }; type Menu = { items: Item[]; all: Item };
 const more: Item[] = [['How it works', '/how-it-works/'], ['Repair or replace', '/repair-or-replace/'], ['Common problems', '/problems/'], ['Storm damage', '/storm-damage/'], ['Emergency', '/emergency/'], ['Urgent help', '/urgent/'], ['Service areas', '/areas/'], ['Service areas', '/service-areas/'], ['Questions', '/faq/'], ['Contact', '/contact/']].map(([label, href]) => ({ label, href }));
 const nav = site.nav.some((n) => n.href === '/about/') || !has.has('/about/') || site.nav.length > 5 ? site.nav : [...site.nav, { label: 'About', href: '/about/' }];
-// One whole sentence, never a line that breaks off.
-const first = (t: string) => t.match(/^.{12,}?[.?!](?=\s|$)/)?.[0] ?? t;
-const rows = (list: any[], base: string): Item[] => list.map((s) => ({ label: s.name, href: `${base}${s.slug}/`, text: first(s.short ?? s.line ?? '') })).slice(0, 10);
+// Under each name one short line that ends by itself. When one of them has none, all go without, so the menu stays even.
+const short = (s: any): string => s.menu ?? [s.line, s.short].map((t) => (t ?? '').match(/^.{12,70}?[.!](?=\s|$)/)?.[0]).find(Boolean) ?? '';
+const rows = (list: any[], base: string): Item[] => { const all = list.slice(0, 10), bare = all.some((s) => !short(s)); return all.map((s) => ({ label: s.name, href: `${base}${s.slug}/`, text: bare ? undefined : short(s) })); };
 const menu = (href: string): Menu | null => {
   const items = href === '/about/' ? more.filter((m) => has.has(m.href) && !nav.some((n) => n.href === m.href)) : !has.has(`${href}[slug]/`) ? [] : href === '/services/' ? rows(site.services, href) : href === '/pests/' ? rows(pests, href) : ['/windows/', '/doors/'].includes(href) ? rows(site.services.filter((s) => `/${s.group}/` === href), href) : [];
   return items.length > 1 ? { items, all: { label: href === '/about/' ? 'About us' : `See all ${href.replaceAll('/', '')}`, href } } : null;
